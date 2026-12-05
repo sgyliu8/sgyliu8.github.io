@@ -315,3 +315,83 @@ card).
 | Share cards: 1200 × 630, under 250 KB (64 KB each), Inter and Noto Sans SC loaded at render time | PASS | static check + local headless browser |
 | Share-card preview on LinkedIn/WeChat etc. | NOT_RUN (platform caches) | — |
 | Physical phone | NOT_RUN (owner) | — |
+
+## Public CV redesign (5 December 2026)
+
+Owner request: make the public CV (`/cv/`, `/zh/cv/`) clear and attractive,
+use the homepage colours and format, and fill out the text. English and
+Chinese changed together.
+
+### Structure and styling
+
+- Both CV pages now load `home.css` plus a new `assets/css/cv.css`
+  (`?v=20261206a`) and use the homepage header, footer and dark contact
+  band. `site.css` is no longer loaded by the CV pages; it is still used by
+  `404.html` and `emc/`.
+- Colours and type are the homepage tokens (ink `#1d1d1f`, graphite
+  `#6e6e73`, mist `#f5f5f7`, line `#d2d2d7`, link `#0066cc`, button
+  `#0071e3`; Inter and Noto Sans SC; radius 28/20/14). No new colours.
+- Order: centred hero (portrait, title, role, summary, location, print
+  contact, Print/Email buttons, four-item facts strip) → Profile (lead line,
+  paragraph, three pillars) → Experience (five entries with logos, tags,
+  public links, confidentiality note) → Education and qualifications (four
+  tiles with logos) → Capabilities (featured dark tile, five tiles,
+  technical-leadership pills) → How I work (four steps, two gates) →
+  Research (publications and patents with year column) → Engineering lab
+  (Second Light, HyperLab, SO101 with "Tested" / "Not yet") → Tools and
+  methods → Additional → contact band.
+- Sections use a 200 px label rail at desktop width and collapse to one
+  column at 1020 px; experience entries stack logo, date, body at 760 px.
+
+### Content added and where each fact comes from
+
+- Hero summary, facts strip, profile lead and pillars: wording from the
+  public homepage and `docs/profile-context.md` (AI4Engineering since
+  September 2026; PhD at Cranfield; UK, Italy and China). "10+ years" is
+  counted from the dated roles on the page (October 2015 onward).
+- PhD tile: thesis scope and the two derived publications already listed in
+  Research (ASME Turbo Expo 2024; Proc. IMechE Part A, 2025).
+- Experience links: the published PCT application and Hypergears profile
+  (Polimi), the ASME GT2020-15740 DOI (Cranfield/AVIC), the granted utility
+  model CN205872433U and the homepage P20 model (XAG).
+- Capabilities, How I work and Tools: homepage expertise cards, framework
+  and toolkit copy.
+- Engineering lab: Second Light numbers are copied from the public lab page
+  (mean error 0.072 against 0.117 inside annotated flaws; 0 of 38 held-out
+  flaws located). HyperLab and SO101 use the homepage "Tested" / "Not yet"
+  pairs.
+- Outside engineering: the existing CV line (RC aircraft, paper-aircraft
+  wins, cycling, tennis).
+- Nothing new about Siemens Energy internal work, team size, budgets or
+  reporting lines; the confidentiality note stays.
+- Text in `main`: English 1,220 → 1,730 words; Chinese 2,014 → 2,959 CJK
+  characters (Latin words 289 → 329).
+
+### Validator contract kept
+
+Five `<article class="cv-entry">` entries with 3, 4, 3, 3, 2 bullets (the
+second Siemens Energy role uses `data-continued`, not an extra class, so the
+exact-class rule still matches); `cv-summary` → `cv-location` →
+`cv-print-contact` in the hero; one `.cv-location`; all required EN/ZH
+phrases; ZH brand links to `/zh/`.
+
+### Print
+
+A4, 13/14 mm margins, no backgrounds. The hero becomes a portrait-plus-text
+row; sections are single column; tiles get a thin border; bullets are text
+"•". Hidden in print: header, Print/Email buttons, tags, How I work, project
+kickers, tool descriptions, contact band and footer. Long experience entries
+may break between bullets, never inside one; Additional stays on one page.
+Result in local Chrome: English 5 pages, Chinese 5 pages.
+
+### CV checks (5 December 2026, before push)
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `npm run check` (16 HTML, 411 public files, 0 broken references) | PASS | static check |
+| Analytics unit tests, 22/22 | PASS | unit test |
+| EN and ZH at 1440 px and 390 px: no overflow, all images load, one `h1`, no dialog, no storage, no cookies, nav anchor clears the sticky header (1440), menu open and Escape (390), no 4xx/5xx, no console errors — 24/24 | PASS | local headless browser |
+| Screenshot review of every section, EN and ZH, both widths | PASS | agent visual review of local screenshots (owner review pending) |
+| Print to PDF, A4, EN and ZH page review | PASS | local headless Chrome PDF + agent visual review |
+| Real printer, Safari/Firefox print | NOT_RUN | — |
+| Physical phone | NOT_RUN (owner) | — |

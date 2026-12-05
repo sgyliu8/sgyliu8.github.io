@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="刘杨博士（CEng）的公开简历——西门子能源 AI Consultant for Engineering、AI4Engineering 主要负责人，融合燃气轮机性能、工程验证与工业 AI/ML。">
-  <meta name="theme-color" content="#f3f1e9">
+  <meta name="theme-color" content="#ffffff">
   <title>公开简历 | 刘杨博士，CEng</title>
   <link rel="canonical" href="https://sgyliu8.github.io/zh/cv/">
   <link rel="alternate" hreflang="en-GB" href="https://sgyliu8.github.io/cv/">
@@ -12,8 +12,9 @@
   <link rel="alternate" hreflang="x-default" href="https://sgyliu8.github.io/cv/">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts/inter/index.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261004toolkit">
   <link rel="stylesheet" href="/assets/fonts/noto-sans-sc/index.css">
+  <link rel="stylesheet" href="/assets/css/home.css?v=20261206a">
+  <link rel="stylesheet" href="/assets/css/cv.css?v=20261206a">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_GB">
@@ -28,20 +29,17 @@
   <meta name="twitter:image" content="https://sgyliu8.github.io/assets/img/og-card-zh.png?v=20261206b">
 </head>
 
-<body class="cv-page zh-page">
+<body class="cv-page">
   <a class="skip-link" href="#main-content">跳至简历内容</a>
 
   <header class="site-header" data-header>
-    <div class="shell header-inner">
+    <div class="nav-inner">
       <a class="brand" href="/zh/" aria-label="刘杨博士，CEng——首页">
         <picture class="brand-avatar" aria-hidden="true">
           <source type="image/webp" srcset="/assets/img/profile/yang-headshot-96.webp 1x, /assets/img/profile/yang-headshot-192.webp 2x">
           <img src="/assets/img/profile/yang-headshot-192.jpg" width="192" height="192" alt="" decoding="async">
         </picture>
-        <span class="brand-copy">
-          <strong>刘杨博士</strong>
-          <small>CEng · 燃气轮机 · 工业 AI/ML</small>
-        </span>
+        <span>刘杨博士</span>
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle data-open-label="打开导航" data-close-label="关闭导航">
@@ -51,203 +49,328 @@
       </button>
 
       <nav class="primary-nav" id="primary-nav" aria-label="主导航" data-menu>
-        <a href="/zh/#expertise">专业能力</a>
-        <a href="/zh/#work">代表工作</a>
-        <a href="/zh/#experience">职业经历</a>
-        <a href="/zh/#research">研究成果</a>
+        <a href="#experience">工作经历</a>
+        <a href="#education">教育</a>
+        <a href="#capabilities">专业能力</a>
+        <a href="#research">论文与专利</a>
+        <a href="#development">开发实践</a>
         <a class="language-switch" href="/cv/" hreflang="en-GB" aria-label="切换至英文（English）"><span lang="en-GB">EN</span></a>
-        <a class="nav-cta" href="/zh/">首页</a>
+        <a class="nav-cta" href="/zh/">个人主页</a>
       </nav>
     </div>
   </header>
 
   <main class="cv-main" id="main-content" tabindex="-1">
-    <div class="shell">
-      <section class="cv-hero" aria-labelledby="cv-title">
-        <div>
-          <p class="section-index">公开简历 · 更新于 2026 年 10 月</p>
-          <h1 class="cv-title" id="cv-title">刘杨博士，CEng</h1>
-          <p class="cv-summary">英国特许工程师（CEng），现任西门子能源 AI Consultant for Engineering（工程 AI 顾问），自 2026 年 9 月起在 AI &amp; Enterprise 组织主要负责 AI4Engineering。以燃气轮机整机性能与热力学为专业基础，将物理机理、试验测量、工业 AI/ML 和软件开发结合，解决复杂工程问题。</p>
-          <p class="cv-location">英国林肯</p>
-          <p class="cv-print-contact"><a href="mailto:sgyliu@gmail.com">sgyliu@gmail.com</a> · <a href="https://sgyliu8.github.io/zh/cv/">sgyliu8.github.io/zh/cv/</a></p>
-        </div>
+    <div class="cv-body">
+      <section class="cv-hero" id="top" aria-labelledby="cv-title">
+        <picture class="hero-portrait">
+          <source type="image/webp" srcset="/assets/img/profile/yang-headshot-192.webp 192w, /assets/img/profile/yang-headshot-384.webp 384w, /assets/img/profile/yang-headshot-640.webp 640w" sizes="(max-width: 760px) 112px, 136px">
+          <img src="/assets/img/profile/yang-headshot-640.jpg" width="640" height="640" alt="刘杨博士肖像" decoding="async" fetchpriority="high">
+        </picture>
+        <p class="cv-kicker">CEng · 燃气轮机 · 工业 AI/ML</p>
+        <h1 class="cv-title" id="cv-title">刘杨博士，CEng</h1>
+        <p class="cv-role">西门子能源 AI Consultant for Engineering（工程 AI 顾问）</p>
+        <p class="cv-summary">英国特许工程师（CEng），自 2026 年 9 月起在 AI &amp; Enterprise 主要负责 AI4Engineering。以燃气轮机整机性能与热力学为专业基础，把物理机理、试验测量、工业 AI/ML 与软件开发结合起来，解决复杂工程问题，并做成工程师能检查、能使用的工具。</p>
+        <p class="cv-location">英国林肯</p>
+        <p class="cv-print-contact"><a href="mailto:sgyliu@gmail.com">sgyliu@gmail.com</a> · <a href="https://sgyliu8.github.io/zh/cv/">sgyliu8.github.io/zh/cv/</a></p>
         <div class="cv-actions no-print">
-          <button class="button button-dark" type="button" data-print>打印 / 保存为 PDF</button>
-          <a class="button button-outline-dark" href="mailto:sgyliu@gmail.com"><img src="../../assets/icons/mail.svg" width="18" height="18" alt="" aria-hidden="true">电子邮件</a>
+          <button class="button" type="button" data-print>打印或保存为 PDF</button>
+          <a class="button button-quiet" href="mailto:sgyliu@gmail.com">发送邮件</a>
+        </div>
+        <p class="cv-updated no-print">更新于 2026 年 12 月</p>
+
+        <div class="cv-facts">
+          <div><strong>整机性能</strong><span>克兰菲尔德大学博士</span></div>
+          <div><strong>AI4Engineering</strong><span>2026 年起在西门子能源负责</span></div>
+          <div><strong>10+ 年</strong><span>工业界与高校科研</span></div>
+          <div><strong>3 个国家</strong><span>在英国、意大利和中国从事工程工作</span></div>
         </div>
       </section>
 
-      <section class="cv-profile" aria-labelledby="profile-title">
-        <h2 class="cv-profile-label" id="profile-title">个人简介</h2>
-        <div class="cv-profile-copy"><p>我的经历覆盖无人机气动、航空发动机性能与诊断、旋转机械传感及工业研发，跨越英国、意大利和中国。从问题定义与试验证据，到数值方法、数据流程和可用软件，我持续参与整个技术过程，并承担技术路线规划、概念验证交付、校企合作与博士生工业指导。</p></div>
+      <section class="cv-section" id="profile" aria-labelledby="profile-title">
+        <h2 class="cv-section-title" id="profile-title">个人简介</h2>
+        <div>
+          <p class="cv-section-lead">理解物理，测量系统，从数据中学习，再把这些认识转化为更好的工程决策。</p>
+          <p class="cv-prose">我的经历覆盖无人机气动、航空发动机性能与诊断、旋转机械传感及工业研发，跨越英国、意大利和中国。从问题定义与试验证据，到数值方法、数据流程，再到工程师真正使用的软件，我参与整个技术过程，并承担技术路线规划、概念验证交付、校企合作与博士生工业指导。</p>
+          <div class="cv-pillars">
+            <div class="cv-tile">
+              <h3>领域深度</h3>
+              <p>热力学、部件匹配、非设计工况性能、可运行性、故障诊断与模型—试验关联。</p>
+            </div>
+            <div class="cv-tile">
+              <h3>动手开发</h3>
+              <p>测量与数据流程、工业图像分析、科学计算、桌面与网页工具、可复现分析。</p>
+            </div>
+            <div class="cv-tile">
+              <h3>工程交付</h3>
+              <p>问题定义、技术路线、概念验证、校企合作、博士生工业指导与工程交接。</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="cv-section" aria-labelledby="experience-title">
+      <section class="cv-section" id="experience" aria-labelledby="experience-title">
         <h2 class="cv-section-title" id="experience-title">工作经历</h2>
         <div>
           <article class="cv-entry">
-            <div>
+            <div class="cv-entry-logo" aria-hidden="true"><img src="/assets/img/logos/siemens-energy-colour.png" alt="" width="291" height="101" decoding="async"></div>
+            <div class="cv-entry-body">
               <h3>工程 AI 顾问（AI Consultant for Engineering）</h3>
               <p class="cv-place">西门子能源 · AI &amp; Enterprise · 英国林肯</p>
               <ul>
                 <li>在 AI &amp; Enterprise 组织担任 AI4Engineering 主要负责人，专注复杂工程 AI 项目。</li>
                 <li>将工程问题转化为技术需求、适用的数据与模型方案，以及以领域知识为基础的评估计划。</li>
-                <li>运用燃气轮机、测量和工业成像经验，连接方法与软件开发、工程复核、验证及实际应用。</li>
+                <li>运用燃气轮机、测量和工业成像经验，把方法与软件开发同工程复核、验证及实际应用连接起来。</li>
               </ul>
+              <p class="cv-tags"><span>问题与数据定义</span><span>计算机视觉与 AI/ML</span><span>评估与可用工具</span></p>
             </div>
             <time datetime="2026-09">2026 年 9 月—至今</time>
           </article>
 
-          <article class="cv-entry">
-            <div>
+          <article class="cv-entry" data-continued>
+            <div class="cv-entry-logo" aria-hidden="true"></div>
+            <div class="cv-entry-body">
               <h3>高级工程师（研发）</h3>
               <p class="cv-place">西门子能源 · Core Engineering &amp; Development · 英国林肯</p>
               <ul>
                 <li>开发融合物理机理与数据的方法，用于燃气轮机热力学循环分析、整机性能建模和故障诊断。</li>
-                <li>规划并实施试验与工程验证，融合光学、声学、振动及先进测量技术。</li>
+                <li>规划并实施试验与工程验证，融合光学、声学、振动及其他先进测量技术。</li>
                 <li>开发面向工业成像与测温漆解读的 AI/ML 和计算机视觉流程，连接图像采集、数据处理与工程复核。</li>
-                <li>主导企业概念验证（PoC）项目和校企科研合作，为博士研究人员提供工业指导，推动项目从技术路线定义与科研攻关走向工程验证。</li>
+                <li>主导企业概念验证（PoC）项目和校企科研合作，为博士研究人员提供工业指导，推动项目从技术路线、科研攻关走向工程验证。</li>
               </ul>
+              <p class="cv-tags"><span>性能与诊断</span><span>测量与试验</span><span>模型—试验关联</span><span>工业成像</span></p>
+              <p class="cv-note">西门子能源的工业工作仅作概括性描述，以保护雇主与合作方的保密信息。</p>
             </div>
             <time datetime="2024-06">2024 年 6 月—2026 年 9 月</time>
           </article>
 
           <article class="cv-entry">
-            <div>
+            <div class="cv-entry-logo" aria-hidden="true"><img src="/assets/img/logos/polimi.svg" alt="" width="131" height="43" decoding="async"></div>
+            <div class="cv-entry-body">
               <h3>博士后研究员</h3>
               <p class="cv-place">米兰理工大学机械工程系（DMEC）· 意大利米兰</p>
               <ul>
                 <li>在意大利 PRIN2020 国家研究计划下，开发无线数据采集与智能网状传感系统，实现旋转齿轮应变、振动和声学信号的实时多点测量。</li>
-                <li>设计端到端软硬件架构，涵盖传感器接口、同步采集、无线通信、信号处理和数据管理。</li>
-                <li>在齿轮试验台上完成系统集成与验证，实现可重复的动态测量，并支持先进噪声与振动研究。</li>
+                <li>设计端到端软硬件架构：传感器接口、同步采集、无线通信、信号处理和数据管理。</li>
+                <li>在动态齿轮试验台上完成系统集成与验证，获得可重复的动态测量结果，支撑先进噪声与振动研究。</li>
               </ul>
+              <p class="cv-tags"><span>无线数据采集</span><span>智能传感</span><span>应变、振动与声学</span><span>试验台集成</span></p>
+              <p class="cv-links"><a href="https://patents.google.com/patent/WO2025108683A1/en" rel="noreferrer">已公开的专利申请 ↗</a><a href="https://hypergears.it/politecniqye-of-milan/" rel="noreferrer">Hypergears 项目团队介绍 ↗</a></p>
             </div>
             <time datetime="2022-05">2022 年 5 月—2024 年 5 月</time>
           </article>
 
           <article class="cv-entry">
-            <div>
+            <div class="cv-entry-logo" aria-hidden="true"><img class="cv-logo-pair" src="/assets/img/logos/cranfield.png" alt="" width="292" height="292" decoding="async"><img class="cv-logo-pair-wide" src="/assets/img/logos/avic.png" alt="" width="200" height="55" decoding="async"></div>
+            <div class="cv-entry-body">
               <h3>航空发动机性能与诊断研究员</h3>
               <p class="cv-place">克兰菲尔德大学 · 中国航空工业集团有限公司（AVIC）合作项目 · 英国克兰菲尔德</p>
               <ul>
                 <li>开发并集成航空发动机性能仿真、气路诊断、状态预测及热端部件蠕变寿命评估算法。</li>
-                <li>开发试验数据接口，集成分析模块，并基于试验台数据验证模型输出。</li>
-                <li>为克兰菲尔德大学—AVIC 合作项目交付一体化航空发动机诊断平台，将研究方法转化为经过验证的工程功能，并完成正式技术文档与工程师实践培训。</li>
+                <li>开发试验数据接口，集成分析模块，并用试验台数据校核模型输出。</li>
+                <li>为克兰菲尔德大学—AVIC 合作项目交付一体化航空发动机诊断平台，把研究方法转化为经过验证的工程功能，并完成正式技术文档与工程师实践培训。</li>
               </ul>
+              <p class="cv-tags"><span>性能仿真</span><span>气路诊断</span><span>状态预测</span><span>蠕变寿命</span></p>
+              <p class="cv-links"><a href="https://doi.org/10.1115/GT2020-15740" rel="noreferrer">相关 ASME 论文 ↗</a></p>
             </div>
             <time datetime="2016-11">2016 年 11 月—2021 年 8 月</time>
           </article>
 
           <article class="cv-entry">
-            <div>
+            <div class="cv-entry-logo" aria-hidden="true"><img src="/assets/img/logos/xag.svg" alt="" width="70" height="25" decoding="async"></div>
+            <div class="cv-entry-body">
               <h3>控制与算法工程师 / 气动研发工程师</h3>
               <p class="cv-place">极飞科技（XAG）· 中国广州</p>
               <ul>
-                <li>参与螺旋桨—电机性能匹配、无人机气动设计、CFD 和气动声学分析。</li>
-                <li>开发机体测试验证平台及用于飞行控制仪器的减振方案。</li>
+                <li>参与螺旋桨—电机性能匹配、无人机气动设计、CFD 和气动声学分析，其中包括 P20 螺旋桨的原创设计。</li>
+                <li>开发机体测试验证平台及用于飞行控制仪器的减振方案，该方案获授权中国实用新型专利。</li>
               </ul>
+              <p class="cv-tags"><span>螺旋桨设计与匹配</span><span>CFD 与气动声学</span><span>振动控制</span></p>
+              <p class="cv-links"><a href="https://patents.google.com/patent/CN205872433U/en" rel="noreferrer">已授权实用新型 ↗</a><a href="/zh/#work">查看 P20 螺旋桨三维模型</a></p>
             </div>
             <time datetime="2015-10">2015 年 10 月—2016 年 10 月</time>
           </article>
         </div>
       </section>
 
-      <section class="cv-section cv-print-page" aria-labelledby="education-title">
+      <section class="cv-section" id="education" aria-labelledby="education-title">
         <h2 class="cv-section-title" id="education-title">教育与专业资格</h2>
         <div class="cv-education-grid">
-          <article class="cv-education-card">
+          <article class="cv-education-card cv-tile">
+            <div class="cv-education-logo" aria-hidden="true"><img src="/assets/img/logos/cranfield.png" alt="" width="292" height="292" decoding="async"></div>
             <h3>航空动力系统博士</h3>
             <p>克兰菲尔德大学 · 燃气轮机性能研究组</p>
-            <p>论文：再热燃气轮机热力学循环分析与性能仿真</p>
-            <span>2016—2022</span>
+            <p class="cv-edu-detail">论文：再热燃气轮机热力学循环分析与性能仿真。研究涵盖循环架构、部分负荷控制、部件相互作用与环境条件影响；成果发表于 ASME Turbo Expo 2024 和 Proc. IMechE Part A（2025）。</p>
+            <span class="cv-date">2016—2022</span>
           </article>
-          <article class="cv-education-card">
+          <article class="cv-education-card cv-tile">
+            <div class="cv-education-logo" aria-hidden="true"><img src="/assets/img/logos/imperial.png" alt="" width="700" height="77" decoding="async"></div>
             <h3>高级航空工程硕士</h3>
-            <p>帝国理工学院 · 流体力学与降阶建模</p>
-            <span>2014—2015</span>
+            <p>帝国理工学院</p>
+            <p class="cv-edu-detail">流体力学与降阶建模。</p>
+            <span class="cv-date">2014—2015</span>
           </article>
-          <article class="cv-education-card">
+          <article class="cv-education-card cv-tile">
+            <div class="cv-education-logo" aria-hidden="true"><img src="/assets/img/logos/liverpool.svg" alt="" width="567" height="145" decoding="async"></div>
             <h3>航空航天工程学士</h3>
-            <p>利物浦大学 · 一等荣誉学位</p>
-            <span>2011—2014</span>
+            <p>利物浦大学</p>
+            <p class="cv-edu-detail">一等荣誉学位。</p>
+            <span class="cv-date">2011—2014</span>
           </article>
-          <article class="cv-education-card">
+          <article class="cv-education-card cv-tile">
+            <div class="cv-education-logo" aria-hidden="true"><span class="cv-ceng-mark">CEng</span></div>
             <h3>英国特许工程师（CEng）</h3>
-            <p>英国工程委员会注册 · 英国机械工程师学会（IMechE）</p>
-            <span>CEng · IMechE</span>
+            <p>英国工程委员会注册</p>
+            <p class="cv-edu-detail">英国机械工程师学会（IMechE）。</p>
+            <span class="cv-date">CEng · IMechE</span>
           </article>
         </div>
       </section>
 
-      <section class="cv-section" aria-labelledby="publications-title">
-        <h2 class="cv-section-title" id="publications-title">精选论文</h2>
-        <ol class="cv-record-list">
-          <li>
-            <strong>Off-design performance control and simulation for gas turbine engines with sequential combustors</strong>
-            <span>Yi-Guang Li &amp; Yang Liu · Proceedings of the Institution of Mechanical Engineers, Part A: Journal of Power and Energy, 2025 · </span>
-            <a href="https://doi.org/10.1177/09576509251327695" rel="noreferrer">DOI: 10.1177/09576509251327695</a>
-          </li>
-          <li>
-            <strong>Performance Simulation and Off-Design Performance Control of Reheat Gas Turbine Engines</strong>
-            <span>Yi-Guang Li &amp; Yang Liu · ASME Turbo Expo 2024 · GT2024-124937 · </span>
-            <a href="https://doi.org/10.1115/GT2024-124937" rel="noreferrer">DOI: 10.1115/GT2024-124937</a>
-          </li>
-          <li>
-            <strong>An Integrated Principal Component Analysis, Artificial Neural Network and Gas Path Analysis Approach for Multi-Component Fault Diagnostics of Gas Turbine Engines</strong>
-            <span>O. Alozie, Y.-G. Li, P. Pilidis, Y. Liu et al. · ASME Turbo Expo 2020 · GT2020-15740 · </span>
-            <a href="https://doi.org/10.1115/GT2020-15740" rel="noreferrer">DOI: 10.1115/GT2020-15740</a>
-          </li>
-        </ol>
-      </section>
-
-      <section class="cv-section" aria-labelledby="patents-title">
-        <h2 class="cv-section-title" id="patents-title">专利与公开专利申请</h2>
-        <ol class="cv-record-list">
-          <li>
-            <strong>Sensor system for a rotating gear wheel</strong>
-            <span>已公开的 PCT 专利申请 · 发明人：Roberto Palazzetti、刘杨 · 申请人：米兰理工大学 · WO2025108683A1 · </span>
-            <a href="https://patents.google.com/patent/WO2025108683A1/en" rel="noreferrer">查看公开记录</a>
-          </li>
-          <li>
-            <strong>无人机的减振组件及具有其的无人机</strong>
-            <span>已授权的中国实用新型专利 · 发明人：刘杨 · 申请人：广州极飞科技有限公司 · CN205872433U · 2017 · </span>
-            <a href="https://patents.google.com/patent/CN205872433U/en" rel="noreferrer">查看公开记录</a>
-          </li>
-        </ol>
-      </section>
-
-      <section class="cv-section" aria-labelledby="capabilities-title">
+      <section class="cv-section" id="capabilities" aria-labelledby="capabilities-title">
         <h2 class="cv-section-title" id="capabilities-title">专业能力</h2>
-        <div class="cv-capability-grid">
-          <article class="cv-capability-card cv-capability-card-featured">
-            <h3>燃气轮机整机性能与热力学</h3>
-            <p>热力循环、部件匹配、设计点与非设计点性能、控制耦合及可运行性。将部件行为与整机层面的工程判断联系起来。</p>
-          </article>
-          <article class="cv-capability-card">
-            <h3>工业 AI 与计算机视觉</h3>
-            <p>图像分析、分割、异常检测方法和模型评估。建立数据整理与人工复核流程，让 AI 输出能够按照工程需求进行评价。</p>
-          </article>
-          <article class="cv-capability-card">
-            <h3>测量、试验与工程验证</h3>
-            <p>光学、应变、振动和声学测量，无线数据采集、信号处理与试验台集成。以标定、重复性和不确定性约束结果解释。</p>
-          </article>
-          <article class="cv-capability-card">
-            <h3>故障诊断与测量方案设计</h3>
-            <p>气路分析、性能退化、状态预测与热端寿命评估；利用敏感性、参数可辨识性和测点组合选择，把诊断问题转化为有用的观测。</p>
-          </article>
-          <article class="cv-capability-card">
-            <h3>科学成像与三维流程</h3>
-            <p>色彩与光谱分析、受控采集、多视角几何和重建原型。保留原始图像、派生表示与证据之间的联系。</p>
-          </article>
-          <article class="cv-capability-card">
-            <h3>工程软件与技术交付</h3>
-            <p>科学计算后端、桌面与网页界面、版本化数据和可复现分析。推动方法完成实现、测试、技术文档和工程交接。</p>
-          </article>
+        <div>
+          <div class="cv-capability-grid">
+            <article class="cv-capability-card cv-capability-card-featured cv-tile">
+              <h3>燃气轮机整机性能与热力学</h3>
+              <p>热力循环、部件匹配、设计点与非设计点性能、控制耦合及可运行性。将部件行为与整机层面的工程判断联系起来。</p>
+            </article>
+            <article class="cv-capability-card cv-tile">
+              <h3>工业 AI 与计算机视觉</h3>
+              <p>图像分析、分割、异常检测方法和模型评估。建立数据整理与人工复核流程，让 AI 输出能够按照工程需求进行评价。</p>
+            </article>
+            <article class="cv-capability-card cv-tile">
+              <h3>测量、试验与工程验证</h3>
+              <p>光学、应变、振动和声学测量，无线数据采集、信号处理与试验台集成。以标定、重复性和不确定性约束结果解释。</p>
+            </article>
+            <article class="cv-capability-card cv-tile">
+              <h3>故障诊断与测量方案设计</h3>
+              <p>气路分析、性能退化、状态预测与热端寿命评估；利用敏感性、参数可辨识性和测点组合选择，把诊断问题转化为有用的观测。</p>
+            </article>
+            <article class="cv-capability-card cv-tile">
+              <h3>科学成像与三维流程</h3>
+              <p>色彩与光谱分析、受控采集、多视角几何和重建原型。保留原始图像、派生表示与证据之间的联系。</p>
+            </article>
+            <article class="cv-capability-card cv-tile">
+              <h3>工程软件与技术交付</h3>
+              <p>科学计算后端、桌面与网页界面、版本化数据和可复现分析。推动方法完成实现、测试、技术文档和工程交接。</p>
+            </article>
+          </div>
+          <div class="cv-leadership">
+            <p>技术领导力</p>
+            <ul>
+              <li>技术路线规划</li>
+              <li>PoC 项目主导</li>
+              <li>博士生工业指导</li>
+              <li>科研成果工程化</li>
+            </ul>
+          </div>
         </div>
       </section>
 
+      <section class="cv-section" id="method" aria-labelledby="method-title">
+        <h2 class="cv-section-title" id="method-title">工作方法</h2>
+        <div>
+          <p class="cv-section-lead">从问题到决策，分四步。</p>
+          <ol class="cv-steps">
+            <li><h3>定义问题</h3><p>物理机制、运行条件、约束与验收标准。</p></li>
+            <li><h3>评价证据</h3><p>标定、可追溯性、代表性与不确定性。</p></li>
+            <li><h3>验证模型</h3><p>以合格证据检验，核查适用边界与失效模式。</p></li>
+            <li><h3>决策、部署与监测</h3><p>形成决策、工具或流程，并说明不确定性与监测方法。</p></li>
+          </ol>
+          <div class="cv-gates">
+            <div class="cv-tile"><span>证据质量</span><p>证据是否适用于这项决策？</p></div>
+            <div class="cv-tile"><span>模型有效性</span><p>模型是否得到合格证据的支持？</p></div>
+          </div>
+          <p class="cv-gate-note">任一检查未通过，都在部署前返回相应的上游阶段。</p>
+        </div>
+      </section>
 
-      <section class="cv-section" aria-labelledby="toolkit-title">
+      <section class="cv-section" id="research" aria-labelledby="research-title">
+        <h2 class="cv-section-title" id="research-title">论文与专利</h2>
+        <div>
+          <h3 class="cv-subhead" id="publications-title">精选论文</h3>
+          <ol class="cv-record-list" aria-labelledby="publications-title">
+            <li>
+              <span class="cv-year">2025</span>
+              <div>
+                <strong>Off-design performance control and simulation for gas turbine engines with sequential combustors</strong>
+                <span class="cv-record-meta">Yi-Guang Li &amp; Yang Liu · Proceedings of the Institution of Mechanical Engineers, Part A: Journal of Power and Energy</span>
+                <a href="https://doi.org/10.1177/09576509251327695" rel="noreferrer">DOI: 10.1177/09576509251327695</a>
+              </div>
+            </li>
+            <li>
+              <span class="cv-year">2024</span>
+              <div>
+                <strong>Performance Simulation and Off-Design Performance Control of Reheat Gas Turbine Engines</strong>
+                <span class="cv-record-meta">Yi-Guang Li &amp; Yang Liu · ASME Turbo Expo 2024 · GT2024-124937</span>
+                <a href="https://doi.org/10.1115/GT2024-124937" rel="noreferrer">DOI: 10.1115/GT2024-124937</a>
+              </div>
+            </li>
+            <li>
+              <span class="cv-year">2020</span>
+              <div>
+                <strong>An Integrated Principal Component Analysis, Artificial Neural Network and Gas Path Analysis Approach for Multi-Component Fault Diagnostics of Gas Turbine Engines</strong>
+                <span class="cv-record-meta">O. Alozie, Y.-G. Li, P. Pilidis, Y. Liu et al. · ASME Turbo Expo 2020 · GT2020-15740</span>
+                <a href="https://doi.org/10.1115/GT2020-15740" rel="noreferrer">DOI: 10.1115/GT2020-15740</a>
+              </div>
+            </li>
+          </ol>
+
+          <h3 class="cv-subhead" id="patents-title">专利与公开专利申请</h3>
+          <ol class="cv-record-list" aria-labelledby="patents-title">
+            <li>
+              <span class="cv-year">2025</span>
+              <div>
+                <strong>Sensor system for a rotating gear wheel</strong>
+                <span class="cv-record-meta">已公开的 PCT 专利申请 · 发明人：Roberto Palazzetti、刘杨 · 申请人：米兰理工大学 · WO2025108683A1</span>
+                <a href="https://patents.google.com/patent/WO2025108683A1/en" rel="noreferrer">查看公开记录 ↗</a>
+              </div>
+            </li>
+            <li>
+              <span class="cv-year">2017</span>
+              <div>
+                <strong>无人机的减振组件及具有其的无人机</strong>
+                <span class="cv-record-meta">已授权的中国实用新型专利 · 发明人：刘杨 · 申请人：广州极飞科技有限公司 · CN205872433U</span>
+                <a href="https://patents.google.com/patent/CN205872433U/en" rel="noreferrer">查看公开记录 ↗</a>
+              </div>
+            </li>
+          </ol>
+          <p class="cv-record-note">以上为精选，并非完整列表；专利类型以所引公开记录为准。</p>
+        </div>
+      </section>
+
+      <section class="cv-section" id="development" aria-labelledby="development-title">
+        <h2 class="cv-section-title" id="development-title">开发实践</h2>
+        <div>
+          <p class="cv-toolkit-intro">三个公开项目。每个项目都写明哪些已经验证，哪些还没有。</p>
+          <div class="cv-projects">
+            <article class="cv-project cv-tile">
+              <p class="cv-project-kicker">检测照明、网页游戏与视觉模型</p>
+              <h3>第二束光（Second Light）</h3>
+              <p class="cv-project-desc">在真实的金属零件照片上移动光源，把缺陷找出来。照片来自 M²AD 公开研究数据集，每个零件有十种照明。我训练的视觉模型会预测零件在未见光照下的样子。</p>
+              <p class="cv-status"><span><strong>已验证</strong>在标注的缺陷区域内，模型重新打光的图像比输入照片更接近真实照片（平均误差 0.072，对比 0.117）。</span><span><strong>尚未验证</strong>挑选能显出缺陷的光源：留出测试照片中的 38 个缺陷，找到 0 个，因此游戏以数据集自身的标注计分。</span></p>
+              <p class="cv-project-links"><a href="/lab/second-light/?lang=zh">体验「第二束光」</a><a href="https://huggingface.co/sgyliu8/second-light" rel="noreferrer">模型卡 ↗</a></p>
+            </article>
+            <article class="cv-project cv-tile">
+              <p class="cv-project-kicker">科学成像 · Python 与 PySide6</p>
+              <h3>HyperLab</h3>
+              <p class="cv-project-desc">成像与光谱数据分析桌面工作台：区域比较、统计分析、科研绘图与关联来源的导出。</p>
+              <p class="cv-status"><span><strong>已验证</strong>分析流程（公开示例为合成数据）。</span><span><strong>尚未验证</strong>相机标定与材料解释。</span></p>
+              <p class="cv-project-links"><a href="https://github.com/sgyliu8/Hyper" rel="noreferrer">查看 GitHub ↗</a></p>
+            </article>
+            <article class="cv-project cv-tile">
+              <p class="cv-project-kicker">Physical AI 学习实践 · LeLab、LeRobot 与 ACT</p>
+              <h3>SO101 学习实验台</h3>
+              <p class="cv-project-desc">从遥操作示范与双相机录制，到 ACT 模仿学习实验。</p>
+              <p class="cv-status"><span><strong>已验证</strong>真实录制、数据读回与训练断点恢复。</span><span><strong>尚未验证</strong>自主抓放与分拣。</span></p>
+              <p class="cv-project-links"><a href="https://github.com/sgyliu8/LeRobot" rel="noreferrer">查看 GitHub ↗</a></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section" id="toolkit" aria-labelledby="toolkit-title">
         <h2 class="cv-section-title" id="toolkit-title">常用工具与方法</h2>
         <div>
           <p class="cv-toolkit-intro">结合当前开发项目与过往工程经历，按实际解决的问题整理工具和方法。</p>
@@ -300,23 +423,7 @@
         </div>
       </section>
 
-      <section class="cv-section" aria-labelledby="development-title">
-        <h2 class="cv-section-title" id="development-title">开发实践选例</h2>
-        <ul class="cv-record-list">
-          <li>
-            <strong>HyperLab——成像与光谱分析</strong>
-            <span>区域比较、统计分析、科研绘图与关联来源的导出工作台。公开示例为合成数据，不代表相机标定或材料性能验证。</span>
-            <a href="https://github.com/sgyliu8/Hyper" rel="noreferrer">GitHub ↗</a>
-          </li>
-          <li>
-            <strong>SO101 实验台——Physical AI 学习</strong>
-            <span>集成 LeLab/LeRobot，支持受监督示范、双相机数据与 ACT 训练实验。真实录制和断点恢复已验证，自主任务效果尚未验证。</span>
-            <a href="https://github.com/sgyliu8/LeRobot" rel="noreferrer">GitHub ↗</a>
-          </li>
-        </ul>
-      </section>
-
-      <section class="cv-section" aria-labelledby="additional-title">
+      <section class="cv-section" id="additional" aria-labelledby="additional-title">
         <h2 class="cv-section-title" id="additional-title">其他信息</h2>
         <div class="cv-meta-grid">
           <div>
@@ -329,31 +436,36 @@
           </div>
           <div>
             <h3>工作之外</h3>
-            <p>遥控航空模型、网球与骑行</p>
+            <p>长期航模爱好者；四次纸飞机比赛夺冠（三次在克兰菲尔德，一次在利物浦）；骑行与网球。</p>
           </div>
         </div>
       </section>
-
-      <section class="cv-section no-print" aria-labelledby="contact-title">
-        <h2 class="cv-section-title" id="contact-title">联系方式</h2>
-        <div class="cv-contact">
-          <a href="mailto:sgyliu@gmail.com"><img src="../../assets/icons/mail.svg" width="18" height="18" alt="" aria-hidden="true">电子邮件</a>
-          <a href="https://www.linkedin.com/in/yliu991/" rel="me noreferrer"><img src="../../assets/icons/linkedin.svg" width="18" height="18" alt="" aria-hidden="true">LinkedIn</a>
-          <a href="/zh/">个人主页</a>
-        </div>
-      </section>
     </div>
+
+    <section class="contact-section on-dark no-print" id="contact" aria-labelledby="contact-label contact-title">
+      <div class="container-narrow">
+        <p class="section-label" id="contact-label">联系方式</p>
+        <h2 id="contact-title">一起解决有挑战的工程问题。</h2>
+        <div class="contact-copy">
+          <p>欢迎在燃气轮机性能、工程 AI 与科学计算软件方面开展合作，也欢迎整机总工程师、首席专家及高级研发技术领导岗位的机会。</p>
+          <div class="contact-actions">
+            <a class="button button-on-dark" href="mailto:sgyliu@gmail.com"><img src="/assets/icons/mail.svg" width="18" height="18" alt="" aria-hidden="true">沟通岗位或项目</a>
+            <a class="button button-outline-dark" href="https://www.linkedin.com/in/yliu991/" rel="me noreferrer"><img src="/assets/icons/linkedin.svg" width="18" height="18" alt="" aria-hidden="true">LinkedIn 联系</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-layout">
+    <div class="container footer-layout">
       <div>
-        <strong>刘杨博士</strong>
-        <p>CEng · 燃气轮机整机性能 · 工业 AI/ML · 公开简历 · 仅列出有限的公开联系方式 · 不包含家庭地址和电话号码</p>
+        <strong>刘杨博士，CEng</strong>
+        <p>公开简历。仅列出有限的公开联系方式，不包含家庭地址和电话号码。</p>
       </div>
-      <p class="footer-note">本网站观点仅代表本人。网站仅包含可公开查证或本人独立形成的材料，不包含雇主或合作方的保密信息。</p>
+      <p class="footer-note">本网站观点仅代表本人。网站仅包含可公开查证或本人独立形成的材料，不包含现任或历任雇主及合作方的保密信息。机构名称与标识仅用于说明本人经历。</p>
       <div class="footer-meta">
-        <a href="/zh/">返回首页</a>
+        <a href="/zh/">返回个人主页</a>
         <span>© <span data-year>2026</span> 刘杨</span>
       </div>
     </div>
