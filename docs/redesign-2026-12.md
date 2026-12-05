@@ -233,3 +233,70 @@ at request time; the shipped `app.js` is unchanged.
   (`second-light-best`, a single number, never sent anywhere): approved.
   The homepage, CV and their Chinese versions still use no storage or
   cookies, as the CI browser test requires.
+
+## Round 3 — portrait, shorter copy, Siemens Energy logo (5 December 2026)
+
+The owner reviewed the live page and raised three problems: the portrait
+was low resolution, the page carried too much prose, and the Siemens Energy
+logo in the experience timeline was invisible (a white logo on a white
+card).
+
+### Portrait
+
+- Source: the owner's studio photograph supplied in chat (2000 × 1331 JPEG,
+  white backdrop, SHA-256
+  `3206802483dad5ffca7e06c9ae26e10ad5fe9b3ae13ca58d7bb7ef612d7cd6f5`).
+  The original is not committed; only the derived sizes are.
+- Processing (Pillow, NumPy, SciPy; mild by design, no retouching of face or
+  skin):
+  - head-and-shoulders square crop, box (550, 90, 1370, 910);
+  - backdrop matte from near-white pixels connected to the frame edge,
+    1.4 px feather; the white studio sweep is replaced by the site's light
+    grey (`#f5f5f7` to `#e6e6eb`, faint central glow);
+  - highlight roll-off above 0.80 (slope 0.78), slight midtone contrast,
+    red channel × 0.985;
+  - soft key-light falloff centred at (0.47 w, 0.40 h).
+- Output in `assets/img/profile/`: `yang-headshot-96/192/384/640.webp` and
+  `yang-headshot-192/640.jpg`. The hero serves 192w/384w/640w through
+  `srcset`, so a 2× or 3× screen gets the 384 px file for a 136 px (112 px on
+  phones) circle. The nav avatar on the homepage and both CV pages uses
+  96/192.
+- The older `yang-portrait-*` files stay: the social share card source
+  (`og-card*.svg`) still uses them.
+
+### Siemens Energy logo
+
+- New `assets/img/logos/siemens-energy-colour.png`: the approved white PNG
+  recoloured to the brand's two colours, "SIEMENS" in petrol `#009999` and
+  "energy" in purple `#641E8C` (values from the public-domain logo on
+  Wikimedia Commons; no file was downloaded). The white original is kept.
+- All eight timeline and education logos were checked to load and show on
+  the light cards.
+- Observed but not acted on: siemens-energy.com now redirects to a page
+  announcing a combined brand, Omterra. Whether the page should change the
+  company name or logo is the owner's call.
+
+### Shorter copy with Details disclosures
+
+- Rule: each block shows a heading and one key line; the longer text sits
+  behind a native `<details class="more">` with a "Details" / "详情" label
+  and a + icon that turns into ×. No script, no dialog, keyboard operable,
+  44 px target, reduced-motion and print rules included.
+- Ten disclosures per page (six expertise cards, four work cards). Profile
+  became one lead paragraph; experience, research, lab, framework, beyond
+  and contact copy were shortened; HyperLab and SO101 now show a
+  "Tested" / "Not yet" pair.
+- Text shown at load (`main`, closed disclosures): English 1,694 → 1,220
+  words (−28 %); Chinese 3,272 → 2,336 characters plus Latin words (−29 %).
+- All validator-protected phrases are kept; English and Chinese changed
+  together.
+
+### Round-3 checks (5 December 2026, before push)
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `npm run check` (16 HTML, 414 public files, 0 broken references) | PASS | static check |
+| Analytics unit tests, 22/22 | PASS | unit test |
+| EN and ZH at 1440 px (2×) and 390 px (3×, touch): sharp portrait file chosen, all logos load, Siemens Energy logo visible, 10 Details closed at load, open/close by click, Enter and Space, 44 px target, no overflow with all open, one `h1`, no dialog, no storage, no cookies, menu open and Escape (390 px), no 4xx/5xx, no console errors — 42/42 | PASS | local headless browser |
+| Screenshot review of portrait, logo, expertise, work, lab, framework, about | PASS | agent visual review of local screenshots (owner review pending) |
+| Physical phone | NOT_RUN (owner) | — |

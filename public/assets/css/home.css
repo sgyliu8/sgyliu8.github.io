@@ -530,16 +530,24 @@ main:focus {
 }
 
 .hero-portrait {
-  width: 104px;
-  height: 104px;
-  margin: 0 auto 22px;
+  display: block;
+  width: 136px;
+  height: 136px;
+  margin: 0 auto 24px;
 }
 
 .hero-portrait img {
-  width: 104px;
-  height: 104px;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .hero-portrait {
+    width: 112px;
+    height: 112px;
+  }
 }
 
 .hero-name {
@@ -754,22 +762,15 @@ main:focus {
   text-align: center;
 }
 
-.about-columns {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 48px);
-  max-width: var(--wide);
-  margin: clamp(48px, 7vw, 80px) auto 0;
-}
-
-.about-columns p {
+.about-lead {
+  max-width: 760px;
+  margin: clamp(28px, 4vw, 40px) auto 0;
   color: var(--graphite);
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-.about-columns p.large-copy {
-  color: var(--ink);
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  text-align: center;
+  text-wrap: pretty;
 }
 
 /* ---------- Expertise ---------- */
@@ -1552,9 +1553,13 @@ main:focus {
   font-size: 14px;
 }
 
+.development-copy .development-status + .development-status {
+  margin-top: 4px;
+}
+
 .development-status strong {
-  display: block;
-  margin-bottom: 2px;
+  display: inline;
+  margin-right: 8px;
   color: var(--on-dark);
   font-weight: 600;
 }
@@ -1892,11 +1897,6 @@ main:focus {
     grid-column: span 2;
   }
 
-  .about-columns {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 680px;
-  }
-
   .work-featured .work-body,
   .work-card,
   .work-xag {
@@ -2061,5 +2061,146 @@ main:focus {
 @media (max-width: 760px) {
   .profile-facts {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Details on demand ("+" disclosures) ---------- */
+
+.expertise-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.expertise-card .expertise-line {
+  margin-top: 10px;
+  color: var(--graphite);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.expertise-featured .expertise-line {
+  max-width: 520px;
+  color: var(--on-dark-muted);
+  font-size: clamp(17px, 1.6vw, 21px);
+}
+
+.expertise-card .more {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.expertise-featured .more {
+  margin-top: 0;
+}
+
+.more {
+  margin-top: 14px;
+}
+
+.more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 999px;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+
+.more-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 50%;
+  transition: transform 240ms ease, background-color 200ms ease;
+}
+
+.more-icon::before,
+.more-icon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  content: "";
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.more-icon::after {
+  transform: rotate(90deg);
+}
+
+.more > summary:hover .more-icon {
+  background: #424245;
+}
+
+.more[open] .more-icon {
+  transform: rotate(45deg);
+}
+
+.more-body {
+  padding-top: 4px;
+}
+
+.more-body p + p {
+  margin-top: 10px;
+}
+
+.more[open] .more-body {
+  animation: more-in 260ms ease both;
+}
+
+@keyframes more-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.on-dark .more > summary,
+.expertise-featured .more > summary {
+  color: #fff;
+}
+
+.on-dark .more-icon,
+.expertise-featured .more-icon {
+  color: var(--ink);
+  background: #fff;
+}
+
+.on-dark .more > summary:hover .more-icon,
+.expertise-featured .more > summary:hover .more-icon {
+  background: #d2d2d7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-icon {
+    transition: none;
+  }
+
+  .more[open] .more-body {
+    animation: none;
+  }
+}
+
+@media print {
+  .more > summary {
+    display: none;
   }
 }
