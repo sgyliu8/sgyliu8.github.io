@@ -285,9 +285,10 @@ card).
   Wikimedia Commons; no file was downloaded). The white original is kept.
 - All eight timeline and education logos were checked to load and show on
   the light cards.
-- Observed but not acted on: siemens-energy.com now redirects to a page
-  announcing a combined brand, Omterra. Whether the page should change the
-  company name or logo is the owner's call.
+- Observed: siemens-energy.com now redirects to a page announcing a combined
+  brand, Omterra. Owner decision (5 December 2026): keep the "Siemens Energy"
+  name in all copy and keep the existing Siemens Energy logo; do not add
+  Omterra. Recorded in `docs/profile-context.md`.
 
 ### Shorter copy with Details disclosures
 
@@ -395,3 +396,59 @@ Result in local Chrome: English 5 pages, Chinese 5 pages.
 | Print to PDF, A4, EN and ZH page review | PASS | local headless Chrome PDF + agent visual review |
 | Real printer, Safari/Firefox print | NOT_RUN | — |
 | Physical phone | NOT_RUN (owner) | — |
+
+## Public CV, round 2 — scan in ten seconds (5 December 2026)
+
+Owner feedback: the numbered "How I work" steps read as AI-generated; the CV
+is rich but cluttered; a reader should get the point at once. Tools and
+methods were singled out as good and are unchanged.
+
+### Diagnosis
+
+- The first screen showed generic numbers ("10+ years", "3 countries") and
+  no evidence.
+- One message appeared five times: hero summary, profile paragraph, three
+  pillars, six capability cards, research themes, leadership pills.
+- Template patterns: numbered four-step method, stats strip, tags on every
+  role, seven different card styles, a dark feature card.
+- Stale fact: the Second Light lab page changed today (79ce32f), but the CV
+  still quoted the old 0.072/0.117 and "0 of 38" results.
+
+### Changes (English and Chinese together)
+
+- Hero: the stats strip is replaced by four highlights in one tinted panel,
+  each a claim with its evidence: primary lead for AI4Engineering (with the
+  2024 → 2026 Siemens Energy path); gas-turbine performance and diagnostics
+  (Cranfield PhD, Cranfield–AVIC platform); measurement on rotating hardware
+  (Polimi, published PCT application); publications and patents.
+- "How I work" removed. Its one substantive idea, checking evidence fitness
+  and model support separately, is now one sentence in the profile.
+- Removed as duplicates: profile pillars, experience tags, the
+  technical-leadership pills (now in the profile sentence), the standalone
+  "Research themes" block (now the first line of Research, keeping the
+  required phrase).
+- Education and Engineering lab use the same logo/name · body · date row
+  layout as Experience; Expertise is a two-column list with hairlines.
+  Tinted surfaces are left only on the highlights panel and the tool tiles.
+- Order: highlights → profile → experience → education → research →
+  expertise → tools and methods → engineering lab → additional. Navigation:
+  Experience, Education, Research, Expertise, Lab.
+- Second Light now quotes the current lab page: with four photos, mean
+  absolute RGB error inside the flaw marks 9.19 (fitted linear mix) → 2.36
+  (network), 0–255 scale, 15 Holder parts, five hidden lights; a separate
+  detector located 9 of 15 flaws with false alarms on 2 of 17 intact parts.
+- Not changed: all five experience entries and bullets (3, 4, 3, 3, 2),
+  publications, patents, Tools and methods, contact band.
+- Page height at 1440 px: English 11,240 → 9,729 px; Chinese 10,040 →
+  8,845 px. Print: English 5 pages, Chinese 4 pages.
+
+### Round-2 CV checks (5 December 2026, before push)
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `npm run check` (16 HTML, 441 public files, 0 broken references) | PASS | static check |
+| EN and ZH at 1440 px and 390 px — 24/24 (overflow, images, one `h1`, no storage/cookies, nav anchor, menu, no 4xx/5xx, no console errors) | PASS | local headless browser |
+| Screenshot and A4 PDF review, EN and ZH | PASS | agent visual review (owner review pending) |
+| External links: patents, GitHub, Hugging Face, Hypergears return 200; three DOIs registered (doi.org handle API responseCode 1; publisher sites return 403 to scripts) | PASS | live HTTP check |
+| LinkedIn link | NOT_RUN (LinkedIn returns 999 to scripts) | — |
+| Physical phone, real printer | NOT_RUN | — |

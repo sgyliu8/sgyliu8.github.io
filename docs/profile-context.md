@@ -44,6 +44,10 @@ Chinese counterpart:
 | Nov 2016–Aug 2021 | Cranfield University, collaborative programme with AVIC | Aero-engine performance, diagnostics, prognostics, life assessment and integrated platform delivery |
 | Oct 2015–Oct 2016 | XAG | Control and algorithms / aerodynamic R&D; propeller–motor matching, CFD, aeroacoustics and vibration control |
 
+Siemens Energy has announced a combined brand, Omterra. Owner decision
+(5 December 2026): keep the name "Siemens Energy" and the existing Siemens
+Energy logo on the homepage and CV; do not add Omterra.
+
 Both Siemens Energy roles belong to one employer. The homepage uses one company
 logo and two nested roles with their own dates. The printable CV retains separate
 dated entries. The role transition and organisation names are owner-supplied.
