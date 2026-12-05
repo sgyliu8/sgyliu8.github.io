@@ -18,9 +18,9 @@
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/inter/index.css">
 <link rel="stylesheet" href="/assets/fonts/noto-sans-sc/index.css">
-<link rel="stylesheet" href="app.css?v=20261205-sl2">
+<link rel="stylesheet" href="app.css?v=20261205-sl3">
 <link rel="preload" as="fetch" href="parts/parts.json" crossorigin>
-<script type="module" src="app.js?v=20261205-sl2"></script>
+<script type="module" src="app.js?v=20261205-sl3"></script>
 </head>
 <body>
 <header class="bar">
@@ -127,38 +127,42 @@
 
   <section class="ai" id="ai" aria-labelledby="ai-title">
     <h2 id="ai-title" data-i18n="aiTitle">Can the model keep the flaw?</h2>
-    <p class="lead" data-i18n="aiLead">Hide one lighting setup. Predict it from one photo, then from four. Drag the divider across the flaw to see what each prediction missed.</p>
+    <p class="lead" data-i18n="aiLead">Slide across the scratch. Switch between v2 and v3 to see how each predicts the same light from one photo. Then give v2 four photos.</p>
     <div class="ai-layout">
       <figure class="compare" id="compare">
         <div class="compare-tools">
           <select id="specimen" aria-label="Feature" data-i18n-aria="feature">
+            <option value="line" data-i18n="line">Scratch A</option>
+            <option value="scratch" data-i18n="hairline">Scratch B</option>
             <option value="chip" data-i18n="chip">Edge chip</option>
-            <option value="scratch" data-i18n="hairline">Fine scratch</option>
           </select>
           <label><span data-i18n="target">Target light</span>
             <select id="target"><option>2</option><option>4</option><option>6</option><option selected>8</option><option>9</option></select>
           </label>
         </div>
         <div class="compare-frame">
-          <img id="observed" src="media/v2/chip-8-0.webp" alt="Photograph of the edge chip under light 8">
-          <div class="compare-top"><img id="predicted" src="media/v2/chip-8-4.webp" alt="Prediction from four photos"></div>
+          <img id="observed" src="media/v3/line-8-0.webp" alt="Scratch A photographed under light 8">
+          <div class="compare-top"><img id="predicted" src="media/v3/line-8-new.webp" alt="Prediction from one photo using v3"></div>
           <span class="compare-line" aria-hidden="true"></span>
           <span id="tagReal" class="tag tag-l" data-i18n="tagReal">Photo</span>
           <span id="tagGuess" class="tag tag-r" data-i18n="tagGuess">Prediction</span>
           <input type="range" id="compareRange" min="0" max="100" value="34" aria-label="Slide between photo and prediction" data-i18n-aria="compareAria">
         </div>
         <figcaption>
-          <div class="modes" role="group" aria-label="Input photos" data-i18n-aria="budget">
-            <button type="button" id="one" aria-pressed="false" data-i18n="one">1 input photo</button>
-            <button type="button" id="four" aria-pressed="true" data-i18n="four">4 input photos</button>
+          <div class="modes" role="group" aria-label="Input photos and model" data-i18n-aria="budget">
+            <button type="button" id="one" aria-pressed="false" data-i18n="one">1 photo · v2</button>
+            <button type="button" id="single" aria-pressed="true" data-i18n="single">1 photo · v3</button>
+            <button type="button" id="four" aria-pressed="false" data-i18n="four">4 photos · v2</button>
           </div>
           <span id="localError" role="status"></span>
+          <span id="caseAlarm" role="status"></span>
         </figcaption>
       </figure>
       <div class="ai-facts">
-        <p class="fact"><strong id="headlineError">9.19 → 2.36</strong> <span data-i18n="fact1">Mean absolute RGB error inside the marks, from a fitted linear mix to the network. Both use four photos. I retested 15 Holder parts at A120 across five hidden lights. Lower is better (0–255).</span></p>
-        <p class="fact"><strong>9 / 15</strong> <span data-i18n="fact2">Holder flaws located by a separate detector with four real photos. It raised false alarms on 2 of 17 intact parts. In these two exhibits, it found the chip and missed the scratch.</span></p>
-        <p data-i18n="aiBody">Both exhibits were kept out of training and test scores. These precomputed crops share one brightness adjustment. The game uses the original annotations.</p>
+        <p class="fact"><strong id="headlineError">31.90 → 10.41</strong> <span data-i18n="fact1">Single-photo RGB error inside the flaw, v2 to v3. Mean absolute error across nine hidden lights on 15 Holder parts at A120 (0–255). Try the chip at light 8 for a case where v3 got worse.</span></p>
+        <p class="fact"><strong>9/15 → 15/15</strong> <span data-i18n="fact2">Flaws located in the Holder retest. The detector uses four real photos. False alarms fell from 2/17 to 1/17. Both versions still missed Scratch B.</span></p>
+        <p data-i18n="blindResult">On new Car parts at A120, v3 located 7/20 flaws, including just 2/7 fine scratches. False alarms fell from 4/20 to 0/20. Single-photo error fell from 27.08 to 4.85. Only v3 trained on other Car parts.</p>
+        <p data-i18n="aiBody">Scratch A is from the retest. Scratch B and the chip are unscored exhibits. All crops are precomputed and brightened equally. The game scores the original annotations.</p>
         <p><a class="link" href="https://huggingface.co/sgyliu8/second-light" data-i18n="modelLink">Model card and full evaluation</a></p>
       </div>
     </div>

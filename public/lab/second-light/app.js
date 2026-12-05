@@ -102,13 +102,14 @@ const STATIC_ZH = {
   carveTitle: '刻一道你自己的划痕', carveLead: '这是一块模拟金属板。在上面画一道划痕，再看它随着光源绕行而浮现、隐去。',
   angle: '光源方向', pause: '暂停光源', clearPlate: '清空金属板', examplePlate: '显示示例', carveNote: '这是模拟，不是照片。',
   plateAria: '模拟金属板。拖动即可刻出划痕。',
-  aiTitle: '换光后，缺陷还在吗？', aiLead: '藏起一个灯位的照片，让模型分别用一张和四张实拍来预测。把分界线拖过缺陷，找出模型漏掉的细节。',
-  feature: '缺陷类型', chip: '崩边', hairline: '细划痕', target: '目标灯位',
+  aiTitle: '换光后，缺陷还在吗？', aiLead: '把分界线拖过划痕。先切换 v2 和 v3，看两版怎样从同一张照片预测新的光照。再给 v2 四张照片，看看差别。',
+  feature: '选择缺陷', chip: '崩边', line: '划痕 A', hairline: '划痕 B', target: '目标灯位',
   tagReal: '实拍', tagGuess: '预测', compareAria: '拖动以对比实拍与预测',
-  budget: '输入照片数量', one: '输入 1 张', four: '输入 4 张',
-  fact1: '从线性混合换成神经网络，缺陷区的 RGB 平均绝对误差下降了（0–255，越低越好）。两种方法用相同的四张照片，复测了 15 件 Holder 的 A120 视角和五个隐藏灯位。',
-  fact2: '独立的定位网络用四张实拍，找准了 15 件中的 9 件。另测了 17 件完好零件，误报 2 件。在这两个例子里，它找到了崩边，漏掉了细划痕。',
-  aiBody: '这两件展品未参与训练，也未计入测试成绩。图像提前算好，统一裁剪提亮。上面的游戏依据原始标注计分。',
+  budget: '输入张数与模型', one: '单张 · v2', single: '单张 · v3', four: '四张 · v2',
+  fact1: '单张重打光的缺陷区 RGB 平均绝对误差，v2 → v3，越低越好。复测了 15 件 Holder 的 A120 视角和 9 个隐藏灯位。换到崩边、灯位 8，能看到 v3 退步的例子。',
+  fact2: 'Holder 复测中找准缺陷的件数。定位模型用四张实拍，完好件误报从 2/17 降到 1/17。划痕 B 两版都漏掉了。',
+  blindResult: 'Car 新零件盲测（A120）中，v3 找准 7/20 件，细划痕只找准 2/7 件。误报从 4/20 降到 0/20，单张误差从 27.08 降到 4.85。只有 v3 在其他 Car 零件上做过训练。',
+  aiBody: '划痕 A 来自复测集。划痕 B 和崩边是未计分的展品。图像提前算好，统一裁剪提亮。上面的游戏按原始标注计分。',
   modelLink: '模型卡与完整评估',
   credit1: '照片：', credit2: '（Holder 零件，', paper: '论文', credit3: '），依据', licence: 'Apache 2.0 许可', credit4: '使用；为本页做了裁剪和曝光调整。',
   homeFoot: '刘杨的工程作品集'
@@ -729,26 +730,33 @@ function compare() {
   range.oninput = set
   set()
   // Masked RGB MAE per target light in 8-bit units, before the display transform.
-  const errors = {"scratch":{"2":{"1":39.08,"4":1.91},"4":{"1":3.88,"4":2.61},"6":{"1":16.88,"4":2.9},"8":{"1":64.19,"4":2.56},"9":{"1":54.63,"4":3.34}},"chip":{"2":{"1":73.51,"4":4.68},"4":{"1":11.14,"4":3.28},"6":{"1":7.57,"4":2.67},"8":{"1":67.29,"4":4.98},"9":{"1":64.81,"4":6.37}}}
-  let n = 4, request = 0
+  const errors = {"scratch":{"2":{"1":39.08,"4":1.91,"new":5.98},"4":{"1":3.88,"4":2.61,"new":3.04},"6":{"1":16.88,"4":2.9,"new":2.81},"8":{"1":64.19,"4":2.56,"new":5.11},"9":{"1":54.63,"4":3.34,"new":3.64}},"chip":{"2":{"1":73.51,"4":4.68,"new":84.98},"4":{"1":11.14,"4":3.28,"new":12.06},"6":{"1":7.57,"4":2.67,"new":7.18},"8":{"1":67.29,"4":4.98,"new":77.66},"9":{"1":64.81,"4":6.37,"new":75.28}},"line":{"2":{"1":66.25,"4":1.68,"new":7.32},"4":{"1":3.95,"4":1.7,"new":2.29},"6":{"1":11.25,"4":2.33,"new":4.57},"8":{"1":76.5,"4":2.27,"new":4.55},"9":{"1":71.68,"4":1.96,"new":3.74}}}
+  const modes = { one: '1', single: 'new', four: '4' }
+  const alarms = zh
+    ? { line: 'v2 漏报 → v3 找准', scratch: 'v2 和 v3 都漏报', chip: 'v2 和 v3 都找准' }
+    : { line: 'v2 missed → v3 located', scratch: 'Both missed', chip: 'Both located' }
+  let mode = 'single', request = 0
   async function show() {
     const specimen = $('specimen'), light = $('target').value, id = ++request
-    const stem = 'media/v2/' + specimen.value + '-' + light + '-'
-    $('one').setAttribute('aria-pressed', n === 1)
-    $('four').setAttribute('aria-pressed', n === 4)
+    const subject = specimen.value, n = modes[mode]
+    const src = k => 'media/' + (subject === 'line' || k === 'new' ? 'v3/' : 'v2/') +
+      subject + '-' + light + '-' + k + '.webp'
+    for (const button of Object.keys(modes)) $(button).setAttribute('aria-pressed', button === mode)
     $('localError').textContent = '…'
+    $('caseAlarm').textContent = ''
     try {
-      const [a, b] = await Promise.all([img(stem + '0.webp'), img(stem + n + '.webp')])
+      const [a, b] = await Promise.all([img(src('0')), img(src(n))])
       if (id !== request) return
       $('observed').src = a.src
       $('predicted').src = b.src
       const label = specimen.selectedOptions[0].text + ' · I0' + light + ' · '
       $('observed').alt = label + $('tagReal').textContent
-      $('predicted').alt = label + $('tagGuess').textContent + ' · ' + $(n === 1 ? 'one' : 'four').textContent
-      const score = errors[specimen.value][light][n].toFixed(2)
-      const inputs = n === 4 ? '5 + 1 + 3 + 7' : '5'
+      $('predicted').alt = label + $('tagGuess').textContent + ' · ' + $(mode).textContent
+      const score = errors[subject][light][n].toFixed(2)
+      const inputs = mode === 'four' ? '5 + 1 + 3 + 7' : '5'
       $('localError').textContent = (zh ? '输入灯位 ' : 'Input lights ') + inputs +
         (zh ? ' · 缺陷区误差 ' : ' · Flaw error ') + score + ' / 255'
+      $('caseAlarm').textContent = (zh ? '四张实拍定位 · ' : '4-photo detector · ') + alarms[subject]
       frame.style.visibility = ''
     } catch {
       if (id !== request) return
@@ -756,8 +764,7 @@ function compare() {
       $('localError').textContent = zh ? '图片未能加载，请再选一次。' : 'Image unavailable. Choose again.'
     }
   }
-  $('one').onclick = () => { n = 1; show() }
-  $('four').onclick = () => { n = 4; show() }
+  for (const id of Object.keys(modes)) $(id).onclick = () => { mode = id; show() }
   $('specimen').onchange = $('target').onchange = show
   show()
 }
