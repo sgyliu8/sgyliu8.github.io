@@ -102,13 +102,13 @@ const STATIC_ZH = {
   carveTitle: '刻一道你自己的划痕', carveLead: '这是一块模拟金属板。在上面画一道划痕，再看它随着光源绕行而浮现、隐去。',
   angle: '光源方向', pause: '暂停光源', clearPlate: '清空金属板', examplePlate: '显示示例', carveNote: '这是模拟，不是照片。',
   plateAria: '模拟金属板。拖动即可刻出划痕。',
-  aiTitle: 'AI 能挑对光吗？', aiLead: '我训练了一个视觉模型：先想象零件在没见过的光源下的样子，再挑出最能显出缺陷的光源。目前还做不到。',
-  realAlt: '光源 7 下的照片：一道细划痕斜穿表面。', guessAlt: '模型对光源 7 的预测：划痕消失了。',
-  tagReal: '照片', tagGuess: '模型的猜测', compareAria: '拖动以对比照片和模型的猜测',
-  compareCap: '光源 7 下的同一道划痕。模型只看到了光源 5 下的照片，需要据此预测这一视图。两张图做了相同的提亮处理。',
-  fact1n: '38 处中找到 0 处', fact1: '——在留出测试照片中，无论由模型自选光源还是使用固定光源，结果都一样。',
-  fact2: '——模型重新打光后，标注缺陷区域内的平均误差（RGB 取值 0–1）；直接沿用输入照片的误差为 0.117。',
-  aiBody: '它的重打光结果比直接沿用输入照片更接近真实照片，但仍可能把真实划痕抹平。因此，上面的游戏以数据集自身的标注计分，从不以模型为准。',
+  aiTitle: '换光后，缺陷还在吗？', aiLead: '藏起一个灯位的照片，让模型分别用一张和四张实拍来预测。把分界线拖过缺陷，找出模型漏掉的细节。',
+  feature: '缺陷类型', chip: '崩边', hairline: '细划痕', target: '目标灯位',
+  tagReal: '实拍', tagGuess: '预测', compareAria: '拖动以对比实拍与预测',
+  budget: '输入照片数量', one: '输入 1 张', four: '输入 4 张',
+  fact1: '从线性混合换成神经网络，缺陷区的 RGB 平均绝对误差下降了（0–255，越低越好）。两种方法用相同的四张照片，复测了 15 件 Holder 的 A120 视角和五个隐藏灯位。',
+  fact2: '独立的定位网络用四张实拍，找准了 15 件中的 9 件。另测了 17 件完好零件，误报 2 件。在这两个例子里，它找到了崩边，漏掉了细划痕。',
+  aiBody: '这两件展品未参与训练，也未计入测试成绩。图像提前算好，统一裁剪提亮。上面的游戏依据原始标注计分。',
   modelLink: '模型卡与完整评估',
   credit1: '照片：', credit2: '（Holder 零件，', paper: '论文', credit3: '），依据', licence: 'Apache 2.0 许可', credit4: '使用；为本页做了裁剪和曝光调整。',
   homeFoot: '刘杨的工程作品集'
@@ -721,9 +721,45 @@ function carve() {
 // ---------- compare slider ----------
 function compare() {
   const range = $('compareRange'), frame = document.querySelector('.compare-frame')
-  const set = () => frame.style.setProperty('--pos', range.value + '%')
+  const set = () => {
+    frame.style.setProperty('--pos', range.value + '%')
+    $('tagReal').hidden = +range.value < 29
+    $('tagGuess').hidden = +range.value > 63
+  }
   range.oninput = set
   set()
+  // Masked RGB MAE per target light in 8-bit units, before the display transform.
+  const errors = {"scratch":{"2":{"1":39.08,"4":1.91},"4":{"1":3.88,"4":2.61},"6":{"1":16.88,"4":2.9},"8":{"1":64.19,"4":2.56},"9":{"1":54.63,"4":3.34}},"chip":{"2":{"1":73.51,"4":4.68},"4":{"1":11.14,"4":3.28},"6":{"1":7.57,"4":2.67},"8":{"1":67.29,"4":4.98},"9":{"1":64.81,"4":6.37}}}
+  let n = 4, request = 0
+  async function show() {
+    const specimen = $('specimen'), light = $('target').value, id = ++request
+    const stem = 'media/v2/' + specimen.value + '-' + light + '-'
+    $('one').setAttribute('aria-pressed', n === 1)
+    $('four').setAttribute('aria-pressed', n === 4)
+    $('localError').textContent = '…'
+    try {
+      const [a, b] = await Promise.all([img(stem + '0.webp'), img(stem + n + '.webp')])
+      if (id !== request) return
+      $('observed').src = a.src
+      $('predicted').src = b.src
+      const label = specimen.selectedOptions[0].text + ' · I0' + light + ' · '
+      $('observed').alt = label + $('tagReal').textContent
+      $('predicted').alt = label + $('tagGuess').textContent + ' · ' + $(n === 1 ? 'one' : 'four').textContent
+      const score = errors[specimen.value][light][n].toFixed(2)
+      const inputs = n === 4 ? '5 + 1 + 3 + 7' : '5'
+      $('localError').textContent = (zh ? '输入灯位 ' : 'Input lights ') + inputs +
+        (zh ? ' · 缺陷区误差 ' : ' · Flaw error ') + score + ' / 255'
+      frame.style.visibility = ''
+    } catch {
+      if (id !== request) return
+      frame.style.visibility = 'hidden'
+      $('localError').textContent = zh ? '图片未能加载，请再选一次。' : 'Image unavailable. Choose again.'
+    }
+  }
+  $('one').onclick = () => { n = 1; show() }
+  $('four').onclick = () => { n = 4; show() }
+  $('specimen').onchange = $('target').onchange = show
+  show()
 }
 
 // ---------- start ----------

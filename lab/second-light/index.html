@@ -18,9 +18,9 @@
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/inter/index.css">
 <link rel="stylesheet" href="/assets/fonts/noto-sans-sc/index.css">
-<link rel="stylesheet" href="app.css?v=20261205d">
+<link rel="stylesheet" href="app.css?v=20261205-sl2">
 <link rel="preload" as="fetch" href="parts/parts.json" crossorigin>
-<script type="module" src="app.js?v=20261205d"></script>
+<script type="module" src="app.js?v=20261205-sl2"></script>
 </head>
 <body>
 <header class="bar">
@@ -126,24 +126,39 @@
   </section>
 
   <section class="ai" id="ai" aria-labelledby="ai-title">
-    <h2 id="ai-title" data-i18n="aiTitle">Can an AI pick the light?</h2>
-    <p class="lead" data-i18n="aiLead">I trained a vision model to imagine a part under lights it had not seen, then to choose the light that reveals the flaw. It does not work yet.</p>
+    <h2 id="ai-title" data-i18n="aiTitle">Can the model keep the flaw?</h2>
+    <p class="lead" data-i18n="aiLead">Hide one lighting setup. Predict it from one photo, then from four. Drag the divider across the flaw to see what each prediction missed.</p>
     <div class="ai-layout">
       <figure class="compare" id="compare">
-        <div class="compare-frame">
-          <img src="media/real.webp" width="640" height="640" alt="Photograph under light 7. A fine scratch runs diagonally across the surface." data-i18n-alt="realAlt" loading="lazy">
-          <div class="compare-top"><img src="media/imagined.webp" width="640" height="640" alt="The model's prediction for light 7. The scratch is missing." data-i18n-alt="guessAlt" loading="lazy"></div>
-          <span class="compare-line" aria-hidden="true"></span>
-          <span class="tag tag-l" data-i18n="tagReal">Photograph</span>
-          <span class="tag tag-r" data-i18n="tagGuess">Model’s guess</span>
-          <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Slide between the photograph and the model’s guess" data-i18n-aria="compareAria">
+        <div class="compare-tools">
+          <select id="specimen" aria-label="Feature" data-i18n-aria="feature">
+            <option value="chip" data-i18n="chip">Edge chip</option>
+            <option value="scratch" data-i18n="hairline">Fine scratch</option>
+          </select>
+          <label><span data-i18n="target">Target light</span>
+            <select id="target"><option>2</option><option>4</option><option>6</option><option selected>8</option><option>9</option></select>
+          </label>
         </div>
-        <figcaption data-i18n="compareCap">The same scratch under light 7. The model only saw the part under light 5 and had to predict this view. Both images are brightened by the same amount.</figcaption>
+        <div class="compare-frame">
+          <img id="observed" src="media/v2/chip-8-0.webp" alt="Photograph of the edge chip under light 8">
+          <div class="compare-top"><img id="predicted" src="media/v2/chip-8-4.webp" alt="Prediction from four photos"></div>
+          <span class="compare-line" aria-hidden="true"></span>
+          <span id="tagReal" class="tag tag-l" data-i18n="tagReal">Photo</span>
+          <span id="tagGuess" class="tag tag-r" data-i18n="tagGuess">Prediction</span>
+          <input type="range" id="compareRange" min="0" max="100" value="34" aria-label="Slide between photo and prediction" data-i18n-aria="compareAria">
+        </div>
+        <figcaption>
+          <div class="modes" role="group" aria-label="Input photos" data-i18n-aria="budget">
+            <button type="button" id="one" aria-pressed="false" data-i18n="one">1 input photo</button>
+            <button type="button" id="four" aria-pressed="true" data-i18n="four">4 input photos</button>
+          </div>
+          <span id="localError" role="status"></span>
+        </figcaption>
       </figure>
       <div class="ai-facts">
-        <p class="fact"><strong data-i18n="fact1n">0 of 38</strong> <span data-i18n="fact1">flaws located in held-out photographs, whether the model chose the light or used a fixed one.</span></p>
-        <p class="fact"><strong>0.072</strong> <span data-i18n="fact2">average error inside the annotated flaws in its relit images (RGB values 0–1), against 0.117 for simply reusing the input photograph.</span></p>
-        <p data-i18n="aiBody">Its relit pictures are closer to the real photographs than the input is, yet they can still smooth a real scratch away. The game therefore scores you against the dataset’s own annotations, never against the model.</p>
+        <p class="fact"><strong id="headlineError">9.19 → 2.36</strong> <span data-i18n="fact1">Mean absolute RGB error inside the marks, from a fitted linear mix to the network. Both use four photos. I retested 15 Holder parts at A120 across five hidden lights. Lower is better (0–255).</span></p>
+        <p class="fact"><strong>9 / 15</strong> <span data-i18n="fact2">Holder flaws located by a separate detector with four real photos. It raised false alarms on 2 of 17 intact parts. In these two exhibits, it found the chip and missed the scratch.</span></p>
+        <p data-i18n="aiBody">Both exhibits were kept out of training and test scores. These precomputed crops share one brightness adjustment. The game uses the original annotations.</p>
         <p><a class="link" href="https://huggingface.co/sgyliu8/second-light" data-i18n="modelLink">Model card and full evaluation</a></p>
       </div>
     </div>
