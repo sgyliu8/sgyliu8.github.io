@@ -261,17 +261,20 @@ card).
   `srcset`, so a 2× or 3× screen gets the 384 px file for a 136 px (112 px on
   phones) circle. The nav avatar on the homepage and both CV pages uses
   96/192.
-- Share cards (`og-card.png`, `og-card-zh.png`, 1200 × 630): the portrait
-  frame now uses `yang-headshot-card.jpg`, a 5:7 crop of the same photo
-  (box 560, 50, 1360, 1170; same grade, key light at 0.30 h), 500 × 700.
-  Only the rounded portrait frame was replaced: the updated SVG was rendered
-  in Chrome and composited into the existing PNG through an antialiased
-  frame mask, so every pixel outside the frame (the text, rendered earlier
-  with Linux fonts) is unchanged. Image URLs moved to `?v=20261206a`.
-  Card copy and styling are unchanged and still predate the redesign.
+- Share cards (`og-card.png`, `og-card-zh.png`, 1200 × 630): redrawn to
+  mirror the homepage hero instead of the pre-redesign dark card. White
+  background, round `yang-headshot-640.jpg` portrait (152 px), name, the
+  two-line hero headline in Inter 700 (Noto Sans SC for Chinese) and one
+  role line in graphite ("AI Consultant for Engineering at Siemens Energy" /
+  "西门子能源工程 AI 顾问"). No grid, rings, orange accents or uppercase
+  footer. The SVGs are the source; the PNGs are Chrome renders of them with
+  the site's self-hosted fonts loaded. Image URLs moved to `?v=20261206b`.
+  A centre-square crop (as some messengers use) clips the headline edges;
+  the 1.91:1 previews on LinkedIn, X, Slack and Facebook show the whole card.
 - Removed as orphans of this round: `yang-avatar-96/192.webp`,
-  `yang-avatar-192.jpg` (old nav avatar) and `yang-portrait-640.jpg` (old
-  share-card portrait). `yang-portrait-320/640.webp` were already unused
+  `yang-avatar-192.jpg` (old nav avatar), `yang-portrait-640.jpg` (old
+  share-card portrait) and `yang-headshot-card.jpg` (interim share-card
+  crop). `yang-portrait-320/640.webp` were already unused
   before this redesign and are left as they were.
 
 ### Siemens Energy logo
@@ -309,6 +312,6 @@ card).
 | Analytics unit tests, 22/22 | PASS | unit test |
 | EN and ZH at 1440 px (2×) and 390 px (3×, touch): sharp portrait file chosen, all logos load, Siemens Energy logo visible, 10 Details closed at load, open/close by click, Enter and Space, 44 px target, no overflow with all open, one `h1`, no dialog, no storage, no cookies, menu open and Escape (390 px), no 4xx/5xx, no console errors — 42/42 | PASS | local headless browser |
 | Screenshot review of portrait, logo, expertise, work, lab, framework, about | PASS | agent visual review of local screenshots (owner review pending) |
-| Share cards: 1200 × 630, under 250 KB (153 KB), changed pixels confined to the frame (882–1135 × 84–437) | PASS | static check + pixel diff |
+| Share cards: 1200 × 630, under 250 KB (64 KB each), Inter and Noto Sans SC loaded at render time | PASS | static check + local headless browser |
 | Share-card preview on LinkedIn/WeChat etc. | NOT_RUN (platform caches) | — |
 | Physical phone | NOT_RUN (owner) | — |
