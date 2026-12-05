@@ -1,0 +1,197 @@
+# December 2026 redesign — homepage and Second Light
+
+Owner request (5 December 2026): make the homepage simple, clear and
+Apple-like; give Second Light a visible entrance; redesign Second Light so that
+visitors find it fun; retrain the model if the current result is weak.
+
+## Audit (before)
+
+| Area | Finding |
+| --- | --- |
+| Homepage hero | Headline competes with a two-panel card, a fact strip, two buttons and five pill links. "Play Second Light" is one small pill among private-access links. |
+| Homepage body | Nine sections share one visual weight; dense paragraphs; decorative grids, glows and fade-in on every block. |
+| Second Light | Three modes, a ten-lamp dial, a loupe, three AI toggles, a contrast bar chart and a metrics block compete on one screen. Copy uses lab jargon (I05, A120, strict hit, macro pixel AP). |
+| Second Light media | 57 lossless 1024² WebP files, about 49 MB; one part needs about 11 MB before relighting is smooth. |
+| Second Light model | Model card result: 0/38 strict localisations for both learned and fixed light choice. The predicted relit images can erase the mark. |
+
+## Decisions
+
+### Model: no retraining in this change
+
+The weak result comes from the task formulation (20 intact training parts,
+synthetic marks, predicting nine unseen lights from one photograph), not from
+an unlucky checkpoint. Re-running the same notebook would reproduce it.
+The game therefore does not depend on a model: it scores players against the
+dataset's reference masks. The model stays on the page as an honest lab note,
+including a comparison where the model's imagined light erases a real scratch.
+A different method (for example a multi-light photometric baseline evaluated on
+the held-out split) is a separate research task; it needs its own evaluation
+before any claim reaches the site.
+
+### Design tokens (homepage)
+
+| Token | Value | Use |
+| --- | --- | --- |
+| Ink | `#1d1d1f` | Text on light |
+| Graphite | `#6e6e73` | Secondary text |
+| Paper | `#ffffff` | Base |
+| Mist | `#f5f5f7` | Alternate section and tile background |
+| Black | `#000000` | Second Light band, Lab, Contact |
+| Link | `#0066cc` / `#2997ff` on black | Links and primary buttons |
+
+Type: self-hosted Inter (Latin) and Noto Sans SC (Chinese). Headlines 600–700
+weight with tight tracking; 17 px body; sentence case throughout; no
+uppercase eyebrows or monospace labels. Text column 980 px, tiles 1180 px.
+Headings and the hero are centred; reading text stays left aligned.
+Motion: one orchestrated moment only — the live relit metal part in the
+Second Light band. No per-section fade-ins.
+
+### Homepage structure
+
+```
+[nav: Yang Liu | Work Experience Research Lab | lock 中文 CV]
+HERO (white, centred)      name · headline · one-line role · [See my work] CV ›
+                           two-column strengths (foundation | current focus)
+SECOND LIGHT (black)       one real part sweeping through its ten lighting
+                           setups (display-space cross-fade); pointer takes
+                           over the light dial; [Play Second Light]
+PROFILE (white)            focus statement + three short paragraphs
+EXPERTISE (mist)           six tiles, first one wide; leadership row
+SELECTED WORK (white)      five project cards, media where public
+EXPERIENCE (mist)          logo timeline + education
+RESEARCH (white)           publications and patents
+LAB (black)                Second Light, HyperLab, SO101
+FRAMEWORK (mist)           four-stage line + two independent checks
+BEYOND (white)             photo gallery
+CONTACT (black)            one sentence, two actions, private access links
+FOOTER (mist)
+```
+
+All owner-approved facts, phrases, images and the P20 viewer are retained; the
+content contract in `scripts/check-site.mjs` remains authoritative.
+The private workspace and Opportunity Radar entries move from the hero to the
+navigation lock icon and the Contact section.
+
+### Second Light game
+
+One idea: some flaws only appear when the light is just right.
+
+- **Light model: a light dial.** M²AD photographs every view under ten
+  lighting setups, but the paper does not document where the lights are.
+  The page therefore makes no direction claims: a dial runs through
+  "Light 1" to "Light 10". Between two neighbouring setups the two real
+  photographs are mixed in linear light (light adds up), so the dial moves
+  smoothly; an in-between position is an approximation, not a measurement.
+  Rendered with WebGL2; without it the nearest photographs are cross-faded.
+- **Play.** Six parts per game (four or five flawed, one or two clean), easier
+  flaws first. Each flawed part starts under its least revealing light. Drag
+  across the photograph or use the dial to change the light, tap the flaw, or
+  choose "It's clean". Up to 100 points per part (full marks within 5 s,
+  falling to 50 at 30 s), minus 15 per wrong tap. Each reveal swings the dial
+  to the light where the flaw shows best and outlines the dataset's reference
+  mask. Best score is kept in `localStorage`.
+- **Which light is "best".** For each light, a local-contrast score: mean
+  high-pass energy (|image − 11 px median|) inside the mask, minus the mean in a
+  ring around it, divided by the ring's spread. Best = highest, worst = lowest.
+  This is a display heuristic, not an inspection metric.
+- **Explore.** Pick any part, move the light, toggle the flaw outline.
+- **Carve your own.** The existing procedural surface, with an orbiting light.
+- **How it works.** Dataset, light superposition, and the model's negative
+  result with the imagined-versus-real comparison.
+
+Media: eleven parts (eight flawed, three clean), each cropped to the object,
+exposure-scaled in linear light, stored as ten 768² WebP files at quality 86
+(chosen so that hairline scratches survive) plus a mask PNG; about 3.8 MB in
+total, loaded one part at a time. The v1 lossless gallery in `img/` stays,
+because the model card's replay instructions reference it.
+Additional parts come from the public M²AD Holder test split
+(Apache 2.0), read by HTTP range requests from the pinned dataset revision
+without downloading the 17 GB archive.
+
+## Round 2 — owner follow-up (5 December 2026)
+
+Request: finish the redesign without stopping, deploy it to the live homepage,
+make the homepage simpler, clearer and more beautiful in the manner of
+apple.com, and remove "AI-homogeneous" content.
+
+### What "deploy" means here
+
+Push to `master` → `.github/workflows/static.yml` runs `check-site.mjs`, the
+analytics unit tests and the Playwright browser test (`analytics/test/browser.mjs`:
+one `h1`, no dialogs, no cookies or storage on public pages, 390 px menu toggle
+and Escape, no page errors) → GitHub Pages publishes `./public`. A failing
+check blocks the deploy; the live site is then unchanged. After the push the
+live URLs are fetched to confirm the new build is served.
+
+### What counts as AI-homogeneous, and the rule applied
+
+| Tell | Rule |
+| --- | --- |
+| Slogan headlines that could sit on any profile ("From physical understanding to working engineering tools") | Replace with a specific statement grounded in an existing fact, or remove |
+| Eyebrow kickers and tracked labels above every heading | Only the nine validator section labels remain, rendered as quiet sentence-case product names |
+| Strings joined with middle dots ("Cycle design · Matching · …") | Rewrite as a plain sentence or a comma list |
+| Gradient text, glows, decorative grids, status dots | Remove; solid colour only |
+| Identical rounded cards with soft shadows everywhere | Tiles only where media leads (work, lab, gallery); text sections are plain columns |
+| Arrow glyphs appended to links | Apple-style chevron links only for "learn more" actions |
+| Repeated superlatives and buzzwords | Plain verbs; facts unchanged |
+
+Facts, roles, dates, publications, patents, images and every phrase the
+validator protects stay as they are.
+
+### Layout and space
+
+- Global bar 48 px, translucent; links 12–13 px.
+- Bands alternate full-bleed white, `#f5f5f7` and black; each band carries one idea.
+- Type scale 80 / 56 / 40 / 28 / 21 / 17 / 14 px; reading measure ≤ 680 px;
+  tiles on a 1180 px grid, 20–24 px gutters.
+- Vertical rhythm in multiples of 8; band padding 120–160 px desktop, 80–96 px mobile.
+- One motion moment: the Second Light teaser. Nothing fades in on scroll.
+
+### Applied in round 2
+
+| Section | Before | After |
+| --- | --- | --- |
+| Profile | An engineer who connects the whole problem. | From propellers to gas turbines to engineering AI. |
+| Expertise | The skills behind an engineering result. | What I bring to a project. |
+| Selected work | Engineering work, from research to usable tools. | Five projects, newest first. |
+| Experience | Connecting physics, measurement, models and decisions. | Since 2015, in China, the UK and Italy. |
+| Research | Published research and intellectual property. | Papers and patents. |
+| Lab | Scientific tools and hands-on AI. | Three public projects. |
+| Framework | How I turn evidence into engineering decisions. | From question to decision, in four steps. |
+
+Chinese headings were changed in step. Other changes: hero lead cut from
+two long sentences to two short ones; generic section subtitles removed
+(Work, Research, Framework, Profile focus line) or replaced with a concrete
+line (Lab, Beyond); middle-dot strings reduced from 40 to 8 per page (the
+remaining ones are citations, organisation pairs and the protected
+"P20 propeller · original design"); gradient text on "4×", the gradient
+glow on the featured Expertise tile and the gradient timeline rule replaced
+with solid colour; Expertise grid now fills 3 × 3 on desktop and 2 × 3 on
+tablet. Mobile fix: the P20 viewer forced a 427 px minimum width
+(`aspect-ratio` with `min-height`), which widened the 390 px layout; the
+stage is now `width: 100%` and its drag hint is hidden below 760 px, where
+it collided with the zoom controls.
+
+## Verification plan
+
+- `npm run check` (static content contract, links, mirror) — must pass.
+- Browser: English and Chinese homepage at 1440 px and 390 px; nav, menu,
+  language switch, P20 viewer, Second Light band.
+- Browser: Second Light game loop (start, drag light, tap, clean call, reveal,
+  summary, replay), Explore, Carve, both languages, desktop and mobile widths,
+  keyboard operation, reduced motion, WebGL fallback.
+- No model run on this machine: model numbers are quoted from the published
+  model card, not re-measured.
+
+### Results before the round-2 push (5 December 2026)
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `npm run check` (16 HTML, 407 files, mirror byte-equal) | PASS | static check |
+| `node --test analytics/test/*.test.mjs` (22 tests) | PASS | unit test |
+| Playwright `npm run test:browser` | NOT_RUN locally (Playwright not installed); runs in CI on push | — |
+| EN/ZH homepage at 320, 390, 768, 1024, 1440 px: no horizontal overflow, one `h1`, no cookies or storage, no console errors | PASS | local browser (Chromium pane) |
+| 390 px menu opens full height, Escape closes it | PASS after fix (the header's backdrop filter had clipped the fixed menu to 60 px) | local browser |
+| Second Light: start a game, HUD, light dial, no console errors | PASS | local browser |
+| Reduced-motion rendering | NOT_RUN (code path only) | — |
+| Independent audit: page numbers vs `model.json` and the model card, M²AD revision and licence, part set, EN/ZH parity, confidentiality, secrets | PASS; two wording overclaims on the model result corrected | static review by a separate agent |

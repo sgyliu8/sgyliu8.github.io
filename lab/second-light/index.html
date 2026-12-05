@@ -2,40 +2,158 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Second Light · The vanishing mark · Yang Liu</title>
-<meta name="description" content="Turn the lights on a real metal surface. Find the mark, then compare your choice of light with a trained vision model.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Second Light | Yang Liu</title>
+<meta name="description" content="Some flaws only show under the right light. Move the light across real photographs of metal parts and find the flaw.">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://sgyliu8.github.io/lab/second-light/">
-<meta property="og:image" content="https://sgyliu8.github.io/lab/second-light/img/1/8.webp">
+<link rel="alternate" hreflang="en-GB" href="https://sgyliu8.github.io/lab/second-light/">
+<link rel="alternate" hreflang="zh-CN" href="https://sgyliu8.github.io/lab/second-light/?lang=zh">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Second Light">
+<meta property="og:description" content="Some flaws only show under the right light. Move the light and find them.">
+<meta property="og:url" content="https://sgyliu8.github.io/lab/second-light/">
+<meta property="og:image" content="https://sgyliu8.github.io/lab/second-light/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/inter/index.css">
-<link rel="stylesheet" href="studio.css">
-<script type="module" src="studio.js"></script>
+<link rel="stylesheet" href="/assets/fonts/noto-sans-sc/index.css">
+<link rel="stylesheet" href="app.css?v=20261205d">
+<link rel="preload" as="fetch" href="parts/parts.json" crossorigin>
+<script type="module" src="app.js?v=20261205d"></script>
 </head>
 <body>
-<main>
-<header><a id="home" href="/">↖ Yang Liu</a><span class="mono">OPTICS LAB &nbsp; / &nbsp; 01</span><a id="lang" href="?lang=zh">中文</a></header>
-<section class="intro">
- <div><h1 data-zh="第二束光">Second <i>Light</i></h1><p data-zh="转动光源，看同一道痕迹浮现、变暗，甚至消失。">Turn the light until a mark appears. Can you make it vanish?</p></div>
- <nav id="tabs"><button data-mode="explore" data-zh="自由打光">Explore</button><button data-mode="game" data-zh="双灯挑战">Two-light challenge</button><button data-mode="draw" data-zh="刻一道痕">Etch a mark</button></nav>
-</section>
-<article id="desk">
- <div class="plate">
-  <div id="status" class="mono"></div>
-  <div id="stage"><canvas id="picture" width="1024" height="1024" tabindex="0" aria-label="Specimen"></canvas><div id="loading" role="status">Loading…</div></div>
-  <div class="foot"><span id="note"></span><div><button id="flip"></button> <button id="zoom"></button></div></div>
- </div>
- <aside>
-  <div id="selection"></div>
-  <div id="instrument">
-   <div class="optics"><div id="dial"><div id="face"><span id="digits">08</span><small id="lampName"></small></div></div>
-   <div id="special"></div></div>
-   <div class="meter"><div id="caption"></div><canvas width="260" height="260" id="glass"></canvas><div class="mono" id="reading"></div></div>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="bar-home" id="home" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span data-i18n="home">Yang Liu</span></a>
+    <span class="bar-title" data-i18n="title">Second Light</span>
+    <nav class="bar-links" aria-label="Page">
+      <a href="#how" data-i18n="howLink">How it works</a>
+      <a id="lang" href="?lang=zh" lang="zh-CN">中文</a>
+    </nav>
   </div>
-  <div id="panel"></div>
- </aside>
-</article>
-<div id="story" role="status"></div>
-<section id="method"></section>
-<footer><a href="https://huggingface.co/datasets/ChengYuQi99/M2AD/tree/05abc5d03167354a7ef98541236b5c0bd00abadf">M²AD ↗</a> · <a href="https://huggingface.co/facebook/dinov2-with-registers-base">DINOv2 ↗</a> · <a href="LICENSE-M2AD.txt">Apache 2.0</a><span id="credit"></span></footer>
-<noscript>JavaScript is required to change the light. 打开 JavaScript 即可体验。</noscript>
-</main></body></html>
+</header>
+
+<main>
+  <section class="app" id="game" aria-labelledby="title">
+    <div class="app-head">
+      <h1 id="title" data-i18n="title">Second Light</h1>
+      <p class="lead" data-i18n="lead">Some flaws only show under the right light. Move the light and find them.</p>
+    </div>
+
+    <div class="hud">
+      <div class="modes" id="modes" role="group" aria-label="Mode" data-i18n-aria="modeAria">
+        <button type="button" data-mode="play" aria-pressed="true" data-i18n="play">Play</button>
+        <button type="button" data-mode="explore" aria-pressed="false" data-i18n="explore">Explore</button>
+      </div>
+      <div class="hud-game" id="hudGame" hidden>
+        <button type="button" class="icon-btn" id="quit" aria-label="Quit game" data-i18n-aria="quit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+        <ol class="dots" id="dots" aria-hidden="true"></ol>
+        <span class="hud-round" id="round"></span>
+        <span class="hud-clock" id="clock" aria-hidden="true"></span>
+        <span class="hud-score" id="score" aria-live="polite"></span>
+      </div>
+      <div class="hud-explore" id="hudExplore" hidden>
+        <span class="hud-kind" id="kind"></span>
+        <label class="switch"><input type="checkbox" id="showFlaw"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="showFlaw">Show the flaw</span></label>
+      </div>
+      <button type="button" class="icon-btn" id="loupeBtn" aria-pressed="true" aria-label="Magnifier" data-i18n-aria="magnifier" title="Magnifier"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.6 12.6 4.4 4.4"/></svg></button>
+    </div>
+
+    <div class="stage" id="stage" tabindex="0" role="application" aria-roledescription="inspection photograph" aria-label="Photograph of a metal part. Tap the flaw." data-i18n-aria="stageAria" aria-describedby="keys">
+      <canvas id="photo" aria-hidden="true"></canvas>
+      <canvas id="outline" width="768" height="768" aria-hidden="true"></canvas>
+      <div class="marks" id="marks" aria-hidden="true"></div>
+      <div class="cursor" id="cursor" aria-hidden="true"></div>
+      <p class="toast" id="toast" role="status" aria-live="assertive"></p>
+      <div class="spinner" id="spinner"><span data-i18n="loading">Loading the photographs…</span></div>
+      <div class="card" id="card" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="controls">
+      <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Light" data-i18n-aria="lightAria" aria-valuemin="1" aria-valuemax="10" aria-valuenow="5">
+        <div class="dial-track"><div class="dial-ticks" aria-hidden="true"></div></div>
+        <div class="dial-knob" id="knob"></div>
+      </div>
+      <output class="dial-read" id="lightRead" for="dial">Light 5</output>
+    </div>
+
+    <div class="actions" id="actions" hidden>
+      <button type="button" class="btn btn-ghost" id="cleanBtn" data-i18n="clean">It’s clean</button>
+      <button type="button" class="btn btn-text" id="giveBtn" data-i18n="giveUp">Show me</button>
+    </div>
+
+    <div class="strip" id="strip" hidden role="group" aria-label="Choose a part" data-i18n-aria="pickPart"></div>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <p class="keys" id="keys" data-i18n="keys">Keyboard: arrow keys move the marker, Enter marks it, [ and ] change the light, C calls it clean.</p>
+    <p class="fallback" id="fallback" hidden data-i18n="fallback">This browser cannot mix the photographs in linear light, so it fades between them instead.</p>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title" data-i18n="howTitle">How it works</h2>
+    <div class="how-grid">
+      <article>
+        <h3 data-i18n="how1t">Real photographs</h3>
+        <p data-i18n="how1">Each part was photographed from one viewpoint under ten lighting setups. The pictures come from M²AD, a public research dataset of manufactured parts with annotated flaws.</p>
+      </article>
+      <article>
+        <h3 data-i18n="how2t">Light adds up</h3>
+        <p data-i18n="how2">Between two setups the page mixes the two photographs in linear light, the way real light combines. An in-between position is an approximation, not a new photograph.</p>
+      </article>
+      <article>
+        <h3 data-i18n="how3t">Why inspectors move the light</h3>
+        <p data-i18n="how3">A scratch is a tiny groove. It shows only when its walls catch or block the light. Change the light and the same flaw can glow, fade or vanish.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="carve" id="carve" aria-labelledby="carve-title">
+    <div class="carve-copy">
+      <h2 id="carve-title" data-i18n="carveTitle">Carve your own</h2>
+      <p data-i18n="carveLead">A simulated metal plate. Draw a scratch on it, then watch it appear and fade as the light circles round.</p>
+      <label class="range">
+        <span data-i18n="angle">Light direction</span>
+        <input type="range" id="angle" min="0" max="359" value="40">
+      </label>
+      <div class="row">
+        <button type="button" class="btn btn-ghost btn-small" id="orbit" aria-pressed="true" data-i18n="pause">Pause the light</button>
+        <button type="button" class="btn btn-text btn-small" id="clearPlate" data-i18n="clearPlate">Clear the plate</button>
+        <button type="button" class="btn btn-text btn-small" id="examplePlate" data-i18n="examplePlate">Show the example</button>
+      </div>
+      <p class="note" data-i18n="carveNote">Simulation, not a photograph.</p>
+    </div>
+    <canvas class="plate" id="plate" width="400" height="400" role="img" aria-label="Simulated metal plate. Drag on it to carve a scratch." data-i18n-aria="plateAria"></canvas>
+  </section>
+
+  <section class="ai" id="ai" aria-labelledby="ai-title">
+    <h2 id="ai-title" data-i18n="aiTitle">Can an AI pick the light?</h2>
+    <p class="lead" data-i18n="aiLead">I trained a vision model to imagine a part under lights it had not seen, then to choose the light that reveals the flaw. It does not work yet.</p>
+    <div class="ai-layout">
+      <figure class="compare" id="compare">
+        <div class="compare-frame">
+          <img src="media/real.webp" width="640" height="640" alt="Photograph under light 7. A fine scratch runs diagonally across the surface." data-i18n-alt="realAlt" loading="lazy">
+          <div class="compare-top"><img src="media/imagined.webp" width="640" height="640" alt="The model's prediction for light 7. The scratch is missing." data-i18n-alt="guessAlt" loading="lazy"></div>
+          <span class="compare-line" aria-hidden="true"></span>
+          <span class="tag tag-l" data-i18n="tagReal">Photograph</span>
+          <span class="tag tag-r" data-i18n="tagGuess">Model’s guess</span>
+          <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Slide between the photograph and the model’s guess" data-i18n-aria="compareAria">
+        </div>
+        <figcaption data-i18n="compareCap">The same scratch under light 7. The model only saw the part under light 5 and had to predict this view. Both images are brightened by the same amount.</figcaption>
+      </figure>
+      <div class="ai-facts">
+        <p class="fact"><strong data-i18n="fact1n">0 of 38</strong> <span data-i18n="fact1">flaws located in held-out photographs, whether the model chose the light or used a fixed one.</span></p>
+        <p class="fact"><strong>0.072</strong> <span data-i18n="fact2">average error inside the annotated flaws in its relit images (RGB values 0–1), against 0.117 for simply reusing the input photograph.</span></p>
+        <p data-i18n="aiBody">Its relit pictures are closer to the real photographs than the input is, yet they can still smooth a real scratch away. The game therefore scores you against the dataset’s own annotations, never against the model.</p>
+        <p><a class="link" href="https://huggingface.co/sgyliu8/second-light" data-i18n="modelLink">Model card and full evaluation</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span data-i18n="credit1">Photographs:</span> <a href="https://huggingface.co/datasets/ChengYuQi99/M2AD/tree/05abc5d03167354a7ef98541236b5c0bd00abadf">M²AD</a> <span data-i18n="credit2">(Holder parts,</span> <a href="https://arxiv.org/abs/2505.10996" data-i18n="paper">paper</a><span data-i18n="credit3">), used under the</span> <a href="LICENSE-M2AD.txt" data-i18n="licence">Apache 2.0 licence</a><span data-i18n="credit4">; cropped and exposure-adjusted for this page.</span></p>
+  <p><a href="/" id="homeFoot" data-i18n="homeFoot">Yang Liu, engineering portfolio</a></p>
+</footer>
+<noscript><p class="noscript">Second Light needs JavaScript to move the light. 需要启用 JavaScript 才能移动光源。</p></noscript>
+</body>
+</html>

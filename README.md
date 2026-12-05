@@ -16,10 +16,18 @@ public/
   zh/index.html           Chinese portfolio
   cv/index.html           Printable English public CV
   zh/cv/index.html        Printable Chinese public CV
-  assets/css/site.css     Responsive design and print styles
+  assets/css/home.css     Homepage design system (December 2026 redesign)
+  assets/css/site.css     Styles for the CV and other pages; print styles
   assets/js/site.js       Navigation and progressive enhancement
   assets/js/propeller-viewer.js
                            Local WebGL propeller viewer
+  assets/js/second-light-teaser.js
+                           Homepage Second Light teaser (ten real lighting setups)
+  lab/second-light/       Second Light game: index.html, app.js, relight.js
+                           (WebGL2 linear-light mix, 2D fallback), app.css,
+                           parts/ (11 M²AD parts × 10 lights + masks), teaser/,
+                           media/ (model comparison), img/ (v1 gallery kept for
+                           the model card's replay instructions)
   assets/models/          Web-optimised engineering geometry
   assets/img/             Evidence imagery and social preview artwork
   404.html                Custom not-found page

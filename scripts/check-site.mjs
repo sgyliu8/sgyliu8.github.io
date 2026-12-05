@@ -1,4 +1,4 @@
-import { access, readFile, readdir } from 'node:fs/promises';
+import { access, readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 
@@ -104,6 +104,18 @@ const requiredFiles = [
   'assets/img/profile/tennis-racket-collection-960.jpg',
   'assets/img/profile/tennis-racket-collection-1536.webp',
   'assets/img/profile/tennis-racket-collection-1536.jpg',
+  'assets/css/home.css',
+  'assets/js/second-light-teaser.js',
+  'lab/second-light/index.html',
+  'lab/second-light/app.css',
+  'lab/second-light/app.js',
+  'lab/second-light/relight.js',
+  'lab/second-light/surface.js',
+  'lab/second-light/parts/parts.json',
+  'lab/second-light/og.jpg',
+  'lab/second-light/media/real.webp',
+  'lab/second-light/media/imagined.webp',
+  'lab/second-light/LICENSE-M2AD.txt',
   'about.html',
   'robots.txt',
   'sitemap.xml',
@@ -941,6 +953,52 @@ for (const page of homePages) {
   if (attributeValue(propellerControls, 'role') !== 'group' || !attributeValue(propellerControls, 'aria-label')) {
     errors.push(`${page} propeller controls must expose an accessible labelled group`);
   }
+}
+
+// Second Light: a visible homepage entrance and a complete, bounded photograph set.
+const secondLightRoutes = { 'index.html': '/lab/second-light/', 'zh/index.html': '/lab/second-light/?lang=zh' };
+for (const [page, route] of Object.entries(secondLightRoutes)) {
+  const html = pageHtml.get(page) || '';
+  const linksTo = (fragment) => [...fragment.matchAll(/href=["']([^"']+)["']/gi)].some((match) => match[1] === route);
+  const navigation = html.match(/<nav class=["']primary-nav["'][\s\S]*?<\/nav>/i)?.[0] || '';
+  const heroIndex = html.search(/<section\b[^>]*\bid=["']top["']/i);
+  const bandIndex = html.search(/<section\b[^>]*\bid=["']second-light["']/i);
+  const aboutIndex = html.search(/<section\b[^>]*\bid=["']about["']/i);
+  const band = sectionSlice(html, 'second-light', ['about']);
+  if (!linksTo(navigation)) errors.push(`${page} navigation must link to Second Light (${route})`);
+  if (bandIndex === -1 || !(heroIndex < bandIndex && bandIndex < aboutIndex) || !hasClass(band, 'sl-band') || !linksTo(band)) {
+    errors.push(`${page} must show the Second Light band, linking to ${route}, between the Hero and Profile`);
+  }
+  if (!/src=["']\/assets\/js\/second-light-teaser\.js/i.test(html)) errors.push(`${page} must load the Second Light teaser script`);
+}
+
+try {
+  const lab = path.join(root, 'lab/second-light');
+  const { lights, parts } = JSON.parse(await readFile(path.join(lab, 'parts/parts.json'), 'utf8'));
+  const flawed = (parts || []).filter((part) => part.mask);
+  if (lights !== 10 || !Array.isArray(parts) || parts.length < 6 || flawed.length < 5 || flawed.length === parts.length) {
+    errors.push('Second Light needs at least six parts (five or more flawed, at least one clean) under ten lights');
+  }
+  let bytes = 0;
+  for (const part of parts || []) {
+    const names = [...Array.from({ length: 10 }, (_, i) => `${i + 1}.webp`), 'thumb.webp', ...(part.mask ? ['mask.png'] : [])];
+    for (const name of names) {
+      try {
+        bytes += (await stat(path.join(lab, 'parts', part.id, name))).size;
+      } catch {
+        errors.push(`Second Light part ${part.id} is missing ${name}`);
+      }
+    }
+    if (part.mask && !(part.best >= 1 && part.best <= 10 && part.worst >= 1 && part.worst <= 10 && part.visibility?.length === 10)) {
+      errors.push(`Second Light part ${part.id} needs best and worst lights and ten visibility scores`);
+    }
+  }
+  if (bytes > 6_000_000) errors.push('Second Light part photographs must stay below 6 MB in total');
+  for (let i = 1; i <= 10; i += 1) {
+    try { await access(path.join(lab, 'teaser', `${i}.webp`)); } catch { errors.push(`Second Light teaser is missing ${i}.webp`); }
+  }
+} catch (error) {
+  errors.push(`Unable to verify Second Light parts: ${error.message}`);
 }
 
 try {

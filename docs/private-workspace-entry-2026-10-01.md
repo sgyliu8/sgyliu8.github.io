@@ -1,8 +1,9 @@
 # Private workspace entrance
 
 The English and Chinese portfolio homepages include a lock-marked workspace
-link in the main navigation and professional links. The original professional
-content and public CV remain the public site’s content authority.
+link in the main navigation and in the Contact section's private-access line
+(moved there from the hero in the December 2026 redesign). The original
+professional content and public CV remain the public site’s content authority.
 
 The entrance opens an owner-protected Cloudflare Access destination:
 
@@ -17,7 +18,8 @@ static files and is deliberately unnecessary here.
 
 ## Maintenance
 
-The separate **Opportunity Radar pilot** link on each homepage opens `/emc/`.
+The separate **Opportunity Radar pilot** link (`#emc-pilot`, in the Contact
+section's private-access line on each homepage) opens `/emc/`.
 During an invited session this page checks the supplied session locator against
 its published SHA-256 digest, then opens the app login over HTTPS. After expiry
 the public page shows the offline message. The invitation page runs no analytics.

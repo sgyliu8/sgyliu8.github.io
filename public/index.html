@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Dr Yang Liu, CEng — AI Consultant for Engineering at Siemens Energy, leading AI4Engineering in AI &amp; Enterprise, with expertise in gas-turbine performance and industrial AI/ML.">
-  <meta name="theme-color" content="#071a24">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
 
   <title>Dr Yang Liu, CEng | Gas-Turbine Engine Performance &amp; Industrial AI/ML</title>
   <link rel="canonical" href="https://sgyliu8.github.io/">
@@ -16,7 +16,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/inter/index.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261004lab">
+  <link rel="stylesheet" href="/assets/css/home.css?v=20261205g">
 
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="en_GB">
@@ -85,16 +85,13 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" data-header>
-    <div class="shell header-inner">
+    <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Dr Yang Liu, CEng — home">
         <picture class="brand-avatar" aria-hidden="true">
           <source type="image/webp" srcset="/assets/img/profile/yang-avatar-96.webp 1x, /assets/img/profile/yang-avatar-192.webp 2x">
           <img src="/assets/img/profile/yang-avatar-192.jpg" width="192" height="192" alt="" decoding="async">
         </picture>
-        <span class="brand-copy">
-          <strong>Dr Yang Liu</strong>
-          <small>CEng · Gas Turbines · Industrial AI/ML</small>
-        </span>
+        <span>Dr Yang Liu</span>
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle data-open-label="Open navigation" data-close-label="Close navigation">
@@ -104,12 +101,12 @@
       </button>
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-menu>
-        <a href="#expertise">Expertise</a>
-        <a href="#work">Selected Work</a>
+        <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#research">Research</a>
         <a href="#development">Lab</a>
-        <a class="workspace-link" href="https://photometric-stereo-private.sgyliu.workers.dev/workspace/en/" aria-label="Private workspace — owner sign-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg>Workspace</a>
+        <a class="nav-play" href="/lab/second-light/">Second Light</a>
+        <a class="nav-icon" href="https://photometric-stereo-private.sgyliu.workers.dev/workspace/en/" aria-label="Private workspace — owner sign-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg><span class="nav-icon-label">Workspace</span></a>
         <a class="language-switch" href="/zh/" hreflang="zh-CN" aria-label="Switch to Chinese"><span lang="zh-CN">中文</span></a>
         <a class="nav-cta" href="/cv/">Public CV</a>
       </nav>
@@ -118,116 +115,112 @@
 
   <main id="main-content" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="container">
+        <picture class="hero-portrait">
+          <source type="image/webp" srcset="/assets/img/profile/yang-avatar-192.webp">
+          <img src="/assets/img/profile/yang-avatar-192.jpg" width="192" height="192" alt="" decoding="async">
+        </picture>
+        <p class="hero-name">Dr Yang Liu, CEng</p>
+        <h1 id="hero-title">Gas-turbine expertise.<br>AI for engineering.</h1>
+        <p class="hero-lead">AI Consultant for Engineering at Siemens Energy, leading AI4Engineering within AI &amp; Enterprise. I combine gas-turbine physics, measurement and industrial AI/ML to build tools that engineers can check and use.</p>
+        <p class="profile-location">Lincoln, United Kingdom</p>
 
-      <div class="shell hero-layout">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow"><span></span> Gas-Turbine Engineering · AI4Engineering · Technical Delivery</p>
-          <h1 id="hero-title">Gas-turbine expertise.<br><em>AI for engineering.</em></h1>
-          <p class="hero-lead">Chartered Engineer and AI Consultant for Engineering at Siemens Energy, where I lead AI4Engineering within AI &amp; Enterprise. I bring gas-turbine physics, measurement and industrial AI/ML together to develop practical engineering tools—from defining the problem and building the data workflow to model evaluation and usable software.</p>
-          <p class="profile-location">Lincoln, United Kingdom</p>
-
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">
-              Explore engineering work
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
-            </a>
-            <a class="button button-ghost" href="/cv/">View public CV</a>
-          </div>
-
-          <nav class="hero-links" aria-label="Professional links">
-            <a href="/lab/second-light/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 16 16 8M9 8h7v7"/></svg>Play Second Light</a>
-            <a href="https://www.linkedin.com/in/yliu991/" rel="me noreferrer"><img src="/assets/icons/linkedin.svg" width="18" height="18" alt="" aria-hidden="true">LinkedIn</a>
-            <a href="mailto:sgyliu@gmail.com"><img src="/assets/icons/mail.svg" width="18" height="18" alt="" aria-hidden="true">Email</a>
-            <a class="workspace-link" href="https://photometric-stereo-private.sgyliu.workers.dev/workspace/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg>Private workspace</a>
-            <a id="emc-pilot" class="workspace-link" href="/emc/" aria-label="East Midlands Opportunity Radar pilot, client sign-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg>Opportunity Radar pilot</a>
-          </nav>
+        <div class="hero-actions">
+          <a class="button" href="#work">Explore engineering work</a>
+          <a class="chevron-link" href="/cv/">View public CV <svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg></a>
         </div>
 
-        <div class="hero-visual" data-reveal data-reveal-delay="1">
-          <section class="hero-strengths" aria-labelledby="strengths-title">
-            <header class="strengths-header">
-              <p class="strengths-kicker"><span class="status-dot" aria-hidden="true"></span> Physics · Measurement · AI · Delivery</p>
-              <h2 id="strengths-title">From physical understanding to working engineering tools.</h2>
-            </header>
-            <div class="strengths-grid">
-              <article class="strength-panel strength-panel-core">
-                <span class="strength-role">Engineering foundation</span>
-                <h3>Gas-turbine performance &amp; thermodynamics</h3>
-                <p>Cycle design · Matching · Operability · Diagnostics</p>
-              </article>
-              <article class="strength-panel">
-                <span class="strength-role">Current focus</span>
-                <h3>Engineering AI &amp; scientific software</h3>
-                <p>Industrial vision · Data workflows · Validation · Delivery</p>
-              </article>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <div class="shell hero-facts" data-reveal>
-        <div><strong>Engine performance</strong><span>Physics · Measurement · Diagnostics</span></div>
-        <div><strong>AI4Engineering</strong><span>Problem framing · Development · Validation</span></div>
-        <div><strong>10+ years</strong><span>UK · Italy · China</span></div>
+        <section class="hero-strengths" aria-labelledby="strengths-title">
+          <h2 class="sr-only" id="strengths-title">Engineering foundation and current focus</h2>
+          <article class="strength-panel">
+            <span class="strength-role">Engineering foundation</span>
+            <h3>Gas-turbine performance &amp; thermodynamics</h3>
+            <p>Cycle design, component matching, operability and diagnostics.</p>
+          </article>
+          <article class="strength-panel">
+            <span class="strength-role">Current focus</span>
+            <h3>Engineering AI &amp; scientific software</h3>
+            <p>Industrial vision, data workflows, validation and delivery.</p>
+          </article>
+        </section>
       </div>
     </section>
 
-    <section class="section section-light" id="about" aria-labelledby="about-label about-title">
-      <div class="shell about-layout">
-        <div class="section-intro" data-reveal>
-          <p class="section-label" id="about-label">Profile</p>
-          <h2 id="about-title">An engineer who connects the whole problem.</h2>
+    <section class="sl-band on-dark" id="second-light" aria-labelledby="sl-title">
+      <div class="container sl-band-layout">
+        <div class="sl-band-copy">
+          <p class="sl-band-new">New in the lab</p>
+          <h2 id="sl-title">Second Light</h2>
+          <p>Some flaws only show under the right light. Move the light across real photographs of metal parts and spot the flaw. The faster you find it, the more you score.</p>
+          <div class="sl-band-actions">
+            <a class="button button-on-dark" href="/lab/second-light/">Play Second Light</a>
+            <a class="chevron-link" href="/lab/second-light/#how">How it works <svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg></a>
+          </div>
         </div>
+        <a class="sl-teaser" href="/lab/second-light/" data-sl-teaser data-base="/lab/second-light/teaser/" aria-label="Play Second Light">
+          <img src="/lab/second-light/teaser/5.webp" width="560" height="560" alt="A metal part photographed under one of ten lighting setups" loading="lazy" decoding="async">
+          <canvas width="560" height="560" aria-hidden="true"></canvas>
+          <span class="sl-teaser-hint" aria-hidden="true">Move across the photo to change the light</span>
+          <span class="sl-teaser-dial" aria-hidden="true"><span class="sl-teaser-sun"></span></span>
+        </a>
+      </div>
+    </section>
 
-        <div class="about-copy" data-reveal data-reveal-delay="1">
+    <section class="section" id="about" aria-labelledby="about-label about-title">
+      <div class="container about-layout">
+        <p class="section-label" id="about-label">Profile</p>
+        <h2 class="statement" id="about-title">From propellers to gas turbines to engineering AI.</h2>
+
+        <div class="about-columns">
           <p class="large-copy">My core discipline is gas-turbine engine performance. I work across thermodynamic cycle design, component matching, off-design operability, controls and diagnostics, with model–test correlation connecting the analysis to the machine.</p>
           <p>My path has taken me from UAV aerodynamics at XAG, through aero-engine modelling and diagnostics at Cranfield, to wireless sensing and experimental measurement at Politecnico di Milano. At Siemens Energy, that experience now supports my role as AI Consultant for Engineering and primary lead for AI4Engineering, following my move from Core Engineering &amp; Development to AI &amp; Enterprise in September 2026.</p>
           <p>I turn engineering questions into requirements, data workflows, numerical and AI methods, and software that engineers can inspect and use. Current development spans industrial image analysis, measurement design and multi-view 3D workflows. I combine hands-on technical development with proof-of-concept leadership, university collaboration and industrial PhD supervision.</p>
-          <p class="profile-focus">My focus is simple: understand the physics, measure the system, learn from the data, and turn that knowledge into better engineering decisions.</p>
+        </div>
+
+        <div class="profile-facts">
+          <div><strong>Engine performance</strong><span>PhD at Cranfield University</span></div>
+          <div><strong>AI4Engineering</strong><span>Lead at Siemens Energy since 2026</span></div>
+          <div><strong>10+ years</strong><span>In industry and university research</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-paper" id="expertise" aria-labelledby="expertise-label expertise-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="section-label" id="expertise-label">Expertise</p>
-            <h2 id="expertise-title">The skills behind an engineering result.</h2>
-          </div>
-          <p>Deep gas-turbine knowledge, supported by measurement, computer vision and software development. The common thread is making methods work within real engineering constraints.</p>
+    <section class="section section-mist" id="expertise" aria-labelledby="expertise-label expertise-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label" id="expertise-label">Expertise</p>
+          <h2 id="expertise-title">What I bring to a project.</h2>
+          <p class="section-sub">Gas-turbine performance at the core, with measurement, computer vision and software around it.</p>
         </div>
 
         <div class="expertise-grid">
-          <article class="expertise-card expertise-featured expertise-card-accent" data-reveal>
+          <article class="expertise-card expertise-featured">
             <h3>Gas-turbine engine performance &amp; thermodynamics</h3>
             <p>Thermodynamic cycles, component matching, design and off-design performance, control interaction and operability. I connect component behaviour to whole-engine decisions.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <h3>Industrial AI &amp; computer vision</h3>
             <p>Image analysis, segmentation, anomaly-detection methods and model evaluation. I build data curation and human-review workflows so that AI outputs can be assessed against engineering needs.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <h3>Measurement &amp; experimental validation</h3>
             <p>Optical, strain, vibration and acoustic measurement; wireless DAQ, signal processing and test-rig integration. Calibration, repeatability and uncertainty shape how I interpret the results.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <h3>Diagnostics &amp; measurement design</h3>
             <p>Gas-path analysis, degradation, prognostics and hot-section life assessment. Sensitivity, parameter identifiability and measurement-set selection connect diagnostic questions to useful observations.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <h3>Scientific imaging &amp; 3D workflows</h3>
             <p>Colour and spectral analysis, controlled acquisition, multi-view geometry and reconstruction prototypes. I preserve the connection between original images, derived representations and their evidence.</p>
           </article>
-          <article class="expertise-card" data-reveal>
+          <article class="expertise-card">
             <h3>Engineering software &amp; delivery</h3>
             <p>Scientific Python backends, desktop and web interfaces, versioned data and reproducible analysis. I take methods through implementation, testing, technical documentation and engineering handover.</p>
           </article>
         </div>
-        <div class="leadership-band" data-reveal>
+
+        <div class="leadership-band">
           <p>Technical leadership</p>
           <ul>
             <li>Technical roadmaps</li>
@@ -239,24 +232,21 @@
       </div>
     </section>
 
-    <section class="section section-dark" id="work" aria-labelledby="work-label work-title">
-      <div class="shell">
-        <div class="section-heading section-heading-dark" data-reveal>
-          <div>
-            <p class="section-label" id="work-label">Selected Work</p>
-            <h2 id="work-title">Engineering work, from research to usable tools.</h2>
-          </div>
-          <p>Selected projects from my engineering career, presented from current work through earlier research and development. Each connects a technical problem with the work delivered.</p>
+    <section class="section" id="work" aria-labelledby="work-label work-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label" id="work-label">Selected work</p>
+          <h2 id="work-title">Five projects, newest first.</h2>
         </div>
 
         <div class="work-list">
-          <article class="work-card work-card-featured work-card-text" data-reveal>
-            <div class="work-meta">
-              <strong class="work-org">Siemens Energy</strong>
-              <time datetime="2024">2024—Present</time>
-            </div>
+          <article class="work-card work-featured work-card-text">
             <div class="work-body">
-              <p class="work-kicker">AI4Engineering · Engineering R&amp;D</p>
+              <div class="work-meta">
+                <strong class="work-org">Siemens Energy</strong>
+                <time datetime="2024">2024—Present</time>
+              </div>
+              <p class="work-kicker">AI4Engineering and engineering R&amp;D</p>
               <h3>Leading AI4Engineering with an engineering-first approach</h3>
               <p>Since September 2026, I have led AI4Engineering within AI &amp; Enterprise as AI Consultant for Engineering, with a focus on complex engineering AI projects. I connect domain requirements, data and model choices with validation and practical implementation. This builds on my earlier R&amp;D work in Core Engineering &amp; Development: gas-turbine performance and diagnostics, experimental testing, industrial imaging, proof-of-concept programmes and university collaboration.</p>
               <div class="work-scope-groups">
@@ -281,12 +271,12 @@
             </div>
           </article>
 
-          <article class="work-card work-card-primary work-card-case-study" data-reveal>
-            <div class="work-meta">
-              <strong class="work-org">Politecnico di Milano</strong>
-              <time datetime="2022">2022—2024</time>
-            </div>
+          <article class="work-card">
             <div class="work-body">
+              <div class="work-meta">
+                <strong class="work-org">Politecnico di Milano</strong>
+                <time datetime="2022">2022—2024</time>
+              </div>
               <p class="work-kicker">Rotating machinery</p>
               <h3>Wireless sensing and measurement for rotating machinery</h3>
               <p>Designed an end-to-end wireless DAQ and smart sensing architecture for real-time strain, vibration and acoustic measurement on rotating gears, integrating synchronised acquisition, signal processing and test-bench validation.</p>
@@ -295,7 +285,7 @@
                 <a href="https://hypergears.it/politecniqye-of-milan/" rel="noreferrer">Hypergears project profile <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <figure class="work-media work-media-technical">
+            <figure class="work-media">
               <picture>
                 <source type="image/webp" srcset="/assets/img/engineering/polimi-gear-test-bench-640.webp 640w, /assets/img/engineering/polimi-gear-test-bench-960.webp 960w, /assets/img/engineering/polimi-gear-test-bench-1469.webp 1469w" sizes="(max-width: 700px) calc(100vw - 78px), (max-width: 820px) calc(100vw - 92px), (max-width: 1020px) calc(100vw - 96px), 48vw">
                 <img src="/assets/img/engineering/polimi-gear-test-bench-1469.png" width="1469" height="1207" alt="A dynamic gear test bench above a schematic of its motor, gearbox, torque meter, brakes, encoder and wireless data-acquisition chain" loading="lazy" decoding="async">
@@ -304,48 +294,50 @@
             </figure>
           </article>
 
-          <article class="work-card work-card-primary work-card-text" id="reheat-research" data-reveal>
-            <div class="work-meta">
-              <strong class="work-org">Cranfield University</strong>
-              <time datetime="2016">2016—2021</time>
-            </div>
-            <div class="work-body">
-              <p class="work-kicker">PhD research · Gas-turbine thermodynamics</p>
-              <h3>Reheat and sequential-combustion engine performance</h3>
-              <p>Developed thermodynamic and off-design performance methods for industrial gas turbines with sequential combustors, examining cycle architecture, part-load control, component interaction and ambient-condition effects.</p>
-              <div class="work-links">
-                <a href="https://doi.org/10.1177/09576509251327695" rel="noreferrer">Journal paper · 2025 <span aria-hidden="true">↗</span></a>
-                <a href="https://doi.org/10.1115/GT2024-124937" rel="noreferrer">ASME paper · 2024 <span aria-hidden="true">↗</span></a>
+          <div class="work-pair">
+            <article class="work-card work-card-text" id="reheat-research">
+              <div class="work-body">
+                <div class="work-meta">
+                  <strong class="work-org">Cranfield University</strong>
+                  <time datetime="2016">2016—2021</time>
+                </div>
+                <p class="work-kicker">PhD research in gas-turbine thermodynamics</p>
+                <h3>Reheat and sequential-combustion engine performance</h3>
+                <p>Developed thermodynamic and off-design performance methods for industrial gas turbines with sequential combustors, examining cycle architecture, part-load control, component interaction and ambient-condition effects.</p>
+                <div class="work-links">
+                  <a href="https://doi.org/10.1177/09576509251327695" rel="noreferrer">Journal paper, 2025 <span aria-hidden="true">↗</span></a>
+                  <a href="https://doi.org/10.1115/GT2024-124937" rel="noreferrer">ASME paper, 2024 <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="work-card work-card-primary work-card-text" data-reveal>
-            <div class="work-meta">
-              <strong class="work-org">Cranfield University · AVIC</strong>
-              <time datetime="2016">2016—2021</time>
-            </div>
-            <div class="work-body">
-              <p class="work-kicker">Aero-engine performance &amp; diagnostics</p>
-              <h3>Integrated aero-engine performance and diagnostics platform</h3>
-              <p>Developed and integrated jet-engine performance, gas-path diagnostics, prognostics and hot-section creep-life methods; built test-data interfaces, correlated model outputs with test-bench evidence and delivered an integrated engineering platform with formal documentation and training.</p>
-              <div class="work-links">
-                <a href="https://doi.org/10.1115/GT2020-15740" rel="noreferrer">Related ASME paper <span aria-hidden="true">↗</span></a>
+            <article class="work-card work-card-text">
+              <div class="work-body">
+                <div class="work-meta">
+                  <strong class="work-org">Cranfield University · AVIC</strong>
+                  <time datetime="2016">2016—2021</time>
+                </div>
+                <p class="work-kicker">Aero-engine performance &amp; diagnostics</p>
+                <h3>Integrated aero-engine performance and diagnostics platform</h3>
+                <p>Developed and integrated jet-engine performance, gas-path diagnostics, prognostics and hot-section creep-life methods; built test-data interfaces, correlated model outputs with test-bench evidence and delivered an integrated engineering platform with formal documentation and training.</p>
+                <div class="work-links">
+                  <a href="https://doi.org/10.1115/GT2020-15740" rel="noreferrer">Related ASME paper <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
 
           <div class="work-tier-heading">
             <p>Earlier engineering work</p>
             <span>Applied development in propeller design, UAV aerodynamics and vibration</span>
           </div>
 
-          <article class="work-card work-card-secondary work-card-case-study" data-reveal>
-            <div class="work-meta">
-              <strong class="work-org">XAG</strong>
-              <time datetime="2015">2015—2016</time>
-            </div>
+          <article class="work-card work-xag">
             <div class="work-body">
+              <div class="work-meta">
+                <strong class="work-org">XAG</strong>
+                <time datetime="2015">2015—2016</time>
+              </div>
               <p class="work-kicker">Propeller design, UAV aerodynamics &amp; vibration</p>
               <h3>Propeller design, UAV aerodynamics and vibration control</h3>
               <p>Designed and matched propeller–motor systems for UAV development, using CFD and aeroacoustic analysis to guide validation; also developed test rigs and a patented vibration-damping concept for flight-control instrumentation.</p>
@@ -359,12 +351,12 @@
               </div>
             </div>
             <div class="work-media-stack" role="group" aria-label="Engineering visuals and an interactive P20 propeller model from XAG R&amp;D">
-              <figure class="work-media work-media-technical propeller-viewer" data-stl-viewer data-model="/assets/models/xag-p20-propeller.p3d" data-loading="Loading interactive 3D model…" data-error="Interactive rotation is unavailable here; the static model preview remains available.">
+              <figure class="work-media propeller-viewer" data-stl-viewer data-model="/assets/models/xag-p20-propeller.p3d" data-loading="Loading interactive 3D model…" data-error="Interactive rotation is unavailable here; the static model preview remains available.">
                 <div class="propeller-stage" data-propeller-stage tabindex="0" role="group" aria-label="Interactive 3D model of the P20 propeller designed by Yang Liu. Drag to rotate, use the controls to zoom, or use the arrow, plus, minus and R keys." aria-describedby="propeller-caption">
                   <img class="propeller-poster" src="/assets/img/engineering/xag-p20-propeller-3d.webp" width="1200" height="675" alt="" aria-hidden="true" loading="lazy" decoding="async">
                   <canvas data-propeller-canvas aria-hidden="true"></canvas>
                   <div class="propeller-viewer-topline" aria-hidden="true">
-                    <span><i></i>P20 · 3D</span>
+                    <span><i></i>P20 in 3D</span>
                     <span>Original design</span>
                   </div>
                   <p class="propeller-status" data-propeller-status role="status" aria-live="polite">Interactive 3D preview</p>
@@ -373,20 +365,20 @@
                     <button type="button" class="propeller-reset" data-propeller-action="reset" disabled>Reset view</button>
                     <button type="button" data-propeller-action="zoom-in" aria-label="Zoom in" disabled><span aria-hidden="true">+</span></button>
                   </div>
-                  <p class="propeller-hint" aria-hidden="true">Drag to rotate · Use controls to zoom</p>
+                  <p class="propeller-hint" aria-hidden="true">Drag to rotate, or use the controls to zoom</p>
                 </div>
                 <figcaption id="propeller-caption"><strong>P20 propeller · original design</strong><span>Web-optimised interactive surface model derived from an STL scan of a propeller I designed during XAG R&amp;D.</span></figcaption>
                 <noscript><p class="propeller-noscript">Static preview shown. Enable JavaScript to explore the 3D model.</p></noscript>
               </figure>
               <div class="work-media-duo" role="group" aria-label="Selected XAG aerodynamic studies">
-                <figure class="work-media work-media-technical work-media-main">
+                <figure class="work-media">
                   <picture>
                     <source type="image/webp" srcset="/assets/img/engineering/xag-p20-cfd-640.webp 640w, /assets/img/engineering/xag-p20-cfd-928.webp 928w" sizes="(max-width: 700px) calc(100vw - 78px), (max-width: 820px) calc(100vw - 92px), (max-width: 1020px) 61vw, 42vw">
                     <img src="/assets/img/engineering/xag-p20-cfd-928.jpg" width="928" height="559" alt="Particle-flow CFD visualisation around a red XAG multirotor UAV" loading="lazy" decoding="async">
                   </picture>
                   <figcaption>P20 UAV CFD study supporting propeller–airframe interaction and aerodynamic design at XAG.</figcaption>
                 </figure>
-                <figure class="work-media work-media-technical work-media-inset">
+                <figure class="work-media work-media-inset">
                   <img src="/assets/img/engineering/xag-evtol-study-public-414.png" width="414" height="208" alt="Aerodynamic analysis model of an early eVTOL configuration with geometry and reference markers" loading="lazy" decoding="async">
                   <figcaption>Selected archival view of early eVTOL configuration work during XAG R&amp;D; shown at its native resolution. Image rights remain with the original rights holder.</figcaption>
                 </figure>
@@ -397,21 +389,18 @@
       </div>
     </section>
 
-    <section class="section section-light" id="experience" aria-labelledby="experience-label experience-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="section-label" id="experience-label">Experience</p>
-            <h2 id="experience-title">Connecting physics, measurement, models and decisions.</h2>
-          </div>
-          <a class="text-link" href="/cv/">Detailed public CV <span aria-hidden="true">→</span></a>
+    <section class="section section-mist" id="experience" aria-labelledby="experience-label experience-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label" id="experience-label">Experience</p>
+          <h2 id="experience-title">Since 2015, in China, the UK and Italy.</h2>
+          <a class="chevron-link" href="/cv/">Detailed public CV <svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg></a>
         </div>
 
         <ol class="timeline">
-          <li class="timeline-item" data-reveal>
+          <li class="timeline-item">
             <div class="timeline-date"><time datetime="2024-06">2024</time>—Present</div>
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-logo-slot" aria-hidden="true"><span class="institution-logo institution-logo-wide institution-logo-siemens"><img src="/assets/img/logos/siemens-energy.png" alt="" width="291" height="101" decoding="async"></span></div>
+            <div class="timeline-logo-slot" aria-hidden="true"><span class="institution-logo"><img src="/assets/img/logos/siemens-energy.png" alt="" width="291" height="101" decoding="async"></span></div>
             <div class="timeline-content">
               <p class="timeline-place"><strong>Siemens Energy</strong><span>Lincoln, UK</span></p>
               <ol class="timeline-roles" aria-label="Roles at Siemens Energy">
@@ -428,30 +417,27 @@
               </ol>
             </div>
           </li>
-          <li class="timeline-item" data-reveal>
+          <li class="timeline-item">
             <div class="timeline-date">2022—2024</div>
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-logo-slot" aria-hidden="true"><span class="institution-logo institution-logo-wide"><img src="/assets/img/logos/polimi.svg" alt="" width="131" height="43" decoding="async"></span></div>
+            <div class="timeline-logo-slot" aria-hidden="true"><span class="institution-logo"><img src="/assets/img/logos/polimi.svg" alt="" width="131" height="43" decoding="async"></span></div>
             <div class="timeline-content">
-              <p class="timeline-place"><strong>Politecnico di Milano</strong><span>Department of Mechanical Engineering (DMEC) · Milan, Italy</span></p>
+              <p class="timeline-place"><strong>Politecnico di Milano</strong><span>Department of Mechanical Engineering (DMEC), Milan, Italy</span></p>
               <h3>Postdoctoral Researcher</h3>
               <p>Wireless DAQ, smart sensing, rotating-machinery measurement and test-bench validation.</p>
             </div>
           </li>
-          <li class="timeline-item" data-reveal>
+          <li class="timeline-item">
             <div class="timeline-date">2016—2021</div>
-            <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-logo-slot" aria-hidden="true"><span class="institution-logo-group"><span class="institution-logo"><img src="/assets/img/logos/cranfield.png" alt="" width="292" height="292" decoding="async"></span><span class="institution-logo institution-logo-avic"><img src="/assets/img/logos/avic.png" alt="" width="200" height="55" decoding="async"></span></span></div>
             <div class="timeline-content">
-              <p class="timeline-place"><strong>Cranfield University · AVIC</strong><span>Collaborative programme · Cranfield, UK</span></p>
+              <p class="timeline-place"><strong>Cranfield University · AVIC</strong><span>Collaborative programme, Cranfield, UK</span></p>
               <h3>Researcher</h3>
               <p>Jet-engine performance, gas-path diagnostics, prognostics, hot-section life assessment, test-data integration and platform delivery.</p>
             </div>
           </li>
-          <li class="timeline-item" data-reveal>
+          <li class="timeline-item">
             <div class="timeline-date">2015—2016</div>
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-logo-slot" aria-hidden="true"><span class="institution-logo institution-logo-wide"><img src="/assets/img/logos/xag.svg" alt="" width="70" height="25" decoding="async"></span></div>
+            <div class="timeline-logo-slot" aria-hidden="true"><span class="institution-logo"><img src="/assets/img/logos/xag.svg" alt="" width="70" height="25" decoding="async"></span></div>
             <div class="timeline-content">
               <p class="timeline-place"><strong>XAG</strong><span>Guangzhou, China</span></p>
               <h3>R&amp;D Engineer</h3>
@@ -460,179 +446,182 @@
           </li>
         </ol>
 
-        <div class="education-strip" data-reveal>
+        <div class="education-strip">
           <div>
             <span class="education-logo"><img src="/assets/img/logos/cranfield.png" alt="" width="292" height="292" decoding="async"></span>
-            <span>PhD · Aerospace Propulsion</span>
+            <span>PhD, Aerospace Propulsion</span>
             <strong>Cranfield University</strong>
             <small>Gas-turbine performance &amp; thermodynamics</small>
           </div>
           <div>
-            <span class="education-logo education-logo-wide"><img src="/assets/img/logos/imperial.png" alt="" width="700" height="77" decoding="async"></span>
-            <span>MSc · Advanced Aeronautical Engineering</span>
+            <span class="education-logo"><img src="/assets/img/logos/imperial.png" alt="" width="700" height="77" decoding="async"></span>
+            <span>MSc, Advanced Aeronautical Engineering</span>
             <strong>Imperial College London</strong>
             <small>Fluid mechanics</small>
           </div>
           <div>
-            <span class="education-logo education-logo-wide education-logo-liverpool"><img src="/assets/img/logos/liverpool.svg" alt="" width="567" height="145" decoding="async"></span>
-            <span>BEng · First-Class Honours</span>
+            <span class="education-logo"><img src="/assets/img/logos/liverpool.svg" alt="" width="567" height="145" decoding="async"></span>
+            <span>BEng, First-Class Honours</span>
             <strong>University of Liverpool</strong>
             <small>Aerospace engineering</small>
           </div>
         </div>
-
       </div>
     </section>
 
-    <section class="section section-paper" id="research" aria-labelledby="research-label research-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="section-label" id="research-label">Research</p>
-            <h2 id="research-title">Published research and intellectual property.</h2>
-          </div>
-          <p>A focused record of publicly verifiable work.</p>
+    <section class="section" id="research" aria-labelledby="research-label research-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label" id="research-label">Research</p>
+          <h2 id="research-title">Papers and patents.</h2>
         </div>
 
         <div class="research-groups">
           <section class="research-group" aria-labelledby="publications-heading">
             <h3 class="research-group-heading" id="publications-heading">Selected publications</h3>
             <div class="research-list">
-          <article class="research-item" data-reveal>
-            <div class="research-year">2025</div>
-            <div class="research-copy">
-              <span class="research-type">Journal article</span>
-              <h4>Off-design performance control and simulation for gas turbine engines with sequential combustors</h4>
-              <p>Yi-Guang Li &amp; Yang Liu · Proceedings of the Institution of Mechanical Engineers, Part A: Journal of Power and Energy</p>
-            </div>
-            <a class="research-link" href="https://doi.org/10.1177/09576509251327695" aria-label="Open journal article" rel="noreferrer"><span>Journal</span><span aria-hidden="true">↗</span></a>
-          </article>
+              <article class="research-item">
+                <div class="research-year">2025</div>
+                <div class="research-copy">
+                  <span class="research-type">Journal article</span>
+                  <h4>Off-design performance control and simulation for gas turbine engines with sequential combustors</h4>
+                  <p>Yi-Guang Li &amp; Yang Liu · Proceedings of the Institution of Mechanical Engineers, Part A: Journal of Power and Energy</p>
+                </div>
+                <a class="research-link" href="https://doi.org/10.1177/09576509251327695" aria-label="Open journal article" rel="noreferrer"><span>Journal</span><span aria-hidden="true">↗</span></a>
+              </article>
 
-          <article class="research-item" data-reveal>
-            <div class="research-year">2024</div>
-            <div class="research-copy">
-              <span class="research-type">Conference paper</span>
-              <h4>Performance Simulation and Off-Design Performance Control of Reheat Gas Turbine Engines</h4>
-              <p>Yi-Guang Li &amp; Yang Liu · ASME Turbo Expo · GT2024-124937</p>
-            </div>
-            <a class="research-link" href="https://doi.org/10.1115/GT2024-124937" aria-label="Open ASME 2024 paper" rel="noreferrer"><span>ASME</span><span aria-hidden="true">↗</span></a>
-          </article>
+              <article class="research-item">
+                <div class="research-year">2024</div>
+                <div class="research-copy">
+                  <span class="research-type">Conference paper</span>
+                  <h4>Performance Simulation and Off-Design Performance Control of Reheat Gas Turbine Engines</h4>
+                  <p>Yi-Guang Li &amp; Yang Liu · ASME Turbo Expo · GT2024-124937</p>
+                </div>
+                <a class="research-link" href="https://doi.org/10.1115/GT2024-124937" aria-label="Open ASME 2024 paper" rel="noreferrer"><span>ASME</span><span aria-hidden="true">↗</span></a>
+              </article>
 
-          <article class="research-item" data-reveal>
-            <div class="research-year">2020</div>
-            <div class="research-copy">
-              <span class="research-type">Conference paper</span>
-              <h4>An Integrated Principal Component Analysis, Artificial Neural Network and Gas Path Analysis Approach for Multi-Component Fault Diagnostics of Gas Turbine Engines</h4>
-              <p>O. Alozie, Y.-G. Li, P. Pilidis, Y. Liu et al. · ASME Turbo Expo · GT2020-15740</p>
-            </div>
-            <a class="research-link" href="https://doi.org/10.1115/GT2020-15740" aria-label="Open ASME 2020 paper" rel="noreferrer"><span>ASME</span><span aria-hidden="true">↗</span></a>
-          </article>
-
+              <article class="research-item">
+                <div class="research-year">2020</div>
+                <div class="research-copy">
+                  <span class="research-type">Conference paper</span>
+                  <h4>An Integrated Principal Component Analysis, Artificial Neural Network and Gas Path Analysis Approach for Multi-Component Fault Diagnostics of Gas Turbine Engines</h4>
+                  <p>O. Alozie, Y.-G. Li, P. Pilidis, Y. Liu et al. · ASME Turbo Expo · GT2020-15740</p>
+                </div>
+                <a class="research-link" href="https://doi.org/10.1115/GT2020-15740" aria-label="Open ASME 2020 paper" rel="noreferrer"><span>ASME</span><span aria-hidden="true">↗</span></a>
+              </article>
             </div>
           </section>
 
           <section class="research-group" aria-labelledby="patents-heading">
             <h3 class="research-group-heading" id="patents-heading">Patents and published applications</h3>
             <div class="research-list">
+              <article class="research-item">
+                <div class="research-year">2025</div>
+                <div class="research-copy">
+                  <span class="research-type">Published PCT patent application</span>
+                  <h4>Sensor system for a rotating gear wheel</h4>
+                  <p>Inventors: Roberto Palazzetti &amp; Yang Liu · Applicant: Politecnico di Milano · WO2025108683A1</p>
+                </div>
+                <a class="research-link" href="https://patents.google.com/patent/WO2025108683A1/en" aria-label="Open published patent application" rel="noreferrer"><span>PCT</span><span aria-hidden="true">↗</span></a>
+              </article>
 
-          <article class="research-item" data-reveal>
-            <div class="research-year">2025</div>
-            <div class="research-copy">
-              <span class="research-type">Published PCT patent application</span>
-              <h4>Sensor system for a rotating gear wheel</h4>
-              <p>Inventors: Roberto Palazzetti &amp; Yang Liu · Applicant: Politecnico di Milano · WO2025108683A1</p>
-            </div>
-            <a class="research-link" href="https://patents.google.com/patent/WO2025108683A1/en" aria-label="Open published patent application" rel="noreferrer"><span>PCT</span><span aria-hidden="true">↗</span></a>
-          </article>
-
-          <article class="research-item" data-reveal>
-            <div class="research-year">2017</div>
-            <div class="research-copy">
-              <span class="research-type">Granted Chinese utility model</span>
-              <h4>Vibration damping component for a drone and drone with the same</h4>
-              <p>Inventor: Yang Liu · Applicant: Guangzhou Xaircraft Technology Co., Ltd. · CN205872433U</p>
-            </div>
-            <a class="research-link" href="https://patents.google.com/patent/CN205872433U/en" aria-label="Open granted UAV vibration damping utility model" rel="noreferrer"><span>Utility model</span><span aria-hidden="true">↗</span></a>
-          </article>
+              <article class="research-item">
+                <div class="research-year">2017</div>
+                <div class="research-copy">
+                  <span class="research-type">Granted Chinese utility model</span>
+                  <h4>Vibration damping component for a drone and drone with the same</h4>
+                  <p>Inventor: Yang Liu · Applicant: Guangzhou Xaircraft Technology Co., Ltd. · CN205872433U</p>
+                </div>
+                <a class="research-link" href="https://patents.google.com/patent/CN205872433U/en" aria-label="Open granted UAV vibration damping utility model" rel="noreferrer"><span>Utility model</span><span aria-hidden="true">↗</span></a>
+              </article>
             </div>
           </section>
         </div>
 
-        <p class="research-note" data-reveal>
-          This is a selected, not exhaustive, list. Intellectual-property labels describe the cited public record.
-        </p>
+        <p class="research-note">This is a selected, not exhaustive, list. Intellectual-property labels describe the cited public record.</p>
       </div>
     </section>
 
-    <section class="section development-section" id="development" aria-labelledby="development-label development-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="section-label" id="development-label">Engineering Lab</p>
-            <h2 id="development-title">Scientific tools and hands-on AI.</h2>
-          </div>
-          <p>Public projects in scientific imaging and physical AI, where I develop usable workflows and learn through implementation.</p>
+    <section class="section on-dark" id="development" aria-labelledby="development-label development-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label" id="development-label">Engineering lab</p>
+          <h2 id="development-title">Three public projects.</h2>
+          <p class="section-sub">Each one says what has been tested and what has not.</p>
         </div>
 
-        <div class="development-list">
-          <article class="development-project" aria-labelledby="hyperlab-title" data-reveal>
+        <div class="lab-grid">
+          <article class="lab-feature" aria-labelledby="lab-second-light-title">
+            <div class="lab-feature-copy">
+              <h3 id="lab-second-light-title">Second Light</h3>
+              <p>Real photographs of metal parts from M²AD, a public research dataset with annotated flaws. Each part was photographed from one viewpoint under ten lighting setups; move between them to find the flaw.</p>
+              <p>An honest lab note: my vision model cannot yet pick the light that reveals a flaw, so the game is scored against the dataset’s own annotations.</p>
+              <div class="sl-band-actions">
+                <a class="button button-on-dark" href="/lab/second-light/">Play Second Light</a>
+                <a class="chevron-link" href="/lab/second-light/#how">Read the lab note <svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg></a>
+              </div>
+            </div>
+            <div class="lab-feature-media">
+              <img src="/lab/second-light/og.jpg" width="1200" height="630" alt="The same metal part photographed under three different lighting setups, from dark to brightly lit" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="development-project" aria-labelledby="hyperlab-title">
             <div class="development-identity">
               <p class="development-category">Scientific imaging</p>
               <h3 id="hyperlab-title">HyperLab</h3>
-              <p class="development-stack">Python · PySide6</p>
+              <p class="development-stack">Python and PySide6</p>
             </div>
             <div class="development-copy">
               <p>A desktop workbench for imaging and spectral-data analysis: region comparison, statistics, scientific figures and exports linked to their source data.</p>
               <p class="development-status"><strong>Current scope</strong>Analysis workflows implemented; public examples use synthetic data. Camera calibration and material interpretation require separate validation.</p>
             </div>
-            <a class="text-link development-repository" href="https://github.com/sgyliu8/Hyper" aria-label="View HyperLab on GitHub" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="development-repository" href="https://github.com/sgyliu8/Hyper" aria-label="View HyperLab on GitHub" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
           </article>
 
-          <article class="development-project" aria-labelledby="so101-title" data-reveal>
+          <article class="development-project" aria-labelledby="so101-title">
             <div class="development-identity">
-              <p class="development-category">Physical AI · Learning project</p>
+              <p class="development-category">Physical AI, learning project</p>
               <h3 id="so101-title">SO101 learning lab</h3>
-              <p class="development-stack">LeLab / LeRobot · ACT</p>
+              <p class="development-stack">LeLab, LeRobot and ACT</p>
             </div>
             <div class="development-copy">
               <p>A local workflow from demonstration to learning: supervised teleoperation, dual-camera recording, dataset inspection and ACT imitation-learning experiments.</p>
               <p class="development-status"><strong>Current scope</strong>Real recording, data readback and training-checkpoint recovery verified. Autonomous manipulation and sorting performance remain unvalidated.</p>
             </div>
-            <a class="text-link development-repository" href="https://github.com/sgyliu8/LeRobot" aria-label="View the SO101 learning lab on GitHub" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="development-repository" href="https://github.com/sgyliu8/LeRobot" aria-label="View the SO101 learning lab on GitHub" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-light decision-framework" id="framework" aria-labelledby="framework-label framework-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="section-label" id="framework-label">Decision Framework</p>
-            <h2 id="framework-title">How I turn evidence into engineering decisions.</h2>
-          </div>
-          <p>A traceable route from a clearly defined engineering question to a qualified, deployable and reviewable decision.</p>
+    <section class="section section-mist decision-framework" id="framework" aria-labelledby="framework-label framework-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label" id="framework-label">Decision framework</p>
+          <h2 id="framework-title">From question to decision, in four steps.</h2>
         </div>
 
         <ol class="approach" aria-label="Four stages from engineering question to deployment and monitoring">
-          <li class="approach-step" data-reveal>
+          <li class="approach-step">
             <strong>Define the question</strong>
             <p>Set the physics, operating conditions, constraints, decision and acceptance criteria.</p>
           </li>
-          <li class="approach-step" data-reveal data-reveal-delay="1">
+          <li class="approach-step">
             <strong>Qualify the evidence</strong>
             <p>Assess calibration, test conditions, traceability, representativeness and uncertainty.</p>
           </li>
-          <li class="approach-step" data-reveal data-reveal-delay="2">
+          <li class="approach-step">
             <strong>Validate the model</strong>
             <p>Test the model and its interpretation against qualified evidence, limits and relevant failure modes.</p>
           </li>
-          <li class="approach-step" data-reveal>
+          <li class="approach-step">
             <strong>Decide, deploy and monitor</strong>
             <p>Translate the result into a decision, tool or workflow with stated uncertainty and monitoring.</p>
           </li>
         </ol>
-        <aside class="gate-comparison" data-reveal aria-labelledby="gate-comparison-title">
+
+        <aside class="gate-comparison" aria-labelledby="gate-comparison-title">
           <h3 id="gate-comparison-title">Two independent engineering checks</h3>
           <div class="gate-comparison-grid">
             <section>
@@ -651,17 +640,15 @@
       </div>
     </section>
 
-    <section class="section section-paper beyond-combined" id="beyond" aria-labelledby="beyond-label beyond-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="section-label" id="beyond-label">Beyond</p>
-            <h2 id="beyond-title">Beyond engineering</h2>
-          </div>
-          <p>Aerospace curiosity, making, sport and family life continue to shape how I observe motion, systems and practical design.</p>
+    <section class="section" id="beyond" aria-labelledby="beyond-label beyond-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label" id="beyond-label">Beyond</p>
+          <h2 id="beyond-title">Beyond engineering</h2>
+          <p class="section-sub">Model aircraft, paper planes, cycling and tennis.</p>
         </div>
 
-        <div class="beyond-journey journey-gallery" data-reveal>
+        <div class="journey-gallery">
           <figure class="journey-card journey-card-portrait">
             <picture>
               <source type="image/webp" srcset="/assets/img/profile/yang-cranfield-phd-graduation-640.webp 640w, /assets/img/profile/yang-cranfield-phd-graduation-960.webp 960w, /assets/img/profile/yang-cranfield-phd-graduation-1280.webp 1280w, /assets/img/profile/yang-cranfield-phd-graduation-1536.webp 1536w" sizes="(max-width: 700px) min(88vw, 380px), (max-width: 1020px) 38vw, 30vw">
@@ -684,7 +671,7 @@
         </div>
 
         <div class="beyond-gallery">
-          <figure class="beyond-card beyond-card-wide" data-reveal>
+          <figure class="beyond-card beyond-card-wide">
             <picture>
               <source type="image/webp" srcset="/assets/img/profile/yang-polimiride-family-640.webp 640w, /assets/img/profile/yang-polimiride-family-960.webp 960w, /assets/img/profile/yang-polimiride-family-1280.webp 1280w, /assets/img/profile/yang-polimiride-family-1600.webp 1600w, /assets/img/profile/yang-polimiride-family-2048.webp 2048w" sizes="(max-width: 700px) min(calc(100vw - 28px), 560px), (max-width: 1020px) 58vw, 490px">
               <img src="/assets/img/profile/yang-polimiride-family-2048.jpg" width="2048" height="1536" alt="Yang Liu cycling at a PolimiRide event with a helmeted child passenger seated safely behind him" loading="lazy" decoding="async">
@@ -692,7 +679,7 @@
             <figcaption><strong>PolimiRide</strong><span>During the Milan postdoctoral years—sharing cycling as a family.</span></figcaption>
           </figure>
 
-          <figure class="beyond-card beyond-card-portrait" data-reveal data-reveal-delay="1">
+          <figure class="beyond-card beyond-card-portrait">
             <picture>
               <source type="image/webp" srcset="/assets/img/profile/tennis-racket-collection-480.webp 480w, /assets/img/profile/tennis-racket-collection-720.webp 720w, /assets/img/profile/tennis-racket-collection-960.webp 960w, /assets/img/profile/tennis-racket-collection-1536.webp 1536w" sizes="(max-width: 700px) min(82vw, 360px), (max-width: 1020px) 32vw, 275px">
               <img src="/assets/img/profile/tennis-racket-collection-1536.jpg" width="1536" height="2048" alt="A collection of tennis racquets arranged on a table beside a racquet bag" loading="lazy" decoding="async">
@@ -703,29 +690,31 @@
       </div>
     </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-label contact-title">
-      <div class="contact-grid" aria-hidden="true"></div>
-      <div class="shell contact-layout">
-        <div data-reveal>
-          <p class="section-label" id="contact-label">Contact</p>
-          <h2 id="contact-title">Let’s solve a difficult engineering problem.</h2>
-        </div>
-        <div class="contact-copy" data-reveal data-reveal-delay="1">
+    <section class="contact-section on-dark" id="contact" aria-labelledby="contact-label contact-title">
+      <div class="container-narrow">
+        <p class="section-label" id="contact-label">Contact</p>
+        <h2 id="contact-title">Let’s solve a difficult engineering problem.</h2>
+        <div class="contact-copy">
           <p>I welcome technical and research collaborations in gas-turbine performance, engineering AI and scientific software. I am also interested in Chief Engineer, Principal Expert and senior R&amp;D leadership opportunities with hands-on technical ownership and responsibility for turning research into engineering capability.</p>
           <div class="contact-actions">
-            <a class="button button-primary" href="mailto:sgyliu@gmail.com"><img src="/assets/icons/mail.svg" width="18" height="18" alt="" aria-hidden="true">Discuss a role or project</a>
-            <a class="button button-ghost-light" href="https://www.linkedin.com/in/yliu991/" rel="me noreferrer"><img src="/assets/icons/linkedin.svg" width="18" height="18" alt="" aria-hidden="true">Connect on LinkedIn</a>
+            <a class="button button-on-dark" href="mailto:sgyliu@gmail.com"><img src="/assets/icons/mail.svg" width="18" height="18" alt="" aria-hidden="true">Discuss a role or project</a>
+            <a class="button button-outline-dark" href="https://www.linkedin.com/in/yliu991/" rel="me noreferrer"><img src="/assets/icons/linkedin.svg" width="18" height="18" alt="" aria-hidden="true">Connect on LinkedIn</a>
           </div>
+        </div>
+        <div class="private-access">
+          <p>Private access</p>
+          <a href="https://photometric-stereo-private.sgyliu.workers.dev/workspace/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg>Private workspace</a>
+          <a id="emc-pilot" href="/emc/" aria-label="East Midlands Opportunity Radar pilot, client sign-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg>Opportunity Radar pilot</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-layout">
+    <div class="container footer-layout">
       <div>
         <strong>Dr Yang Liu, CEng</strong>
-        <p>Gas-Turbine Systems · Industrial AI/ML · Physics-Grounded Engineering</p>
+        <p>Gas-turbine performance. Industrial AI/ML.</p>
       </div>
       <p class="footer-note">
         Views expressed here are my own. This site is intended to include only publicly available
@@ -741,6 +730,7 @@
 
   <script src="/assets/js/site.js?v=20260714c" defer></script>
   <script src="/assets/js/propeller-viewer.js?v=20260814c" defer></script>
+  <script src="/assets/js/second-light-teaser.js?v=20261205b" defer></script>
   <script src="/assets/js/analytics-config.js?v=20261026a" defer></script>
   <script src="/assets/js/analytics.js?v=20261026a" defer></script>
 </body>
