@@ -195,3 +195,41 @@ it collided with the zoom controls.
 | Second Light: start a game, HUD, light dial, no console errors | PASS | local browser |
 | Reduced-motion rendering | NOT_RUN (code path only) | — |
 | Independent audit: page numbers vs `model.json` and the model card, M²AD revision and licence, part set, EN/ZH parity, confidentiality, secrets | PASS; two wording overclaims on the model result corrected | static review by a separate agent |
+
+Deployed as `2aed155`; the Pages workflow (including the Chromium browser
+test) passed and the live URLs served the new build.
+
+### Follow-up checks after deployment (5 December 2026)
+
+Run locally against `public/` in the installed Chrome, headless, driven by
+playwright-core 1.56.1 (script kept outside the repository): 25 of 25 passed.
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `prefers-reduced-motion: reduce`: homepage teaser holds still, game intro light holds still, carve-plate orbit starts paused | PASS | local headless browser |
+| Same three with motion allowed: teaser sweeps, intro light sweeps, orbit runs | PASS (control) | local headless browser |
+| 390 px touch device, English: drag moves the light, a wrong tap leaves a miss mark, six parts completed (four flaws tapped, two clean calls), summary shown, best score stored | PASS | local headless browser, touch emulation |
+| 390 px touch device, Chinese: one round, Chinese card text | PASS | local headless browser, touch emulation |
+| No page errors in any of the above; no horizontal overflow at 390 px | PASS | local headless browser |
+| Play on a physical phone | NOT_RUN (owner) | — |
+
+The flaw taps were placed on the dataset mask by a test-only hook injected
+at request time; the shipped `app.js` is unchanged.
+
+### Handoff
+
+- Live: `2aed155` and the follow-up docs commit on `master`; nothing else is
+  pending in the working tree.
+- Open: a play-through on a real phone; any new Second Light model claim
+  needs its own held-out evaluation before it reaches the page.
+- Model: not retrained (see "Decisions"). Page numbers are quoted from
+  `model.json` and the public model card.
+
+### Owner decisions (5 December 2026)
+
+- Keeping "AI & Enterprise", "AI4Engineering" and the private-workspace host
+  name on the public pages: approved.
+- Second Light keeps the player's best score in `localStorage`
+  (`second-light-best`, a single number, never sent anywhere): approved.
+  The homepage, CV and their Chinese versions still use no storage or
+  cookies, as the CI browser test requires.
