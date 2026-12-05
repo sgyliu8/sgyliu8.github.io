@@ -778,21 +778,25 @@ for (const [page, patterns] of Object.entries(staleCvCopy)) {
 
 const pathwayRequirements = {
   'index.html': {
-    steps: ['Define the question', 'Qualify the evidence', 'Validate the model', 'Decide, deploy and monitor'],
-    distinction: ['Is the evidence fit for this decision?', 'Is the model supported by qualified evidence?', 'return to the relevant upstream stage'],
+    ordered: ['acceptance criteria', 'Is the evidence fit for this decision?', 'Is the model supported by qualified evidence?', 'return to the relevant upstream stage'],
+    outcome: ['uncertainty stated', 'monitored'],
   },
   'zh/index.html': {
-    steps: ['定义问题', '评价证据', '验证模型', '决策、部署与监测'],
-    distinction: ['证据是否适用于这项决策', '模型是否得到合格证据的支持', '返回相应的上游阶段'],
+    ordered: ['验收标准', '证据是否适用于这项决策', '模型是否得到合格证据的支持', '返回相应的上游阶段'],
+    outcome: ['不确定性', '监测'],
   },
 };
 
 for (const [page, requirement] of Object.entries(pathwayRequirements)) {
   const html = pageHtml.get(page) || '';
-  const text = normaliseVisibleText(html);
-  requireOrderedText(page, text, requirement.steps, 'the ordered four-step data-to-decision pathway');
-  if (requirement.distinction.some((phrase) => !includesNormalisedPhrase(text, phrase))) {
-    errors.push(`${page} is missing the complete two-gate explanation and upstream return for evidence quality and interpretation validity`);
+  const framework = sectionSlice(html, 'framework', ['beyond']);
+  const text = normaliseVisibleText(framework);
+  requireOrderedText(page, text, requirement.ordered, 'the decision framework (question first, two independent checks, upstream return)');
+  if (requirement.outcome.some((phrase) => !includesNormalisedPhrase(text, phrase))) {
+    errors.push(`${page} decision framework must state that deployed results carry stated uncertainty and monitoring`);
+  }
+  if (/<ol\b/i.test(framework)) {
+    errors.push(`${page} decision framework must state the two checks, not a step-by-step list`);
   }
 }
 

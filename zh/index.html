@@ -15,7 +15,7 @@
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/fonts/inter/index.css">
-  <link rel="stylesheet" href="/assets/css/home.css?v=20261206a">
+  <link rel="stylesheet" href="/assets/css/home.css?v=20261206b">
   <link rel="stylesheet" href="/assets/fonts/noto-sans-sc/index.css">
 
   <meta property="og:type" content="profile">
@@ -601,43 +601,26 @@
     <section class="section section-mist decision-framework" id="framework" aria-labelledby="framework-label framework-title">
       <div class="container">
         <div class="section-head">
-          <p class="section-label" id="framework-label">工程决策方法</p>
-          <h2 id="framework-title">从问题到决策，分四步。</h2>
+          <p class="section-label" id="framework-label">工作方法</p>
+          <h2 id="framework-title">模型支撑决策之前，先过两道检查。</h2>
+          <p class="section-sub">我先明确问题和验收标准。只有下面两个答案都为“是”，结果才会进入决策、工具或流程，并写明不确定性、持续监测使用情况。</p>
         </div>
 
-        <ol class="approach" aria-label="从工程问题到部署与监测的四个阶段">
-          <li class="approach-step">
-            <strong>定义问题</strong>
-            <p>物理机制、运行条件、约束与验收标准。</p>
-          </li>
-          <li class="approach-step">
-            <strong>评价证据</strong>
-            <p>标定、可追溯性、代表性与不确定性。</p>
-          </li>
-          <li class="approach-step">
-            <strong>验证模型</strong>
-            <p>以合格证据检验，核查适用边界与失效模式。</p>
-          </li>
-          <li class="approach-step">
-            <strong>决策、部署与监测</strong>
-            <p>形成决策、工具或流程，并说明不确定性与监测方法。</p>
-          </li>
-        </ol>
-
-        <aside class="gate-comparison" aria-labelledby="gate-comparison-title">
-          <h3 id="gate-comparison-title">两项相互独立的工程检查</h3>
+        <div class="gate-comparison">
           <div class="gate-comparison-grid">
-            <section>
+            <div>
               <span>证据质量</span>
               <strong>证据是否适用于这项决策？</strong>
-            </section>
-            <section>
+              <p>标定、可追溯性、代表性与不确定性。</p>
+            </div>
+            <div>
               <span>模型有效性</span>
               <strong>模型是否得到合格证据的支持？</strong>
-            </section>
+              <p>用这些证据检验，并清楚它的适用边界与失效模式。</p>
+            </div>
           </div>
-          <p class="gate-return">任一检查未通过，都应在部署前返回相应的上游阶段。</p>
-        </aside>
+          <p class="gate-return">任一答案为“否”，就在部署之前返回相应的上游阶段。</p>
+        </div>
       </div>
     </section>
 

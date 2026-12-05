@@ -452,3 +452,28 @@ methods were singled out as good and are unchanged.
 | External links: patents, GitHub, Hugging Face, Hypergears return 200; three DOIs registered (doi.org handle API responseCode 1; publisher sites return 403 to scripts) | PASS | live HTTP check |
 | LinkedIn link | NOT_RUN (LinkedIn returns 999 to scripts) | — |
 | Physical phone, real printer | NOT_RUN | — |
+
+## Homepage decision framework simplified (5 December 2026)
+
+Owner request: apply the CV fix to the homepage, where the same four-step
+"From question to decision" timeline read as AI-generated.
+
+- The four-step timeline (`ol.approach`) is removed. The section is now
+  "How I work" / 工作方法: one headline ("Two checks before a model informs
+  a decision." / 模型支撑决策之前，先过两道检查。), one sentence that keeps
+  the question-first start, acceptance criteria, stated uncertainty and
+  monitoring, then the two existing checks as white cards on the mist
+  section, and the upstream-return line. The outer white panel and the
+  "Two independent engineering checks" subheading are gone.
+- `scripts/check-site.mjs`: the four ordered step names are no longer
+  required. The framework section must now contain, in order, "acceptance
+  criteria", both check questions and "return to the relevant upstream
+  stage" (Chinese equivalents), mention uncertainty and monitoring, and must
+  not contain an `<ol>` step list. Negative test: inserting an `<ol>` fails
+  validation as intended.
+- `home.css` (`?v=20261206b` on all four pages): `.approach*` rules and the
+  panel/heading rules removed; check cards use `--paper`; the Chinese
+  headline breaks at its comma (`word-break: keep-all` with
+  `overflow-wrap: anywhere`, no overflow at 320 px).
+- Section order, the nine section labels and the `decision-framework` class
+  are unchanged.
