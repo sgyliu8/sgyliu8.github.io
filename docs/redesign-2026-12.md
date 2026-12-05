@@ -261,8 +261,18 @@ card).
   `srcset`, so a 2× or 3× screen gets the 384 px file for a 136 px (112 px on
   phones) circle. The nav avatar on the homepage and both CV pages uses
   96/192.
-- The older `yang-portrait-*` files stay: the social share card source
-  (`og-card*.svg`) still uses them.
+- Share cards (`og-card.png`, `og-card-zh.png`, 1200 × 630): the portrait
+  frame now uses `yang-headshot-card.jpg`, a 5:7 crop of the same photo
+  (box 560, 50, 1360, 1170; same grade, key light at 0.30 h), 500 × 700.
+  Only the rounded portrait frame was replaced: the updated SVG was rendered
+  in Chrome and composited into the existing PNG through an antialiased
+  frame mask, so every pixel outside the frame (the text, rendered earlier
+  with Linux fonts) is unchanged. Image URLs moved to `?v=20261206a`.
+  Card copy and styling are unchanged and still predate the redesign.
+- Removed as orphans of this round: `yang-avatar-96/192.webp`,
+  `yang-avatar-192.jpg` (old nav avatar) and `yang-portrait-640.jpg` (old
+  share-card portrait). `yang-portrait-320/640.webp` were already unused
+  before this redesign and are left as they were.
 
 ### Siemens Energy logo
 
@@ -295,8 +305,10 @@ card).
 
 | Check | Status | Evidence class |
 | --- | --- | --- |
-| `npm run check` (16 HTML, 414 public files, 0 broken references) | PASS | static check |
+| `npm run check` (16 HTML, 414 public files, 0 broken references; 411 after the share-card follow-up) | PASS | static check |
 | Analytics unit tests, 22/22 | PASS | unit test |
 | EN and ZH at 1440 px (2×) and 390 px (3×, touch): sharp portrait file chosen, all logos load, Siemens Energy logo visible, 10 Details closed at load, open/close by click, Enter and Space, 44 px target, no overflow with all open, one `h1`, no dialog, no storage, no cookies, menu open and Escape (390 px), no 4xx/5xx, no console errors — 42/42 | PASS | local headless browser |
 | Screenshot review of portrait, logo, expertise, work, lab, framework, about | PASS | agent visual review of local screenshots (owner review pending) |
+| Share cards: 1200 × 630, under 250 KB (153 KB), changed pixels confined to the frame (882–1135 × 84–437) | PASS | static check + pixel diff |
+| Share-card preview on LinkedIn/WeChat etc. | NOT_RUN (platform caches) | — |
 | Physical phone | NOT_RUN (owner) | — |

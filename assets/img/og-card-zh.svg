@@ -18,7 +18,7 @@
   <rect width="1200" height="630" fill="url(#grid)"/>
   <circle cx="1015" cy="315" r="198" fill="none" stroke="#9bb9b9" stroke-opacity=".2"/>
   <circle cx="1015" cy="315" r="142" fill="none" stroke="#9bb9b9" stroke-opacity=".16" stroke-dasharray="7 11"/>
-  <image href="profile/yang-portrait-640.jpg" xlink:href="profile/yang-portrait-640.jpg" x="884" y="86" width="250" height="350" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)"/>
+  <image href="profile/yang-headshot-card.jpg" xlink:href="profile/yang-headshot-card.jpg" x="884" y="86" width="250" height="350" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)"/>
   <rect x="884" y="86" width="250" height="350" rx="34" fill="none" stroke="#c8dcdc" stroke-opacity=".42" stroke-width="2"/>
   <path d="M846 242h52M1124 340h52" stroke="#f08a4e" stroke-opacity=".68"/>
   <circle cx="862" cy="242" r="5" fill="#f08a4e"/>
