@@ -477,3 +477,16 @@ Owner request: apply the CV fix to the homepage, where the same four-step
   `overflow-wrap: anywhere`, no overflow at 320 px).
 - Section order, the nine section labels and the `decision-framework` class
   are unchanged.
+
+## Homepage Second Light card updated (5 December 2026)
+
+The engineering-lab card still said the model "cannot pick the revealing
+light yet", from the lab page before 79ce32f. It now follows the current lab
+page: with four photos the network's error inside the flaw marks is about a
+quarter of a fitted linear mix's (2.36 against 9.19, ratio 0.26), and a
+separate detector finds 9 of 15 flaws, so the game is scored against the
+dataset's own annotations. The secondary link now opens the model results
+(`/lab/second-light/#ai`) instead of "How it works". The Second Light band
+under the hero did not quote results and is unchanged. Checks: `npm run
+check` PASS (static check); homepage 42/42 PASS (local headless browser);
+`#ai` anchor present and both card links return 200.
