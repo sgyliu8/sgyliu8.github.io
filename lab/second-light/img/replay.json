@@ -1,0 +1,27 @@
+[
+  {
+    "id": "scratch_2_013",
+    "lamp": 4,
+    "mae": 0.016408167779445648,
+    "mae_diff": 1.862645149230957e-09,
+    "same_peaks": 10,
+    "peak_logit_max_diff": 1.3828277587890625e-05,
+    "unchanged_when_nine_candidates_blacked_out": true
+  },
+  {
+    "id": "damage_2_015",
+    "lamp": 4,
+    "mae": 0.01663397252559662,
+    "mae_diff": 1.862645149230957e-09,
+    "same_peaks": 10,
+    "peak_logit_max_diff": 7.867813110351562e-06
+  },
+  {
+    "id": "001",
+    "lamp": 3,
+    "mae": 0.019406083971261978,
+    "mae_diff": 3.725290298461914e-09,
+    "same_peaks": 10,
+    "peak_logit_max_diff": 7.62939453125e-06
+  }
+]

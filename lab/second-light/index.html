@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Light · The vanishing mark · Yang Liu</title>
+<meta name="description" content="Turn the lights on a real metal surface. Find the mark, then compare your choice of light with a trained vision model.">
+<link rel="canonical" href="https://sgyliu8.github.io/lab/second-light/">
+<meta property="og:image" content="https://sgyliu8.github.io/lab/second-light/img/1/8.webp">
+<link rel="stylesheet" href="/assets/fonts/inter/index.css">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<main>
+<header><a id="home" href="/">↖ Yang Liu</a><span class="mono">OPTICS LAB &nbsp; / &nbsp; 01</span><a id="lang" href="?lang=zh">中文</a></header>
+<section class="intro">
+ <div><h1 data-zh="第二束光">Second <i>Light</i></h1><p data-zh="转动光源，看同一道痕迹浮现、变暗，甚至消失。">Turn the light until a mark appears. Can you make it vanish?</p></div>
+ <nav id="tabs"><button data-mode="explore" data-zh="自由打光">Explore</button><button data-mode="game" data-zh="双灯挑战">Two-light challenge</button><button data-mode="draw" data-zh="刻一道痕">Etch a mark</button></nav>
+</section>
+<article id="desk">
+ <div class="plate">
+  <div id="status" class="mono"></div>
+  <div id="stage"><canvas id="picture" width="1024" height="1024" tabindex="0" aria-label="Specimen"></canvas><div id="loading" role="status">Loading…</div></div>
+  <div class="foot"><span id="note"></span><div><button id="flip"></button> <button id="zoom"></button></div></div>
+ </div>
+ <aside>
+  <div id="selection"></div>
+  <div id="instrument">
+   <div class="optics"><div id="dial"><div id="face"><span id="digits">08</span><small id="lampName"></small></div></div>
+   <div id="special"></div></div>
+   <div class="meter"><div id="caption"></div><canvas width="260" height="260" id="glass"></canvas><div class="mono" id="reading"></div></div>
+  </div>
+  <div id="panel"></div>
+ </aside>
+</article>
+<div id="story" role="status"></div>
+<section id="method"></section>
+<footer><a href="https://huggingface.co/datasets/ChengYuQi99/M2AD/tree/05abc5d03167354a7ef98541236b5c0bd00abadf">M²AD ↗</a> · <a href="https://huggingface.co/facebook/dinov2-with-registers-base">DINOv2 ↗</a> · <a href="LICENSE-M2AD.txt">Apache 2.0</a><span id="credit"></span></footer>
+<noscript>JavaScript is required to change the light. 打开 JavaScript 即可体验。</noscript>
+</main></body></html>
