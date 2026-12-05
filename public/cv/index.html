@@ -364,7 +364,7 @@
             </div>
             <div class="cv-project-body">
               <p class="cv-project-desc">A browser game on real photographs of manufactured metal parts (M²AD research dataset, ten lighting setups per part): move the light and find the flaw. A network I trained predicts a hidden lighting setup from one or four photos.</p>
-              <p class="cv-status"><span><strong>Tested</strong>With four photos, mean absolute RGB error inside the flaw marks fell from 9.19 for a fitted linear mix to 2.36 (0–255 scale), retested on 15 Holder parts across five hidden lights.</span><span><strong>Not yet</strong>Reliable flaw detection: a separate detector located 9 of 15 Holder flaws from four real photos, with false alarms on 2 of 17 intact parts. The game is scored against the dataset’s own annotations.</span></p>
+              <p class="cv-status"><span><strong>Tested</strong>From one photo, mean absolute RGB error inside the flaw fell from 31.90 (v2) to 10.41 (v3) on a 0–255 scale, retested on 15 Holder parts across nine hidden lights. A separate four-photo detector located all 15 flaws, with 1 false alarm on 17 intact parts.</span><span><strong>Not yet</strong>Reliable detection on new parts: on new plastic parts it located 7 of 20 flaws and 2 of 7 fine scratches. Two later detector versions failed their release checks and were not published. The game is scored against the dataset’s own annotations.</span></p>
               <p class="cv-project-links"><a href="/lab/second-light/">Play Second Light</a><a href="https://huggingface.co/sgyliu8/second-light" rel="noreferrer">Model card ↗</a></p>
             </div>
           </article>

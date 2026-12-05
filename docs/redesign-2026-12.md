@@ -490,3 +490,36 @@ dataset's own annotations. The secondary link now opens the model results
 under the hero did not quote results and is unchanged. Checks: `npm run
 check` PASS (static check); homepage 42/42 PASS (local headless browser);
 `#ai` anchor present and both card links return 200.
+
+## Second Light guidance and model status (5 December 2026)
+
+Codex pushed the v3 lab section (12d00f5) after the homepage card update,
+so the homepage card and the CV still quoted the v2 detector (9 of 15).
+Detector versions v4 and v5 were trained and tested afterwards and both
+failed release checks fixed before testing; the public model stays v3
+(Hugging Face commit 135a80d before this change). Source records:
+Codex `outputs/second-light-v{3,4,5}/验收.md`; every number published
+below was checked against the raw JSON (`Motor-result/metrics.json`,
+`Car-result/metrics.json`, `usb/summary.json`, `gear/summary.json`,
+`fork/summary.json`, `fork/drift.json`).
+
+- Lab page: short visible copy, details behind native `<details>` (dark
+  variant of the homepage `.more` pattern). Under the game, "How to play
+  and score" lists the rules, the scoring formula from `points()`,
+  Explore, keyboard and the annotation source. "How it works" gains a
+  one-line reason (a flaw can vanish under the wrong light; each extra
+  lighting setup costs time) and "More on the optics" (linear-light
+  mixing, groove walls, glints, where answers come from). The model
+  section now states why relighting matters, how to use the slider, two
+  headline results and one honest limit, with "What the numbers mean" and
+  "Retrained since v3, not released" (v4 and v5 aggregates, the release
+  blocker and the next data need) as disclosures. A "The model" link joins
+  the bar. Assets `?v=20261205-sl4`. `.ai-layout` aligns to the top so
+  opening a disclosure does not move the slider.
+- Restricted data: v5 used Real-IAD and Real-IAD D³ (gated, CC BY-NC-SA
+  4.0) and CSEM-MISD (CC BY-NC-ND 4.0). Only aggregate counts are
+  published; no images, crops or weights.
+- Homepage card and CV development entry now quote v3: one-photo flaw
+  error 31.90 → 10.41, Holder retest 15 of 15 with 1 false alarm on 17,
+  new plastic parts 7 of 20 and 2 of 7 fine scratches, two later versions
+  not published.

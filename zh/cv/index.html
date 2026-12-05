@@ -364,7 +364,7 @@
             </div>
             <div class="cv-project-body">
               <p class="cv-project-desc">基于真实金属零件照片的网页游戏：移动光源，把缺陷找出来。照片来自 M²AD 公开研究数据集，每个零件有十种照明。我训练的网络用一张或四张照片预测被藏起的灯位下的图像。</p>
-              <p class="cv-status"><span><strong>已验证</strong>用四张照片时，缺陷区的 RGB 平均绝对误差从线性混合的 9.19 降到 2.36（0–255），复测了 15 件 Holder 零件和五个隐藏灯位。</span><span><strong>尚未验证</strong>可靠的缺陷检测：独立的定位网络用四张实拍找准了 15 件中的 9 件，在 17 件完好零件上误报 2 件。游戏依据数据集自身的标注计分。</span></p>
+              <p class="cv-status"><span><strong>已验证</strong>只用一张照片时，缺陷区的 RGB 平均绝对误差从 v2 的 31.90 降到 v3 的 10.41（0–255），复测了 15 件 Holder 零件和九个隐藏灯位。独立的四张照片定位网络找准了全部 15 件，在 17 件完好零件上误报 1 件。</span><span><strong>尚未验证</strong>新零件上的可靠检测：在新的塑料零件上只找准 20 件中的 7 件，细划痕找准 7 件中的 2 件。之后两版定位网络未通过发布检查，没有发布。游戏依据数据集自身的标注计分。</span></p>
               <p class="cv-project-links"><a href="/lab/second-light/?lang=zh">体验「第二束光」</a><a href="https://huggingface.co/sgyliu8/second-light" rel="noreferrer">模型卡 ↗</a></p>
             </div>
           </article>
