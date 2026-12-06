@@ -631,3 +631,62 @@ heuristic, not an inspection metric). During play the profile stays hidden.
 | Homepage checks (42) | PASS | Browser automation |
 | Bench layout at 1280 × 720, 1024 × 768, 960 × 640; stacked at 820 × 1180 | PASS | Screenshot review |
 | Touch drag and long-press loupe on a real phone | NOT_RUN | Needs a device |
+
+## Public CV: contact icons and a downloadable PDF (6 December 2026)
+
+### What was wrong
+
+- Printing depended on the window. Chrome's PDF engine lays print out on the
+  page box, but phones and some exporters lay it out at the window width, so
+  the narrow-screen rules (one column, hidden continued logo, date above the
+  body) leaked into the printed CV.
+- No ready-made PDF. Visitors had to print the page themselves.
+- The contact line wrote out the email and URL on screen; the request was
+  icons.
+- Details: English date ranges used em dashes; "Energy" could fall alone onto
+  the last line of the role on phones; the printed CV had no page numbers;
+  the CEng row was pushed alone onto page 3 because `break-after: avoid` on a
+  last child propagated up to the Education section.
+
+### What changed
+
+- Hero: four 44 px round icon links (email, website, LinkedIn, GitHub) under
+  the location, each with an accessible name and a small label on hover or
+  keyboard focus (no hover labels on touch screens). The written-out email and
+  CV address are now print-only, with small icons.
+- Actions: "Download PDF" (primary, `download` attribute with a readable file
+  name) and "Print" (secondary). "Email me" was removed from the hero because
+  the email icon and the contact band already cover it.
+- Print CSS restates every rule the narrow-screen media queries change
+  (highlights, entry grid areas, continued logo, expertise, additional,
+  capability borders, body width), so print is the same A4 layout at any
+  window width. Page footers come from CSS page-margin boxes: name on the
+  left, "Page n of N" (Chinese: 第 n 页，共 N 页) on the right.
+- `scripts/build-cv-pdf.mjs` (`npm run build:cv-pdf`) serves `public/`
+  locally, blocks every other host (so analytics never fires), and prints
+  both CV pages to A4. Chrome writes variable fonts into PDFs as Type 3 glyph
+  outlines, which made the Chinese PDF 2.5 MB and is harder for CV parsers to
+  read; the build therefore renders static instances (fontTools via `uv`) of
+  the weights the print layout uses and swaps them in for the PDF only.
+  Result: English 4 pages, 290 KB; Chinese 4 pages, 479 KB; embedded subset
+  TrueType fonts, clickable email and CV links, a heading outline and tagged
+  structure.
+- `scripts/cv-pdf-manifest.json` records a hash of each CV page plus
+  `cv.css` and of each PDF. `npm run check` fails when either PDF is missing,
+  altered, over 1.5 MB, contains Type 3 fonts, or is older than its page, and
+  when a page does not offer exactly one download link to its own PDF.
+
+### Verification (6 December 2026, local preview, headless Chrome 158)
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `npm run check` (including the new PDF rules) | PASS | Static validator |
+| Stale-PDF guard: appending to `cv.css` makes the check fail for both PDFs; restoring it passes | PASS | Static validator, negative test |
+| Analytics unit tests (22) | PASS | Unit test |
+| CV round-2 checks (48: icon targets, names and 44 px size, no written address at rest, hover and focus labels, no hover labels on touch, download link, served PDF matches the manifest, download file name, print layout at 1440 and 390 equals the A4 layout, no overflow, en dashes, "Siemens Energy" kept together, no errors) | PASS | Browser automation, EN/ZH, 1440 and 390 |
+| Earlier CV checks (24: overflow, images, one h1, no storage, menu, anchors, no 4xx, no errors) | PASS | Browser automation, EN/ZH, 1440 and 390 |
+| Browser print from windows 1440, 1024, 800 and 390 px gives the same pages and text | PASS | PDF text comparison (4 pages each language) |
+| PDF pages, fonts, footers and page breaks; all 16 links absolute (site-relative links are rewritten to sgyliu8.github.io before printing), no local paths | PASS | PyMuPDF inspection and rendered-page review |
+| Printing from Safari on iOS, Firefox, and Chrome's own print dialog on paper | NOT_RUN | Needs those browsers or a printer |
+| Parsing by a real applicant-tracking system | NOT_RUN | Text extraction with PyMuPDF only |
+

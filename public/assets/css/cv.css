@@ -51,15 +51,94 @@
   text-wrap: pretty;
 }
 
-.cv-location,
-.cv-print-contact {
+.cv-location {
   margin-top: 10px;
   color: var(--graphite);
   font-size: 15px;
 }
 
+/* The written-out contact line is for paper only; on screen the icon row carries it. */
 .cv-print-contact {
-  margin-top: 4px;
+  display: none;
+}
+
+/* Contact icons: four round targets; the destination shows on hover or keyboard focus. */
+.cv-links-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cv-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  background: var(--mist);
+  border-radius: 50%;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.cv-link svg,
+.cv-actions svg,
+.cv-print-contact svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cv-link:hover {
+  color: #fff;
+  background: var(--ink);
+  text-decoration: none;
+}
+
+.cv-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.cv-link-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 2;
+  padding: 4px 9px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -3px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.cv-link:hover .cv-link-tip,
+.cv-link:focus-visible .cv-link-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: none) {
+  .cv-link-tip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-link,
+  .cv-link-tip {
+    transition: none;
+  }
 }
 
 .cv-actions {
@@ -67,7 +146,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-top: 30px;
+  margin-top: 34px;
 }
 
 .cv-updated {
@@ -572,12 +651,45 @@
   }
 }
 
-/* ---------- Print: compact A4 ---------- */
+/* ---------- Print: compact A4 ----------
+   Every rule a narrow screen changes is set again here in absolute units, so the printed
+   document is the same whatever the window width (phones and some exporters lay print out
+   at the window width). scripts/build-cv-pdf.mjs renders this to the downloadable PDFs. */
 
 @media print {
   @page {
     size: A4;
-    margin: 13mm 14mm 14mm;
+    margin: 13mm 14mm 15mm;
+
+    @bottom-left {
+      content: "Dr Yang Liu, CEng";
+      color: #6e6e73;
+      font: 7.5pt "Inter Variable", "Noto Sans SC Variable", sans-serif;
+      vertical-align: top;
+      padding-top: 4mm;
+    }
+
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      color: #6e6e73;
+      font: 7.5pt "Inter Variable", "Noto Sans SC Variable", sans-serif;
+      vertical-align: top;
+      padding-top: 4mm;
+    }
+  }
+
+  @page cv-zh {
+    @bottom-left {
+      content: "刘杨博士，CEng";
+    }
+
+    @bottom-right {
+      content: "第 " counter(page) " 页，共 " counter(pages) " 页";
+    }
+  }
+
+  html:lang(zh-CN) body {
+    page: cv-zh;
   }
 
   html {
@@ -653,11 +765,37 @@
     font-size: 8.8pt;
   }
 
+  .cv-print-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5mm 5mm;
+  }
+
+  .cv-print-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.2mm;
+    color: #333;
+    text-decoration: none;
+  }
+
+  .cv-print-contact svg {
+    width: 2.9mm;
+    height: 2.9mm;
+    stroke-width: 2;
+  }
+
+  .cv-body {
+    width: auto;
+    margin: 0;
+  }
+
   .cv-highlights {
     grid-column: 1 / -1;
-    gap: 2.6mm 7mm;
-    margin-top: 4mm;
-    padding: 3mm 0 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.4mm 7mm;
+    margin-top: 3.5mm;
+    padding: 2.8mm 0 0;
     background: none;
     border-top: 0.5pt solid #bbb;
     border-radius: 0;
@@ -677,13 +815,13 @@
 
   .cv-section {
     display: block;
-    padding-block: 3.2mm 3.6mm;
+    padding-block: 3mm 3.2mm;
     border-top-color: #bbb;
   }
 
   .cv-hero + .cv-section {
     border-top: 0.5pt solid #bbb;
-    padding-top: 3.2mm;
+    padding-top: 3mm;
   }
 
   .cv-section-title {
@@ -717,8 +855,9 @@
   .cv-entry,
   .cv-edu {
     grid-template-columns: 18mm minmax(0, 1fr) auto;
+    grid-template-areas: "logo body date";
     gap: 0.5mm 5mm;
-    padding-block: 2.6mm;
+    padding-block: 2.4mm;
     break-inside: auto;
   }
 
@@ -727,8 +866,9 @@
     break-inside: avoid;
   }
 
+  /* Only where more text follows: a last child passes break-after up to its section. */
   .cv-entry-body > h3,
-  .cv-place {
+  .cv-place:not(:last-child) {
     break-after: avoid;
   }
 
@@ -741,7 +881,9 @@
     padding-top: 0;
   }
 
-  .cv-entry-logo {
+  .cv-entry-logo,
+  .cv-entry[data-continued] .cv-entry-logo {
+    display: flex;
     min-height: 0;
     gap: 1.5mm;
   }
@@ -774,6 +916,11 @@
   .cv-place {
     color: #333;
     font-size: 8.8pt;
+  }
+
+  .cv-entry time,
+  .cv-edu time {
+    padding-top: 0.5mm;
   }
 
   .cv-place {
@@ -856,6 +1003,11 @@
     line-height: 1.4;
   }
 
+  .cv-expertise,
+  .cv-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .cv-expertise {
     gap: 0 7mm;
   }
@@ -868,6 +1020,7 @@
 
   .cv-capability-card:nth-child(-n + 2) {
     padding-top: 0;
+    border-top: 0;
   }
 
   .cv-capability-card h3,

@@ -1,6 +1,8 @@
 import { access, readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import { createHash } from 'node:crypto';
+import { sourceHash as cvPdfSourceHash } from './build-cv-pdf.mjs';
 
 const root = path.resolve('public');
 const errors = [];
@@ -292,7 +294,7 @@ for (const stalePdf of ['assets/Curriculum_Vitae.pdf', 'assets/Curriculum_Vitae_
     await access(path.resolve(stalePdf));
     errors.push(`Stale static CV asset must be retired: ${stalePdf}`);
   } catch {
-    // Expected: browser print/save is the canonical PDF path.
+    // Expected: the retired hand-made PDFs stay gone; scripts/build-cv-pdf.mjs renders the CV PDFs from the pages.
   }
 }
 
@@ -1024,6 +1026,41 @@ if (/<a\s+class=["']brand["']\s+href=["']\/["']/i.test(chineseCv)) {
 }
 if (/<a\s+href=["']\/["']>个人主页<\/a>/i.test(chineseCv)) {
   errors.push('zh/cv/index.html contact link must return to the Chinese homepage');
+}
+
+// Downloadable CV PDFs: rendered from the CV pages by scripts/build-cv-pdf.mjs and kept in step with them.
+try {
+  const cvPdfManifest = JSON.parse(await readFile(path.resolve('scripts/cv-pdf-manifest.json'), 'utf8'));
+  for (const page of ['cv/index.html', 'zh/cv/index.html']) {
+    const entry = cvPdfManifest.documents.find((candidate) => candidate.page === page);
+    if (!entry) {
+      errors.push(`scripts/cv-pdf-manifest.json has no PDF for ${page}`);
+      continue;
+    }
+    const pdf = await readFile(path.join(root, entry.pdf));
+    if (pdf.subarray(0, 5).toString('latin1') !== '%PDF-' || createHash('sha256').update(pdf).digest('hex') !== entry.pdfSha256) {
+      errors.push(`${entry.pdf} does not match scripts/cv-pdf-manifest.json; run node scripts/build-cv-pdf.mjs`);
+    }
+    if (pdf.length > 1_500_000) {
+      errors.push(`${entry.pdf} is ${Math.round(pdf.length / 1024)} KB; keep the CV PDF under 1.5 MB`);
+    }
+    if (/\/Subtype\s*\/Type3/.test(pdf.toString('latin1'))) {
+      errors.push(`${entry.pdf} contains Type 3 fonts; rebuild with node scripts/build-cv-pdf.mjs`);
+    }
+    if (/127\.0\.0\.1|localhost/.test(pdf.toString('latin1'))) {
+      errors.push(`${entry.pdf} links to a local build server; rebuild with node scripts/build-cv-pdf.mjs`);
+    }
+    if (await cvPdfSourceHash(page) !== entry.sourceSha256) {
+      errors.push(`${entry.pdf} is older than ${page} or assets/css/cv.css; run node scripts/build-cv-pdf.mjs`);
+    }
+    const html = pageHtml.get(page) || '';
+    const link = [...html.matchAll(/<a\b[^>]*\bdownload=["'][^"']+\.pdf["'][^>]*>/gi)].map((match) => match[0]);
+    if (link.length !== 1 || attributeValue(link[0], 'href') !== `/${entry.pdf}`) {
+      errors.push(`${page} must offer exactly one download link to /${entry.pdf}`);
+    }
+  }
+} catch (error) {
+  errors.push(`Unable to verify the downloadable CV PDFs: ${error.message}`);
 }
 
 if (errors.length) {

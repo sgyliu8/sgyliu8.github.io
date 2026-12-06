@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:cv-pdf": "node scripts/build-cv-pdf.mjs",
     "check": "node scripts/check-site.mjs",
     "emc:session": "node scripts/set-emc-session.mjs",
     "sync:root": "node scripts/sync-root.mjs",

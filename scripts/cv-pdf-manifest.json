@@ -1,0 +1,25 @@
+{
+  "renderer": "Chromium 158.0.8127.108",
+  "sources": [
+    "<page>",
+    "assets/css/cv.css"
+  ],
+  "documents": [
+    {
+      "page": "cv/index.html",
+      "pdf": "cv/yang-liu-cv.pdf",
+      "sourceSha256": "591623e567bfd04f17b6f1e930149d9a8bab26dbe5a649b580f8e1c6fda5fdad",
+      "pdfSha256": "dd7ee0ced5f24b424c03c9009c194bd64e78efb586074aed2cd85c98f3d5dee8",
+      "bytes": 296835,
+      "pages": 4
+    },
+    {
+      "page": "zh/cv/index.html",
+      "pdf": "zh/cv/yang-liu-cv-zh.pdf",
+      "sourceSha256": "77603d863c70948a028d00c614d2452affe36c7b849a3f266cfa2dfba64c5a7c",
+      "pdfSha256": "ed4180c6bba85e2eb7e60c8b007d791cd1753fd2b1410e783840b17ad18dbb45",
+      "bytes": 490159,
+      "pages": 4
+    }
+  ]
+}
