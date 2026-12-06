@@ -523,3 +523,111 @@ below was checked against the raw JSON (`Motor-result/metrics.json`,
   error 31.90 → 10.41, Holder retest 15 of 15 with 1 false alarm on 17,
   new plastic parts 7 of 20 and 2 of 7 fine scratches, two later versions
   not published.
+
+## Second Light interface, round 2 (6 December 2026)
+
+Owner brief: concise, efficient information; complete interaction; colour,
+layout and spatial states; button and drag details; nothing that reads as
+generic AI output.
+
+### Audit (captures at 1440 × 900 and 390 × 844, every game state)
+
+| Problem | Where |
+| --- | --- |
+| Intro and result cards cover the lower 45% of the photograph, sometimes the flaw itself, exactly when the player should look at it. | Intro, reveal, summary |
+| At 1440 × 900 the light dial, "It's clean" and "Show me" sit below the fold; the header uses 230 px before the photo. | Intro, play |
+| The HUD swaps from Play/Explore to ×, dots, "Part n of 6", clock, score and a white loupe disc; the loudest element is the loupe. | Play |
+| "0 s" says nothing about scoring; a wrong tap's −15 is invisible. | Play, miss |
+| The "Not there" toast is clipped at the stage edge. | Miss near a corner |
+| Ranks ("Light whisperer") replace facts the player wants: which flaws were found. | Summary |
+| Glows on the knob and hit ring, a "↔" glyph on the compare handle, "→" and "·" strings in captions and buttons break this document's own rules. | Dial, compare |
+| Amber means light, flaw, selected comparison and detector verdict at once. | Dial, outline, compare |
+| Two "big number, small label" facts hide the sample size (15 parts). | Model facts |
+
+### Tokens
+
+| Token | Value | Meaning, and only this |
+| --- | --- | --- |
+| Black | `#000` | Page and stage |
+| Carbon | `#1d1d1f` | Controls at rest |
+| Graphite | `#3a3a3c` | Tracks, pressed segments, empty units |
+| Smoke | `#86868b` | Secondary text |
+| Cloud | `#f5f5f7` | Primary text, current result |
+| Lamp | `#ffc45c` | Light, and what light reveals: lit stops, flaw outline, a found flaw, points won |
+| Action | `#0071e3` / `#2997ff` | Things you can do: primary button, links, focus |
+
+Inter and Noto Sans SC as on the homepage; console scale 48 / 21 / 17 / 15 / 13;
+tabular figures for every changing number.
+
+### Layout: an inspection bench
+
+```
+≥ 960 px                                    < 960 px
+┌ console 340 ─────┬ instrument ──────────┐ ┌ head (centred) ───┐
+│ Second Light     │                      │ │ instrument        │
+│ lead             │   photograph,        │ │  photo            │
+│ [Play|Explore]   │   never covered      │ │  lamp rail        │
+│ state panel      │                      │ │ panel (left)      │
+│ (changes by      ├──────────────────────┤ └───────────────────┘
+│  state)          │ lamp rail   Light 5 ⌕│
+└──────────────────┴──────────────────────┘
+```
+
+The photograph and the light belong to the instrument; every decision and
+every message belongs to the panel, so state changes happen in one place and
+the photo never moves or hides. At 1440 × 900 the photo (640 px), the rail and
+the panel are all above the fold.
+
+### Spatial states
+
+| State | Photograph | Lamp rail | Panel |
+| --- | --- | --- | --- |
+| Intro | Light sweeps (the page's one automatic motion) | Follows the sweep | Three rules, Play six parts, Explore all parts, best score |
+| Loading | Centred "Loading the photographs…" | Live | Buttons disabled |
+| Play | Crosshair; drag sideways shows a light pill on the photo | Live | Part n of 6 with dots, "Worth 96 now", score, It's clean, Show me, Quit |
+| Wrong tap | Ring and "Not there" kept inside the frame | — | Worth drops by 15 at once |
+| Reveal | Outline | Swings to the clearest light; ten bars show how clearly the flaw stands out under each light | Points, verdict, time, caption, Next part (focused) |
+| Summary | Last part | — | Score of 600, flaws found n of m, clean calls n of m, six result tiles that open the part in Explore, Play again |
+| Explore | Outline on request | Bars for flawed parts | Kind, Show the flaw, eleven tiles, caption |
+
+### The one bold element: the lamp rail
+
+Ten stops, one per photographed lighting setup. Between two setups the page
+mixes two photographs in linear light; the two neighbouring stops light up in
+proportion to their mixing weights, so the rail shows what is being blended.
+After a reveal (and in Explore) the stops grow into a profile of the local
+contrast score already used for "clearest" and "almost invisible" (a display
+heuristic, not an inspection metric). During play the profile stays hidden.
+
+### Details
+
+- Buttons: primary blue pill, ghost pill, text link; all 44 px; `:active`
+  darkens, `:disabled` fades to 40% and stops pointer events.
+- Drag: photo drag shows a pill with the light value; dial and photo drag
+  both use `ew-resize`; marking stays `crosshair` in play only.
+- Compare handle: a 32 px disc with two grip lines, centred vertically; mode
+  buttons read "v2, one photo", "v3, one photo", "v2, four photos"; pressed
+  segments use graphite, not lamp.
+- Model facts: bar pair for the flaw error (31.90, 10.41) and a fifteen-unit
+  row per version for located flaws (9, 15), so the sample size is visible.
+- Removed: glows, "↔", "→", middle-dot strings, rank titles.
+
+### Plan review against the generic defaults
+
+- Black page with one warm accent is a common default. Kept because the
+  subject is lamp light on brass and the accent is semantic only; everything
+  actionable stays blue and decoration uses neither.
+- "Big number, small label" facts replaced by charts that show n.
+- Rank titles replaced by counts the player can check.
+- No cards, eyebrows, numbered markers or per-section motion were added.
+
+### Verification (6 December 2026, local preview, headless Chrome)
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `npm run check` | PASS | Static validator |
+| Lab interaction checks (34: disclosures, compare modes, game start, links, errors) | PASS | Browser automation, EN/ZH, 1440 and 390 |
+| Round-2 checks (64: rail weights, fold fit, no card over the photo, profile hidden in play, −15 on a wrong tap, toast inside the frame, toast and ring clear, photo-drag pill, rail pressed state, reveal swing, light movable after reveal, summary counts and review tiles, clean part without profile, no "→ ↔ ·", no overflow, no errors) | PASS | Browser automation, EN/ZH, 1440 and 390, reduced motion |
+| Homepage checks (42) | PASS | Browser automation |
+| Bench layout at 1280 × 720, 1024 × 768, 960 × 640; stacked at 820 × 1180 | PASS | Screenshot review |
+| Touch drag and long-press loupe on a real phone | NOT_RUN | Needs a device |

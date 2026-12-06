@@ -18,9 +18,9 @@
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/inter/index.css">
 <link rel="stylesheet" href="/assets/fonts/noto-sans-sc/index.css">
-<link rel="stylesheet" href="app.css?v=20261205-sl4">
+<link rel="stylesheet" href="app.css?v=20261206-sl5">
 <link rel="preload" as="fetch" href="parts/parts.json" crossorigin>
-<script type="module" src="app.js?v=20261205-sl4"></script>
+<script type="module" src="app.js?v=20261206-sl5"></script>
 </head>
 <body>
 <header class="bar">
@@ -42,65 +42,75 @@
       <p class="lead" data-i18n="lead">Some flaws only show under the right light. Move the light and find them.</p>
     </div>
 
-    <div class="hud">
+    <div class="instrument">
+      <div class="stage" id="stage" tabindex="0" role="application" aria-roledescription="inspection photograph" aria-label="Photograph of a metal part. Tap the flaw." data-i18n-aria="stageAria" aria-describedby="keys">
+        <canvas id="photo" aria-hidden="true"></canvas>
+        <canvas id="outline" width="768" height="768" aria-hidden="true"></canvas>
+        <div class="marks" id="marks" aria-hidden="true"></div>
+        <div class="cursor" id="cursor" aria-hidden="true"></div>
+        <p class="toast" id="toast" role="status" aria-live="assertive"></p>
+        <span class="pill" id="pill" aria-hidden="true"></span>
+        <div class="spinner" id="spinner"><span data-i18n="loading">Loading the photographs…</span></div>
+      </div>
+
+      <div class="controls">
+        <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Light" data-i18n-aria="lightAria" aria-valuemin="1" aria-valuemax="10" aria-valuenow="5">
+          <div class="dial-track" aria-hidden="true"></div>
+          <ol class="dial-stops" id="stops" aria-hidden="true"></ol>
+          <div class="dial-knob" id="knob"></div>
+        </div>
+        <output class="dial-read" id="lightRead" for="dial">Light 5</output>
+        <button type="button" class="icon-btn" id="loupeBtn" aria-pressed="true" aria-label="Magnifier" data-i18n-aria="magnifier" title="Magnifier"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.6 12.6 4.4 4.4"/></svg></button>
+      </div>
+    </div>
+
+    <div class="panel">
       <div class="modes" id="modes" role="group" aria-label="Mode" data-i18n-aria="modeAria">
         <button type="button" data-mode="play" aria-pressed="true" data-i18n="play">Play</button>
         <button type="button" data-mode="explore" aria-pressed="false" data-i18n="explore">Explore</button>
       </div>
       <div class="hud-game" id="hudGame" hidden>
-        <button type="button" class="icon-btn" id="quit" aria-label="Quit game" data-i18n-aria="quit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
-        <ol class="dots" id="dots" aria-hidden="true"></ol>
-        <span class="hud-round" id="round"></span>
-        <span class="hud-clock" id="clock" aria-hidden="true"></span>
-        <span class="hud-score" id="score" aria-live="polite"></span>
+        <div class="hud-row">
+          <span class="hud-round" id="round"></span>
+          <ol class="dots" id="dots" aria-hidden="true"></ol>
+          <button type="button" class="btn btn-text btn-small" id="quit" data-i18n="quit">Quit game</button>
+        </div>
+        <div class="hud-row hud-numbers">
+          <span class="hud-worth" id="clock"></span>
+          <span class="hud-score" id="score" aria-live="polite"></span>
+        </div>
       </div>
       <div class="hud-explore" id="hudExplore" hidden>
         <span class="hud-kind" id="kind"></span>
         <label class="switch"><input type="checkbox" id="showFlaw"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="showFlaw">Show the flaw</span></label>
       </div>
-      <button type="button" class="icon-btn" id="loupeBtn" aria-pressed="true" aria-label="Magnifier" data-i18n-aria="magnifier" title="Magnifier"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.6 12.6 4.4 4.4"/></svg></button>
-    </div>
 
-    <div class="stage" id="stage" tabindex="0" role="application" aria-roledescription="inspection photograph" aria-label="Photograph of a metal part. Tap the flaw." data-i18n-aria="stageAria" aria-describedby="keys">
-      <canvas id="photo" aria-hidden="true"></canvas>
-      <canvas id="outline" width="768" height="768" aria-hidden="true"></canvas>
-      <div class="marks" id="marks" aria-hidden="true"></div>
-      <div class="cursor" id="cursor" aria-hidden="true"></div>
-      <p class="toast" id="toast" role="status" aria-live="assertive"></p>
-      <div class="spinner" id="spinner"><span data-i18n="loading">Loading the photographs…</span></div>
       <div class="card" id="card" aria-live="polite" hidden></div>
-    </div>
 
-    <div class="controls">
-      <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Light" data-i18n-aria="lightAria" aria-valuemin="1" aria-valuemax="10" aria-valuenow="5">
-        <div class="dial-track"><div class="dial-ticks" aria-hidden="true"></div></div>
-        <div class="dial-knob" id="knob"></div>
+      <div class="actions" id="actions" hidden>
+        <button type="button" class="btn btn-ghost" id="cleanBtn" data-i18n="clean">It’s clean</button>
+        <button type="button" class="btn btn-text" id="giveBtn" data-i18n="giveUp">Show me</button>
       </div>
-      <output class="dial-read" id="lightRead" for="dial">Light 5</output>
-    </div>
 
-    <div class="actions" id="actions" hidden>
-      <button type="button" class="btn btn-ghost" id="cleanBtn" data-i18n="clean">It’s clean</button>
-      <button type="button" class="btn btn-text" id="giveBtn" data-i18n="giveUp">Show me</button>
+      <div class="strip" id="strip" hidden role="group" aria-label="Choose a part" data-i18n-aria="pickPart"></div>
+      <p class="caption" id="caption" aria-live="polite"></p>
+      <p class="keys" id="keys" data-i18n="keys">Keyboard: arrow keys move the marker, Enter marks it, [ and ] change the light, C calls it clean.</p>
+      <p class="fallback" id="fallback" hidden data-i18n="fallback">This browser cannot mix the photographs in linear light, so it fades between them instead.</p>
+      <details class="more more-play">
+        <summary><span class="more-icon" aria-hidden="true"></span><span data-i18n="playMore">How to play and score</span></summary>
+        <ul class="more-body more-list">
+          <li data-i18n="play1">Each round shows one part from a fixed camera. Find the flaw, or call the part clean.</li>
+          <li data-i18n="play2">Move the light: drag sideways across the photo, or use the light rail under it. Between two lighting setups, the two lit stops show which photographs are being mixed.</li>
+          <li data-i18n="play3">Mark the flaw: click or tap it. A mouse shows a magnifier. On a touch screen, press and hold.</li>
+          <li data-i18n="play4">Up to 100 points per part: full points within 5 seconds, then 2 fewer each second, down to 50. Each wrong tap costs 15. A correct answer scores at least 20, and Show me scores 0.</li>
+          <li data-i18n="play9">After each answer, the bars above the rail show how clearly the flaw stands out under each light. They are a contrast estimate, not a measurement.</li>
+          <li data-i18n="play5">Six parts per game, one or two of them clean. 600 points in total.</li>
+          <li data-i18n="play6">Explore shows every part. Turn on Show the flaw to outline it.</li>
+          <li data-i18n="play7">Keyboard: arrow keys move the marker, Enter marks it, [ and ] change the light, C calls it clean, M toggles the magnifier.</li>
+          <li data-i18n="play8">Answers come from the dataset authors’ annotations, not from my model.</li>
+        </ul>
+      </details>
     </div>
-
-    <div class="strip" id="strip" hidden role="group" aria-label="Choose a part" data-i18n-aria="pickPart"></div>
-    <p class="caption" id="caption" aria-live="polite"></p>
-    <p class="keys" id="keys" data-i18n="keys">Keyboard: arrow keys move the marker, Enter marks it, [ and ] change the light, C calls it clean.</p>
-    <p class="fallback" id="fallback" hidden data-i18n="fallback">This browser cannot mix the photographs in linear light, so it fades between them instead.</p>
-    <details class="more more-play">
-      <summary><span class="more-icon" aria-hidden="true"></span><span data-i18n="playMore">How to play and score</span></summary>
-      <ul class="more-body more-list">
-        <li data-i18n="play1">Each round shows one part from a fixed camera. Find the flaw, or call the part clean.</li>
-        <li data-i18n="play2">Move the light: drag sideways across the photo, or use the slider under it.</li>
-        <li data-i18n="play3">Mark the flaw: click or tap it. A mouse shows a magnifier. On a touch screen, press and hold.</li>
-        <li data-i18n="play4">Up to 100 points per part: full points within 5 seconds, then 2 fewer each second, down to 50. Each wrong tap costs 15. A correct answer scores at least 20, and Show me scores 0.</li>
-        <li data-i18n="play5">Six parts per game, one or two of them clean. 600 points in total.</li>
-        <li data-i18n="play6">Explore shows every part. Turn on Show the flaw to outline it.</li>
-        <li data-i18n="play7">Keyboard: arrow keys move the marker, Enter marks it, [ and ] change the light, C calls it clean, M toggles the magnifier.</li>
-        <li data-i18n="play8">Answers come from the dataset authors’ annotations, not from my model.</li>
-      </ul>
-    </details>
   </section>
 
   <section class="how" id="how" aria-labelledby="how-title">
@@ -175,17 +185,31 @@
         </div>
         <figcaption>
           <div class="modes" role="group" aria-label="Input photos and model" data-i18n-aria="budget">
-            <button type="button" id="one" aria-pressed="false" data-i18n="one">1 photo · v2</button>
-            <button type="button" id="single" aria-pressed="true" data-i18n="single">1 photo · v3</button>
-            <button type="button" id="four" aria-pressed="false" data-i18n="four">4 photos · v2</button>
+            <button type="button" id="one" aria-pressed="false" data-i18n="one">v2, one photo</button>
+            <button type="button" id="single" aria-pressed="true" data-i18n="single">v3, one photo</button>
+            <button type="button" id="four" aria-pressed="false" data-i18n="four">v2, four photos</button>
           </div>
           <span id="localError" role="status"></span>
           <span id="caseAlarm" role="status"></span>
         </figcaption>
       </figure>
       <div class="ai-facts">
-        <p class="fact"><strong id="headlineError">31.90 → 10.41</strong> <span data-i18n="fact1">Error inside the flaw when predicting from one photo, v2 to v3. Lower is better.</span></p>
-        <p class="fact"><strong>9/15 → 15/15</strong> <span data-i18n="fact2">Metal flaws located by a separate detector from four real photos. False alarms fell from 2 of 17 intact parts to 1.</span></p>
+        <div class="fact">
+          <h3 data-i18n="fact1t">Error inside the flaw, predicting from one photo</h3>
+          <div class="chart" role="img" aria-label="v2: 31.90. v3: 10.41." data-i18n-aria="fact1aria">
+            <div class="chart-row"><span>v2</span><span class="bar" style="--v: 1"></span><span class="num">31.90</span></div>
+            <div class="chart-row is-now"><span>v3</span><span class="bar" style="--v: 0.326"></span><span class="num">10.41</span></div>
+          </div>
+          <p data-i18n="fact1">Mean RGB difference from the real photo, on a scale of 0 to 255. Lower is better.</p>
+        </div>
+        <div class="fact">
+          <h3 data-i18n="fact2t">Metal flaws located from four photos</h3>
+          <div class="chart" role="img" aria-label="v2 located 9 of 15. v3 located 15 of 15." data-i18n-aria="fact2aria">
+            <div class="chart-row"><span>v2</span><span class="units" style="--n: 9"></span><span class="num">9/15</span></div>
+            <div class="chart-row is-now"><span>v3</span><span class="units" style="--n: 15"></span><span class="num">15/15</span></div>
+          </div>
+          <p data-i18n="fact2">Found by a separate detector. False alarms fell from 2 of 17 intact parts to 1.</p>
+        </div>
         <p class="ai-status" data-i18n="blindResult">Not yet a general detector. On new plastic parts it located 7 of 20 flaws, and only 2 of 7 fine scratches.</p>
         <details class="more">
           <summary><span class="more-icon" aria-hidden="true"></span><span data-i18n="numbersMore">What the numbers mean</span></summary>
