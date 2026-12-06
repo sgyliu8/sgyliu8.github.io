@@ -18,30 +18,44 @@
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/inter/index.css">
 <link rel="stylesheet" href="/assets/fonts/noto-sans-sc/index.css">
-<link rel="stylesheet" href="app.css?v=20261206-sl5">
+<link rel="stylesheet" href="app.css?v=20261206-sl7">
 <link rel="preload" as="fetch" href="parts/parts.json" crossorigin>
-<script type="module" src="app.js?v=20261206-sl5"></script>
+<script type="module" src="app.js?v=20261206-sl7"></script>
+<script src="/assets/js/site.js?v=20260714c" defer></script>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-inner">
-    <a class="bar-home" id="home" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span data-i18n="home">Yang Liu</span></a>
-    <span class="bar-title" data-i18n="title">Second Light</span>
-    <nav class="bar-links" aria-label="Page">
+<a class="skip-link" href="#game" data-i18n="skip">Skip to the game</a>
+<header class="site-header" data-header>
+  <div class="nav-inner">
+    <a class="brand" id="home" href="/" aria-label="Dr Yang Liu, CEng, home" data-i18n-aria="homeAria">
+      <picture class="brand-avatar" aria-hidden="true">
+        <source type="image/webp" srcset="/assets/img/profile/yang-headshot-96.webp 1x, /assets/img/profile/yang-headshot-192.webp 2x">
+        <img src="/assets/img/profile/yang-headshot-192.jpg" width="192" height="192" alt="" decoding="async">
+      </picture>
+      <span data-i18n="brand">Dr Yang Liu</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle data-open-label="Open navigation" data-close-label="Close navigation">
+      <span class="sr-only">Open navigation</span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Page" data-i18n-aria="navAria" data-menu>
+      <a href="#game" data-i18n="playLink">Play</a>
       <a href="#how" data-i18n="howLink">How it works</a>
       <a href="#ai" data-i18n="aiLink">The model</a>
-      <a id="lang" href="?lang=zh" lang="zh-CN">中文</a>
+      <a class="language-switch" id="lang" href="?lang=zh" hreflang="zh-CN" aria-label="Switch to Chinese"><span lang="zh-CN">中文</span></a>
+      <a class="nav-cta" id="homeCta" href="/" data-i18n="portfolio">Portfolio</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="app" id="game" aria-labelledby="title">
-    <div class="app-head">
-      <h1 id="title" data-i18n="title">Second Light</h1>
-      <p class="lead" data-i18n="lead">Some flaws only show under the right light. Move the light and find them.</p>
-    </div>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="title">
+    <h1 class="hero-title" id="title" data-i18n="title">Second Light</h1>
+    <p class="hero-lead" data-i18n="lead">Some flaws only show under the right light. Move the light and find them.</p>
+  </section>
 
+  <section class="app" id="game" aria-label="Game" data-i18n-aria="gameAria">
     <div class="instrument">
       <div class="stage" id="stage" tabindex="0" role="application" aria-roledescription="inspection photograph" aria-label="Photograph of a metal part. Tap the flaw." data-i18n-aria="stageAria" aria-describedby="keys">
         <canvas id="photo" aria-hidden="true"></canvas>
@@ -76,8 +90,8 @@
           <button type="button" class="btn btn-text btn-small" id="quit" data-i18n="quit">Quit game</button>
         </div>
         <div class="hud-row hud-numbers">
-          <span class="hud-worth" id="clock"></span>
-          <span class="hud-score" id="score" aria-live="polite"></span>
+          <span class="hud-score" id="score"><b id="scoreNum">0</b><small data-i18n="pointsUnit">points</small></span>
+          <span class="worth" id="clock"><span class="worth-label" data-i18n="worthLabel">Worth</span><span class="worth-bar" aria-hidden="true"><i id="worthFill"></i></span><b class="worth-num" id="worthNum"></b></span>
         </div>
       </div>
       <div class="hud-explore" id="hudExplore" hidden>
@@ -94,20 +108,16 @@
 
       <div class="strip" id="strip" hidden role="group" aria-label="Choose a part" data-i18n-aria="pickPart"></div>
       <p class="caption" id="caption" aria-live="polite"></p>
-      <p class="keys" id="keys" data-i18n="keys">Keyboard: arrow keys move the marker, Enter marks it, [ and ] change the light, C calls it clean.</p>
+      <p class="keys" id="keys" data-i18n="keys">Keyboard: arrow keys move the marker, Enter marks it, [ and ] change the light, C calls it clean, M toggles the magnifier.</p>
       <p class="fallback" id="fallback" hidden data-i18n="fallback">This browser cannot mix the photographs in linear light, so it fades between them instead.</p>
       <details class="more more-play">
         <summary><span class="more-icon" aria-hidden="true"></span><span data-i18n="playMore">How to play and score</span></summary>
         <ul class="more-body more-list">
-          <li data-i18n="play1">Each round shows one part from a fixed camera. Find the flaw, or call the part clean.</li>
-          <li data-i18n="play2">Move the light: drag sideways across the photo, or use the light rail under it. Between two lighting setups, the two lit stops show which photographs are being mixed.</li>
-          <li data-i18n="play3">Mark the flaw: click or tap it. A mouse shows a magnifier. On a touch screen, press and hold.</li>
-          <li data-i18n="play4">Up to 100 points per part: full points within 5 seconds, then 2 fewer each second, down to 50. Each wrong tap costs 15. A correct answer scores at least 20, and Show me scores 0.</li>
-          <li data-i18n="play9">After each answer, the bars above the rail show how clearly the flaw stands out under each light. They are a contrast estimate, not a measurement.</li>
-          <li data-i18n="play5">Six parts per game, one or two of them clean. 600 points in total.</li>
-          <li data-i18n="play6">Explore shows every part. Turn on Show the flaw to outline it.</li>
-          <li data-i18n="play7">Keyboard: arrow keys move the marker, Enter marks it, [ and ] change the light, C calls it clean, M toggles the magnifier.</li>
-          <li data-i18n="play8">Answers come from the dataset authors’ annotations, not from my model.</li>
+          <li data-i18n="play4">Find the flaw within 5 seconds for 100 points. After that it loses 2 a second, down to 50. Each wrong tap costs 15, a correct answer still scores at least 20, and Show me scores 0.</li>
+          <li data-i18n="play5">Six parts per game, one or two of them clean.</li>
+          <li data-i18n="play3">On a touch screen, press and hold to magnify.</li>
+          <li data-i18n="play9">After each answer, the bars above the rail estimate how clearly the flaw shows under each light.</li>
+          <li data-i18n="play8">Answers are the dataset authors’ flaw outlines. A tap counts on the outline or just beside it.</li>
         </ul>
       </details>
     </div>
@@ -115,19 +125,19 @@
 
   <section class="how" id="how" aria-labelledby="how-title">
     <h2 id="how-title" data-i18n="howTitle">How it works</h2>
-    <p class="how-lead" data-i18n="howLead">Inspectors tilt a part or move a lamp because a flaw can vanish under the wrong light. An inspection camera has the same problem, and every extra lighting setup costs time.</p>
+    <p class="how-lead" data-i18n="howLead">Inspectors move the lamp because a flaw can vanish under the wrong light. A camera has the same problem.</p>
     <div class="how-grid">
       <article>
         <h3 data-i18n="how1t">Real photographs</h3>
-        <p data-i18n="how1">Each part was photographed from one viewpoint under ten lighting setups. The pictures come from M²AD, a public research dataset of manufactured parts with annotated flaws.</p>
+        <p data-i18n="how1">One viewpoint, ten lighting setups. The photographs come from M²AD, a public dataset with annotated flaws.</p>
       </article>
       <article>
         <h3 data-i18n="how2t">Light adds up</h3>
-        <p data-i18n="how2">Between two setups the page mixes the two photographs in linear light, the way real light combines. An in-between position is an approximation, not a new photograph.</p>
+        <p data-i18n="how2">Between two setups the page mixes the photographs in linear light, the way real light adds. In-between positions are approximations.</p>
       </article>
       <article>
-        <h3 data-i18n="how3t">Why inspectors move the light</h3>
-        <p data-i18n="how3">A scratch is a tiny groove. It shows only when its walls catch or block the light. Change the light and the same flaw can glow, fade or vanish.</p>
+        <h3 data-i18n="how3t">Why move the light</h3>
+        <p data-i18n="how3">A scratch is a tiny groove. It shows only when its walls catch or block the light.</p>
       </article>
     </div>
     <details class="more more-how">
@@ -136,7 +146,6 @@
         <p><strong data-i18n="optics1t">Why mix in linear light.</strong> <span data-i18n="optics1">Image files store brightness on a curve. Light only adds up after that curve is undone, so the page converts both photographs to linear values, blends them and converts back. Blending the stored values directly would make in-between positions too dark.</span></p>
         <p><strong data-i18n="optics2t">What a groove does.</strong> <span data-i18n="optics2">When light crosses a scratch, one wall catches it and the other falls into shadow, so the line stands out. When light runs along the scratch, both walls look alike and the line can disappear.</span></p>
         <p><strong data-i18n="optics3t">Glints are not flaws.</strong> <span data-i18n="optics3">Polished edges act like small mirrors. They flare when the lamp, the edge and the camera line up, on intact parts too.</span></p>
-        <p><strong data-i18n="optics4t">Where the answers come from.</strong> <span data-i18n="optics4">The camera stays fixed and only the light changes. The flaw outline is the dataset authors’ annotation. A tap counts when it lands on the outline or just beside it.</span></p>
       </div>
     </details>
   </section>
@@ -144,7 +153,7 @@
   <section class="carve" id="carve" aria-labelledby="carve-title">
     <div class="carve-copy">
       <h2 id="carve-title" data-i18n="carveTitle">Carve your own</h2>
-      <p data-i18n="carveLead">A simulated metal plate. Draw a scratch on it, then watch it appear and fade as the light circles round.</p>
+      <p data-i18n="carveLead">Draw a scratch on a simulated metal plate and watch it appear and fade as the light circles round.</p>
       <label class="range">
         <span data-i18n="angle">Light direction</span>
         <input type="range" id="angle" min="0" max="359" value="40">
@@ -161,10 +170,10 @@
 
   <section class="ai" id="ai" aria-labelledby="ai-title">
     <h2 id="ai-title" data-i18n="aiTitle">Can the model keep the flaw?</h2>
-    <p class="lead" data-i18n="aiLead">Photographing a part under every light is slow. My network predicts the photo under a light it was not given. The test is whether the flaw survives the prediction.</p>
+    <p class="lead" data-i18n="aiLead">Photographing a part under every light is slow. My network predicts the photo under a light it was not given. Does the flaw survive?</p>
     <div class="ai-layout">
       <figure class="compare" id="compare">
-        <p class="compare-how" data-i18n="aiHow">Drag the divider across the flaw: photo on the left, prediction on the right. Start with Scratch A, then try the edge chip at light 8, where v3 does worse than v2.</p>
+        <p class="compare-how" data-i18n="aiHow">Drag the divider across the flaw: photo on the left, prediction on the right. On the edge chip at light 8, v3 does worse than v2.</p>
         <div class="compare-tools">
           <select id="specimen" aria-label="Feature" data-i18n-aria="feature">
             <option value="line" data-i18n="line">Scratch A</option>
@@ -197,8 +206,8 @@
         <div class="fact">
           <h3 data-i18n="fact1t">Error inside the flaw, predicting from one photo</h3>
           <div class="chart" role="img" aria-label="v2: 31.90. v3: 10.41." data-i18n-aria="fact1aria">
-            <div class="chart-row"><span>v2</span><span class="bar" style="--v: 1"></span><span class="num">31.90</span></div>
-            <div class="chart-row is-now"><span>v3</span><span class="bar" style="--v: 0.326"></span><span class="num">10.41</span></div>
+            <div class="chart-row"><span>v2</span><span class="chart-bar" style="--v: 1"></span><span class="num">31.90</span></div>
+            <div class="chart-row is-now"><span>v3</span><span class="chart-bar" style="--v: 0.326"></span><span class="num">10.41</span></div>
           </div>
           <p data-i18n="fact1">Mean RGB difference from the real photo, on a scale of 0 to 255. Lower is better.</p>
         </div>
@@ -214,24 +223,13 @@
         <details class="more">
           <summary><span class="more-icon" aria-hidden="true"></span><span data-i18n="numbersMore">What the numbers mean</span></summary>
           <div class="more-body">
-            <p data-i18n="num1">Error is the mean absolute difference between prediction and photo inside the dataset’s flaw outline, in 8-bit RGB units (0–255). It is averaged over nine hidden lights on 15 metal Holder parts, all seen from camera view A120.</p>
-            <p data-i18n="num2">Located means the detector raised an alarm and its single highest-scoring point fell inside the outline. A false alarm is an alarm on an intact part.</p>
-            <p data-i18n="num3">The Holder parts are a retest: v2 was scored on the same parts, so this is not a fresh blind test. The plastic Car parts were new and stayed sealed until the alarm rule was fixed. Only v3 was trained on other Car parts.</p>
-            <p data-i18n="num4">With four photos, v2 still predicts best. On the same Holder parts its flaw error is 2.36 across five hidden lights, against 9.19 for a fitted linear mix of the four photos.</p>
-            <p data-i18n="num5">Scratch A is from the retest. Scratch B and the edge chip are exhibits kept out of training and scoring. All crops are precomputed and brightened equally.</p>
+            <p data-i18n="num1">Error is the mean absolute RGB difference (0–255) inside the dataset’s flaw outline, over nine hidden lights on 15 metal Holder parts. Located means the detector raised an alarm and its highest-scoring point fell inside the outline; a false alarm is an alarm on an intact part.</p>
+            <p data-i18n="num3">The Holder parts are a retest, not a fresh blind test: v2 was scored on the same parts. The new plastic parts stayed sealed until the alarm rule was fixed.</p>
+            <p data-i18n="num5">Scratch A is from the retest. Scratch B and the edge chip were kept out of training and scoring.</p>
             <p data-i18n="num6">Samples are small. Fifteen out of fifteen is still consistent with a true rate near 80%.</p>
           </div>
         </details>
-        <details class="more">
-          <summary><span class="more-icon" aria-hidden="true"></span><span data-i18n="sinceMore">Retrained since v3, not released</span></summary>
-          <div class="more-body">
-            <p data-i18n="since0">The published model is still v3. I retrained the detector twice, and both times release checks fixed before testing said no.</p>
-            <p><strong>v4</strong> <span data-i18n="since1">Four photos, same dataset. Plastic Car retest: 11 of 20 located instead of 7. New metal Motor parts: 24 of 25 located, but 2 of 20 intact parts raised alarms near the terminals. The check allowed no more false alarms than the v3 weights, which raised none.</span></p>
-            <p><strong>v5</strong> <span data-i18n="since2">Three other research datasets. Asking for a second camera view on USB connectors found 16 of 17 fine metal scratches instead of 14, with false alarms unchanged at 5 of 215, but 224 of 269 parts needed the extra photo. A thin-line network on a twelve-light gear set located 15 of 19 instead of 9. Adding four lights to white light on crimp terminals raised false alarms from 0 to 3 of 100.</span></p>
-            <p data-i18n="since3">What blocks release: false alarms beside connector pins did not fall, and no test part had a confirmed scratch on bare pin metal. The next test needs photographs of the same metal terminals under several lights and from two sides, with every scratch annotated and intact parts mixed in.</p>
-            <p data-i18n="since4">Those datasets carry non-commercial licences or access conditions, so none of their images, crops or weights are published.</p>
-          </div>
-        </details>
+        <p class="ai-since" data-i18n="since0">Two later detector versions failed release checks fixed before testing, so v3 is still the published model.</p>
         <p><a class="link" href="https://huggingface.co/sgyliu8/second-light" data-i18n="modelLink">Model card and full evaluation</a></p>
       </div>
     </div>

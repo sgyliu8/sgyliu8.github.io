@@ -15,11 +15,8 @@ const TEXT = {
     docDesc: 'Some flaws only show under the right light. Move the light across real photographs of metal parts and find the flaw.',
     light: v => `Light ${v}`,
     round: (i, n) => `Part ${i} of ${n}`,
-    score: n => `${n} points`,
-    worth: n => `Worth ${n} now`,
-    rules: ['Drag across the photo to move the light.', 'Tap the flaw as soon as you see it.', 'Nothing there? Call it clean.'],
+    rules: ['Drag to move the light', 'Tap the flaw', 'No flaw? Call it clean'],
     start: 'Play six parts',
-    exploreAll: 'Explore all parts',
     best: n => `Your best: ${n} of 600`,
     miss: 'Not there',
     found: 'Found it',
@@ -61,11 +58,8 @@ const TEXT = {
     docDesc: '有些缺陷只在合适的光下才会显形。在真实的金属零件照片上移动光源，把缺陷找出来。',
     light: v => `光源 ${v}`,
     round: (i, n) => `第 ${i} / ${n} 件`,
-    score: n => `${n} 分`,
-    worth: n => `现在找到得 ${n} 分`,
-    rules: ['在照片上左右拖动，移动光源。', '一看到缺陷，就点它。', '没有缺陷？判定为无缺陷。'],
+    rules: ['拖动，移动光源', '点出缺陷', '没有缺陷？判为无缺陷'],
     start: '开始（共 6 件）',
-    exploreAll: '浏览全部零件',
     best: n => `个人最佳：${n} / 600`,
     miss: '不在这里',
     found: '找到了',
@@ -105,37 +99,35 @@ const TEXT = {
 }
 
 const STATIC_ZH = {
-  home: '刘杨', title: '第二束光', howLink: '原理', aiLink: '模型', lead: '有些缺陷只在合适的光下才会显形。移动光源，把它们找出来。',
+  skip: '跳到游戏', homeAria: '刘杨博士，CEng——首页', brand: '刘杨博士', navAria: '页面导航',
+  playLink: '挑战', howLink: '原理', aiLink: '模型', portfolio: '作品集',
+  title: '第二束光', lead: '有些缺陷只在合适的光下才会显形。移动光源，把它们找出来。', gameAria: '游戏',
   modeAria: '模式', play: '挑战', explore: '浏览', quit: '退出本局', showFlaw: '标出缺陷', magnifier: '放大镜',
+  pointsUnit: '分', worthLabel: '可得',
   stageAria: '金属零件照片。点击缺陷所在位置。', loading: '正在载入照片…', lightAria: '光源',
   clean: '无缺陷', giveUp: '看答案', pickPart: '选择零件',
-  keys: '键盘：方向键移动标记，回车确认，[ 和 ] 调节光源，C 判定无缺陷。',
+  keys: '键盘：方向键移动标记，回车确认，[ 和 ] 调节光源，C 判定无缺陷，M 开关放大镜。',
   fallback: '当前浏览器无法在线性光空间中混合照片，光源之间改为简单渐变。',
   playMore: '玩法与计分',
-  play1: '每一轮展示一件零件，相机固定不动。找出缺陷，或判定这件无缺陷。',
-  play2: '移动光源：在照片上左右拖动，或拖动下方的光源轨。处在两种照明之间时，亮起的两个灯位就是正在混合的两张照片。',
-  play9: '每次作答后，光源轨上方的竖条显示缺陷在各灯位下有多醒目。这是对比度估计，不是测量值。',
-  play3: '标记缺陷：点击它。用鼠标时会出现放大镜；在触屏上长按即可放大。',
-  play4: '每件最高 100 分：5 秒内找到得满分，之后每秒少 2 分，最低 50 分。每次误点扣 15 分。答对至少得 20 分，点“看答案”得 0 分。',
-  play5: '每局 6 件，其中 1 到 2 件无缺陷，满分 600。',
-  play6: '“浏览”模式可查看全部零件，打开“标出缺陷”即可显示缺陷轮廓。',
-  play7: '键盘：方向键移动标记，回车确认，[ 和 ] 调节光源，C 判定无缺陷，M 开关放大镜。',
-  play8: '答案来自数据集作者的标注，而不是我的模型。',
+  play4: '5 秒内找到得 100 分，之后每秒少 2 分，最低 50 分。每次误点扣 15 分，答对至少得 20 分，点“看答案”得 0 分。',
+  play5: '每局 6 件，其中 1 到 2 件无缺陷。',
+  play3: '在触屏上长按即可放大。',
+  play9: '每次作答后，光源轨上方的竖条估计缺陷在各灯位下有多醒目。',
+  play8: '答案是数据集作者标注的缺陷轮廓。点在轮廓上或紧挨着轮廓都算找到。',
   howTitle: '原理',
-  howLead: '检验员会转动零件或移动灯光，因为光照不对时，缺陷可能完全看不见。检测相机也有同样的问题，而每多一种照明，就多花一份时间。',
-  how1t: '真实照片', how1: '每件零件都从同一视角、在十种照明条件下拍摄。照片来自 M²AD——一个公开的工业零件缺陷研究数据集，带有缺陷标注。',
-  how2t: '光可以叠加', how2: '在两种照明之间，页面按真实光线的叠加方式，在线性光空间中混合两张照片。中间位置是近似结果，并不是新拍的照片。',
-  how3t: '检验员为什么要移动光源', how3: '划痕是一道细小的沟槽，只有当槽壁接住或挡住光线时才会显现。换一个光源，同一处缺陷可能发亮、变淡，甚至消失。',
+  howLead: '检验员会移动灯光，因为光照不对时，缺陷可能完全看不见。相机也一样。',
+  how1t: '真实照片', how1: '同一视角，十种照明。照片来自 M²AD，一个带缺陷标注的公开数据集。',
+  how2t: '光可以叠加', how2: '两种照明之间，页面按真实光线的叠加方式在线性光空间中混合照片。中间位置是近似结果。',
+  how3t: '为什么要移动光源', how3: '划痕是一道细小的沟槽，只有槽壁接住或挡住光线时才会显现。',
   opticsMore: '光学原理详解',
   optics1t: '为什么要在线性光空间中混合。', optics1: '图像文件按一条曲线存储亮度。只有先还原这条曲线，光才能直接相加。所以页面先把两张照片换算成线性数值，混合后再换算回来。直接混合存储值，中间位置会偏暗。',
   optics2t: '沟槽怎样改变光线。', optics2: '光线横穿划痕时，一侧槽壁被照亮，另一侧落入阴影，划痕就很明显。光线顺着划痕照射时，两侧槽壁亮度相近，划痕可能消失。',
   optics3t: '反光不是缺陷。', optics3: '抛光的边缘像一面面小镜子。灯、边缘和相机排成一线时就会闪亮，完好的零件也一样。',
-  optics4t: '答案从哪里来。', optics4: '相机位置固定，只有光照在变。缺陷轮廓来自数据集作者的标注。点在轮廓上或紧挨着轮廓，都算找到。',
-  carveTitle: '刻一道你自己的划痕', carveLead: '这是一块模拟金属板。在上面画一道划痕，再看它随着光源绕行而浮现、隐去。',
+  carveTitle: '刻一道你自己的划痕', carveLead: '在模拟金属板上画一道划痕，看它随光源绕行而浮现、隐去。',
   angle: '光源方向', pause: '暂停光源', clearPlate: '清空金属板', examplePlate: '显示示例', carveNote: '这是模拟，不是照片。',
   plateAria: '模拟金属板。拖动即可刻出划痕。',
-  aiTitle: '换光后，缺陷还在吗？', aiLead: '在每一种光照下都拍一遍很慢。我的网络预测零件在未提供的光照下的照片。关键是看缺陷在预测里还在不在。',
-  aiHow: '把分界线拖过缺陷：左边是实拍，右边是预测。先看划痕 A，再试崩边的灯位 8，那里 v3 比 v2 差。',
+  aiTitle: '换光后，缺陷还在吗？', aiLead: '在每种光照下都拍一遍很慢。我的网络预测零件在未提供的光照下的照片。缺陷还在吗？',
+  aiHow: '把分界线拖过缺陷：左边实拍，右边预测。灯位 8 的崩边上，v3 比 v2 差。',
   feature: '选择缺陷', chip: '崩边', line: '划痕 A', hairline: '划痕 B', target: '目标灯位',
   tagReal: '实拍', tagGuess: '预测', compareAria: '拖动以对比实拍与预测',
   budget: '输入张数与模型', one: 'v2 单张', single: 'v3 单张', four: 'v2 四张',
@@ -145,18 +137,11 @@ const STATIC_ZH = {
   fact2: '由独立的定位网络完成。17 件完好零件中的误报从 2 件降到 1 件。',
   blindResult: '还不是通用的检测器。在新的塑料零件上，它只找准了 20 件中的 7 件，细划痕只找准 7 件中的 2 件。',
   numbersMore: '这些数字的含义',
-  num1: '误差是预测与实拍在数据集缺陷轮廓内的平均绝对差，单位为 8 位 RGB（0–255）。对 15 件金属 Holder 零件、9 个隐藏灯位取平均，均为 A120 相机视角。',
-  num2: '“找准”指定位网络发出报警，且它唯一的最高分点落在轮廓内。“误报”指在完好零件上报警。',
-  num3: 'Holder 零件是复测：v2 也在同一批零件上评过分，所以不是全新的盲测。塑料 Car 零件是新零件，报警规则锁定后才开封。只有 v3 用其他 Car 零件训练过。',
-  num4: '用四张照片时，仍是 v2 预测得最好。在同一批 Holder 零件、五个隐藏灯位上，它的缺陷区误差为 2.36，对四张照片做线性拟合混合则为 9.19。',
-  num5: '划痕 A 来自复测集。划痕 B 和崩边是展品，未参与训练和计分。所有图像都提前算好，统一裁剪提亮。',
+  num1: '误差是预测与实拍在数据集缺陷轮廓内的平均绝对 RGB 差（0–255），对 15 件金属 Holder 零件、9 个隐藏灯位取平均。“找准”指定位网络发出报警，且最高分点落在轮廓内；“误报”指在完好零件上报警。',
+  num3: 'Holder 零件是复测，不是全新的盲测：v2 也在同一批零件上评过分。新的塑料零件在报警规则锁定后才开封。',
+  num5: '划痕 A 来自复测集。划痕 B 和崩边未参与训练和计分。',
   num6: '样本量很小。15 件全部找准，真实找准率仍可能只有 80% 左右。',
-  sinceMore: 'v3 之后的重训（未发布）',
-  since0: '公开的模型仍是 v3。之后我重训了两次定位网络，两次都没有通过测试前锁定的发布检查。',
-  since1: '四张照片，同一数据集。塑料 Car 复测：找准从 7 件增至 11 件（共 20 件）。新的金属 Motor 零件：找准 25 件中的 24 件，但 20 件完好零件中有 2 件在接线端附近报警。检查要求误报不多于 v3 原权重，而后者为 0。',
-  since2: '另外三个研究数据集。USB 接头按需补拍另一视角后，金属细划痕从 17 件中找准 14 件增至 16 件，完好件误报仍为 215 件中的 5 件，但 269 件中有 224 件需要补拍。十二灯齿轮上的细线网络，找准从 9 件增至 15 件（共 19 件）。接线端子在白光之外再加四个灯位后，误报从 0 件增至 3 件（共 100 件）。',
-  since3: '卡在哪里：连接器引脚旁的误报没有减少，测试件中也没有一件能确认划在裸露的引脚金属上。下一次测试需要同一批金属端子在多个灯位、两个侧面的实拍，每道划痕逐条标注，并穿插拍摄完好件。',
-  since4: '这些数据集仅限非商业使用或设有访问条件，因此不公开其中任何图像、裁剪图或权重。',
+  since0: '之后的两个检测器版本没有通过测试前锁定的发布检查，公开的仍是 v3。',
   modelLink: '模型卡与完整评估',
   credit1: '照片：', credit2: '（Holder 零件，', paper: '论文', credit3: '），依据', licence: 'Apache 2.0 许可', credit4: '使用；为本页做了裁剪和曝光调整。',
   homeFoot: '刘杨的工程作品集'
@@ -175,12 +160,16 @@ function applyLanguage() {
     if (v) { el.setAttribute('aria-label', v); if (el.title) el.title = v }
   })
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = STATIC_ZH[el.dataset.i18nAlt] })
-  $('home').href = '/zh/'
-  $('homeFoot').href = '/zh/'
+  for (const id of ['home', 'homeCta', 'homeFoot']) $(id).href = '/zh/'
   const lang = $('lang')
   lang.href = './'
-  lang.lang = 'en'
-  lang.textContent = 'English'
+  lang.hreflang = 'en-GB'
+  lang.setAttribute('aria-label', '切换至英文（English）')
+  lang.innerHTML = '<span lang="en-GB">EN</span>'
+  const menu = $('menuToggle')
+  menu.dataset.openLabel = '打开导航'
+  menu.dataset.closeLabel = '关闭导航'
+  menu.querySelector('.sr-only').textContent = '打开导航'
 }
 applyLanguage()
 
@@ -347,10 +336,17 @@ function tween(to, ms = 900) {
 let showSeq = 0
 async function show(part) {
   const seq = ++showSeq
+  const swap = !!current && current.part !== part && !reduce.matches
   $('spinner').hidden = false
   const data = await loadPart(part)
   if (seq !== showSeq) return null // a later request (e.g. another thumbnail) won
   $('spinner').hidden = true
+  if (swap) {
+    stage.classList.add('is-swapping')
+    await new Promise(done => setTimeout(done, 170))
+    if (seq !== showSeq) return null
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('is-swapping')))
   R.load(data.images)
   current = { part, data }
   og.clearRect(0, 0, SIZE, SIZE)
@@ -369,8 +365,9 @@ function showOutline(on) {
 function toast(text, x, y) {
   const t = $('toast')
   t.textContent = text
-  // Keep the label inside the frame: clamp sideways, and drop it below taps near the top.
-  t.style.left = Math.min(88, Math.max(12, (x / SIZE) * 100)) + '%'
+  // Keep the label inside the frame: clamp sideways by its own width, and drop it below taps near the top.
+  const W = stage.clientWidth, half = t.offsetWidth / 2 + 8
+  t.style.left = Math.min(W - half, Math.max(half, (x / SIZE) * W)) + 'px'
   t.style.top = (y / SIZE) * 100 + '%'
   t.classList.toggle('is-below', y / SIZE < 0.14)
   t.classList.remove('is-on')
@@ -413,6 +410,45 @@ function button(cls, text, onclick) {
   return b
 }
 
+// Numbers roll to their new value instead of jumping.
+function countUp(node, to, { from = Number(node.dataset.n) || 0, ms = 650, format = String } = {}) {
+  node.dataset.n = to
+  if (reduce.matches || from === to) { node.textContent = format(to); return }
+  const t0 = performance.now()
+  const step = now => {
+    if (Number(node.dataset.n) !== to) return
+    const k = Math.min(1, (now - t0) / ms)
+    node.textContent = format(Math.round(from + (to - from) * (1 - (1 - k) ** 3)))
+    if (k < 1) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
+}
+
+// Segmented controls: one pill slides to the pressed button.
+function syncSeg(group) {
+  const on = group.querySelector('button[aria-pressed="true"]')
+  if (!on || !group.offsetParent) return
+  group.style.setProperty('--seg-x', on.offsetLeft + 'px')
+  group.style.setProperty('--seg-w', on.offsetWidth + 'px')
+  group.classList.add('has-seg')
+}
+const syncAllSegs = () => document.querySelectorAll('.modes').forEach(syncSeg)
+
+function burst(cls, text, x, y) {
+  const f = el('p', cls, text)
+  f.style.left = (x / SIZE) * 100 + '%'
+  f.style.top = (y / SIZE) * 100 + '%'
+  $('marks').append(f)
+  setTimeout(() => f.remove(), 1300)
+}
+
+function shake() {
+  if (reduce.matches) return
+  stage.classList.remove('is-shake')
+  void stage.offsetWidth
+  stage.classList.add('is-shake')
+}
+
 function readBest() { try { return Number(localStorage.getItem(BEST_KEY)) || 0 } catch { return 0 } }
 function writeBest(n) { try { localStorage.setItem(BEST_KEY, String(n)) } catch { /* private mode */ } }
 
@@ -427,6 +463,7 @@ function setMode(m) {
   $('strip').hidden = m !== 'explore'
   stage.dataset.mode = m
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === (m === 'explore' ? 'explore' : 'play'))))
+  syncSeg($('modes'))
   if (m !== 'intro') attract = 0
   if (m !== 'reveal' && m !== 'explore') setProfile(null)
   setLoupe(null)
@@ -436,12 +473,23 @@ function setBusy(on) {
   $('cleanBtn').disabled = $('giveBtn').disabled = on
 }
 
+// The worth meter drains as the seconds pass and drops sharply on a wrong tap.
 function showWorth(cut) {
   const s = game.t0 ? (performance.now() - game.t0) / 1000 : 0
-  const w = $('clock')
-  w.textContent = tx.worth(points(Math.floor(s), game.wrong))
-  if (cut) { w.classList.remove('is-cut'); void w.offsetWidth; w.classList.add('is-cut') }
+  const w = points(Math.floor(s), game.wrong), meter = $('clock')
+  meter.style.visibility = ''
+  meter.classList.toggle('is-reset', w > (showWorth.last || 0))
+  showWorth.last = w
+  $('worthFill').style.setProperty('--k', w / 100)
+  $('worthNum').textContent = w
+  if (cut) { meter.classList.remove('is-cut'); void meter.offsetWidth; meter.classList.add('is-cut') }
 }
+
+const STEP_ICONS = [
+  '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
+  '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.8 2.8L16.2 9.8"/>'
+]
 
 async function intro() {
   if (!parts.length) return
@@ -449,11 +497,17 @@ async function intro() {
   game = null
   $('caption').textContent = ''
   const best = readBest()
-  const list = el('ul', 'rules')
-  tx.rules.forEach(r => list.append(el('li', '', r)))
+  const list = el('ul', 'steps')
+  tx.rules.forEach((r, i) => {
+    const li = el('li')
+    li.style.setProperty('--i', i)
+    li.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${STEP_ICONS[i]}</svg>`
+    li.append(el('span', '', r))
+    list.append(li)
+  })
   const nodes = [list]
   const row = el('div', 'card-actions')
-  row.append(button('btn btn-primary', tx.start, startGame), button('btn btn-text', tx.exploreAll, () => explore()))
+  row.append(button('btn btn-primary', tx.start, startGame))
   nodes.push(row)
   if (best) nodes.push(el('p', 'card-note', tx.best(best)))
   card(nodes, null)
@@ -475,11 +529,12 @@ function buildRounds() {
 
 function startGame() {
   game = { rounds: buildRounds(), i: -1, score: 0, results: [], t0: 0, wrong: 0, shown: -1 }
+  $('scoreNum').dataset.n = 0
+  $('scoreNum').textContent = '0'
   hideCard()
-  // One column: bring the photo, the rail and the buttons into view together, just under the bar.
-  if (!matchMedia('(min-width: 960px)').matches) {
-    scrollTo({ top: document.querySelector('.instrument').getBoundingClientRect().top + scrollY - 56, behavior: reduce.matches ? 'auto' : 'smooth' })
-  }
+  // Bring the photo, the rail and the buttons into view together, just under the header.
+  const top = document.querySelector('.app').getBoundingClientRect().top - 64
+  if (Math.abs(top) > 8) scrollTo({ top: top + scrollY, behavior: reduce.matches ? 'auto' : 'smooth' })
   nextRound()
 }
 
@@ -505,14 +560,16 @@ async function nextRound() {
   stage.focus({ preventScroll: true })
 }
 
-function renderHud() {
+function renderHud(pop) {
   const dots = $('dots')
   dots.replaceChildren(...game.rounds.map((_, i) => {
     const r = game.results[i]
-    return el('li', r ? (r.points > 0 ? 'dot is-win' : 'dot is-loss') : i === game.i ? 'dot is-now' : 'dot')
+    const d = el('li', r ? (r.points > 0 ? 'dot is-win' : 'dot is-loss') : i === game.i ? 'dot is-now' : 'dot')
+    if (i === pop) d.classList.add('is-pop')
+    return d
   }))
   $('round').textContent = tx.round(game.i + 1, game.rounds.length)
-  $('score').textContent = tx.score(game.score)
+  countUp($('scoreNum'), game.score)
 }
 
 function points(sec, wrong) {
@@ -525,11 +582,15 @@ function mark(x, y, radius) {
   const { data } = current
   if (data.mask && hit(data.mask, x, y, radius)) {
     addMark('hit', x, y)
+    game.hitAt = { x, y }
     return reveal('found')
   }
+  const sec = Math.floor((performance.now() - game.t0) / 1000), before = points(sec, game.wrong)
   game.wrong++
+  const cost = before - points(sec, game.wrong)
   addMark('miss', x, y)
-  toast(tx.miss, x, y)
+  toast(cost ? `${tx.miss} \u2212${cost}` : tx.miss, x, y)
+  shake()
   showWorth(true)
 }
 
@@ -541,14 +602,17 @@ async function reveal(outcome) {
   game.score += pts
   game.results[game.i] = { part, points: pts, outcome }
   setMode('reveal')
-  renderHud()
-  $('clock').textContent = ''
+  renderHud(game.i)
+  $('clock').style.visibility = 'hidden'
   setLoupe(null)
+  if (outcome === 'found' && game.hitAt) burst('float', tx.plus(pts), game.hitAt.x, game.hitAt.y)
+  game.hitAt = null
   const head = {
     found: tx.found, 'gave-up': part.mask ? tx.missed : tx.cleanGave,
     'clean-wrong': tx.notClean, 'clean-right': tx.cleanRight
   }[outcome]
-  const nodes = win ? [el('p', 'card-points is-win', tx.won(pts))] : []
+  const won = el('p', 'card-points is-win')
+  const nodes = win ? [won] : []
   nodes.push(el('h2', 'card-title', head))
   if (outcome === 'found') {
     const bits = [tx.foundIn(sec.toFixed(1))]
@@ -560,6 +624,7 @@ async function reveal(outcome) {
   row.append(button('btn btn-primary', last ? tx.results : tx.next, nextRound))
   nodes.push(row)
   card(nodes, '.btn-primary')
+  if (win) countUp(won, pts, { from: 0, format: tx.won })
   if (part.mask) {
     showOutline(true)
     setProfile(part)
@@ -579,7 +644,7 @@ function summary() {
   const rs = game.results
   const flawed = rs.filter(r => r.part.mask), clean = rs.filter(r => !r.part.mask)
   const list = el('ol', 'tally')
-  rs.forEach(r => {
+  rs.forEach((r, i) => {
     const b = button(r.points > 0 ? 'is-win' : '', '', () => { $('showFlaw').checked = true; explore(r.part) })
     b.setAttribute('aria-label', tx.review(tx.kinds[r.part.kind], r.points))
     const t = el('img')
@@ -588,11 +653,12 @@ function summary() {
     t.width = t.height = 64
     b.append(t, el('span', '', r.points > 0 ? tx.plus(r.points) : '0'))
     const li = el('li')
+    li.style.setProperty('--i', i)
     li.append(b)
     list.append(li)
   })
-  const total = el('p', 'card-score', String(score))
-  total.append(el('small', '', tx.outOf))
+  const total = el('p', 'card-score'), totalNum = el('span', '', '0')
+  total.append(totalNum, el('small', '', tx.outOf))
   const facts = el('ul', 'card-facts')
   facts.append(
     el('li', '', tx.flawsFound(flawed.filter(r => r.outcome === 'found').length, flawed.length)),
@@ -601,9 +667,10 @@ function summary() {
   if (isBest && best) nodes.push(el('p', 'card-best', tx.newBest))
   nodes.push(list)
   const row = el('div', 'card-actions')
-  row.append(button('btn btn-primary', tx.again, startGame), button('btn btn-text', tx.exploreAll, () => explore()))
+  row.append(button('btn btn-primary', tx.again, startGame))
   nodes.push(row)
   card(nodes, '.btn-primary')
+  countUp(totalNum, score, { from: 0, ms: 1100 })
   $('caption').textContent = ''
   showOutline(false)
 }
@@ -797,7 +864,18 @@ function toggleLoupe() {
 }
 $('loupeBtn').onclick = toggleLoupe
 $('loupeBtn').setAttribute('aria-pressed', String(loupeOn))
-addEventListener('resize', () => { dirty = true })
+addEventListener('resize', () => { dirty = true; syncAllSegs() })
+document.fonts?.ready.then(syncAllSegs)
+
+// The title is lit by a lamp that follows the pointer.
+if (!reduce.matches && matchMedia('(hover: hover)').matches) {
+  const hero = document.querySelector('.hero'), title = $('title')
+  hero.addEventListener('pointermove', e => {
+    const r = title.getBoundingClientRect()
+    title.style.setProperty('--lx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%')
+  })
+  hero.addEventListener('pointerleave', () => title.style.removeProperty('--lx'))
+}
 
 // ---------- carve your own (simulation) ----------
 function carve() {
@@ -855,6 +933,7 @@ function compare() {
     const src = k => 'media/' + (subject === 'line' || k === 'new' ? 'v3/' : 'v2/') +
       subject + '-' + light + '-' + k + '.webp'
     for (const button of Object.keys(modes)) $(button).setAttribute('aria-pressed', button === mode)
+    syncSeg($('one').parentElement)
     $('localError').textContent = '…'
     $('caseAlarm').textContent = ''
     try {

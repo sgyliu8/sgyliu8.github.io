@@ -690,3 +690,45 @@ heuristic, not an inspection metric). During play the profile stays hidden.
 | Printing from Safari on iOS, Firefox, and Chrome's own print dialog on paper | NOT_RUN | Needs those browsers or a printer |
 | Parsing by a real applicant-tracking system | NOT_RUN | Text extraction with PyMuPDF only |
 
+
+## Second Light: homepage header, motion and a shorter page (6 December 2026)
+
+### What was wrong
+
+- The live header was squashed to 12 px: the model chart's `.bar` class also styled the header bar.
+- The page had its own small bar instead of the site navigation, and its title and lead were smaller than the homepage hero, so the top read as compressed.
+- Feedback was mostly text. A wrong tap, a hit and a new part looked much the same.
+- Copy had piled up: nine play notes, four optics paragraphs, six notes on the numbers, a five-paragraph "Retrained since v3" fold, and an Explore button in three places.
+
+### What changed
+
+- **Header.** The homepage `.site-header` markup and `site.js`, in this page's dark palette:
+  - sticky, 48 px high; 26 px avatar and name; 13.5 px links; 1180 px wide; blue Portfolio button;
+  - full-screen menu at 1020 px and below;
+  - links: Play, How it works, The model, 中文 / EN; the current section is highlighted.
+- **Hero.** The homepage sizes: title `clamp(46px, 8.2vw, 96px)`, lead `clamp(19px, 2.1vw, 24px)`, centred. The page's one bold element is the title, lit by a lamp that sweeps across once on load and then follows the pointer. The bench, sections and footer sit on the homepage grid (1180 px, gutter `clamp(20px, 4vw, 40px)`).
+- **Motion that answers an action.**
+  - A hit sends a spark ring and a shockwave from the tap; the points rise from the flaw; the score and the card's points roll up; that part's dot pops.
+  - A wrong tap shakes the photo, and the toast shows the real cost: −15, or less at the 20-point floor.
+  - The worth meter drains with the seconds and refills at once for a new part.
+  - The photo crossfades between parts. One pill slides between choices in both segmented controls. Intro steps and summary tiles stagger in.
+  - Under reduced motion all of this is off and numbers land at once.
+- **Shorter.**
+  - The intro is three icon steps and one button.
+  - The extra Explore buttons are gone; the Play / Explore control already does this.
+  - Play notes 9 → 5; optics 4 → 3; number notes 6 → 4.
+  - "Retrained since v3" is now one sentence above the model card link.
+
+### Verification (6 December 2026, local preview, headless Chrome)
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `npm run check` | PASS | Static validator |
+| Analytics unit tests (22) | PASS | Unit test |
+| Header against the homepage: 48 px high, 13.5 px links, 1180 px inner width at 1440, 350 px at 390, brand text in EN and ZH | PASS | Browser automation, home / EN / ZH, 1440 and 390 |
+| Lab interaction checks (34, now expecting three disclosures) | PASS | Browser automation, EN/ZH, 1440 and 390 |
+| Round-2 checks (64, including the toast staying inside the photo with the longer "Not there −15") | PASS | Browser automation, EN/ZH, 1440 and 390 |
+| Motion and feedback checks (92: title sweep and pointer lamp, sliding pill in both selectors, intro steps and single button, Play brings the bench under the header, meter full and refilled without an animation, wrong-tap shake and real cost, hit ring, rising points and popping dot, rolling score and card, crossfade, summary roll-up and staggered tiles, no overflow, no errors) | PASS | Browser automation, EN/ZH, 1440 and 390; reduced-motion run at 1440 EN |
+| Hero, play, hit, miss and ZH menu captures | PASS | Screenshot review |
+| `npm run test:browser` (analytics pages in Chromium) | NOT_RUN locally | Runs in CI on push |
+| Touch drag, long-press loupe and the new feedback on a real phone | NOT_RUN | Needs a device |
