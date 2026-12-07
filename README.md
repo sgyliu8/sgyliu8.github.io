@@ -10,7 +10,7 @@ The site presents a public-facing record grounded in gas-turbine performance and
 
 `public/` is the canonical authoring tree. Root-level HTML/assets form a branch-deployment compatibility mirror because the current Pages setup can publish either route. Never edit the mirror separately: run `npm run sync:root`, then `npm run check` before committing.
 
-The downloadable CV PDFs (`public/cv/yang-liu-cv.pdf`, `public/zh/cv/yang-liu-cv-zh.pdf`) are rendered from the CV pages by `npm run build:cv-pdf` (Playwright with Chrome or Chromium, plus `uv` for fontTools). After any edit to a CV page or `assets/css/cv.css`, rebuild them before `sync:root`; `npm run check` fails while a PDF is older than its page.
+The downloadable CV PDFs (`public/cv/yang-liu-cv.pdf`, `public/zh/cv/yang-liu-cv-zh.pdf`) are rendered from the CV pages by `npm run build:cv-pdf` (Playwright with Chrome or Chromium, plus `uv` for fontTools). After any edit to a CV page or `assets/css/cv.css`, rebuild them before `sync:root`; `npm run check` fails while a PDF is older than its page. `node scripts/build-cv-pdf.mjs --edition <file.json>` writes a copy of the PDFs with rewritten or removed links to another folder, for use elsewhere; the format is described at the top of the script.
 
 ```text
 public/

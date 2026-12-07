@@ -348,6 +348,15 @@ html[lang="zh-CN"] .fact h3 { letter-spacing: 0; }
 .foot a { color: var(--silver); }
 .noscript { text-align: center; color: var(--silver); }
 
+/* embed mode (embed.js): one part of the page inside another site's frame */
+html[data-embed] :is(.skip-link, .site-header, .hero, .carve, .foot p:has(> #homeFoot)) { display: none; }
+html[data-embed] { scroll-padding-top: 16px; }
+html[data-embed="game"] :is(.how, .ai) { display: none; }
+html[data-embed="game"] .app { padding-top: 24px; scroll-margin-top: 16px; }
+html[data-embed="model"] :is(.app, .how) { display: none; }
+html[data-embed="model"] .ai { padding-top: 40px; }
+html[data-embed] .foot { margin-top: 40px; padding-bottom: 24px; }
+
 @media (max-width: 760px) {
   .stage { border-radius: 20px; }
   .modes button { padding: 6px 14px; }

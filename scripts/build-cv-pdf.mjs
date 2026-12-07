@@ -1,6 +1,13 @@
 // Render the public CV pages to the downloadable A4 PDFs, using the CV's own print stylesheet.
 //
 //   node scripts/build-cv-pdf.mjs          (then: npm run sync:root && npm run check)
+//   node scripts/build-cv-pdf.mjs --edition <file.json>
+//
+// An edition is a copy of the PDFs for use elsewhere, written to its own folder; public/ and the manifest
+// stay untouched. The JSON names the output folder and files, rewrites links (exact URL to URL) and text,
+// drops links that start with given prefixes, and fails the build if a forbidden string is still rendered.
+//   { "outDir": "...", "files": { "cv/index.html": "a.pdf" }, "links": { "https://...": "https://..." },
+//     "text": { "old": "new" }, "dropLinks": ["https://..."], "forbid": "..." }
 //
 // Needs Playwright with a Chromium-based browser, and uv (for fontTools):
 //   - Playwright: cd analytics && npm ci && npx playwright install chromium; or set PLAYWRIGHT_MODULE to a
@@ -135,7 +142,29 @@ function staticFaces(weights, instanced) {
   });
 }
 
+// Apply an edition's rewrites in the page, then report anything forbidden that would still be printed.
+function applyEdition(edition) {
+  for (const link of document.querySelectorAll('a[href]')) {
+    if (edition.dropLinks.some((prefix) => link.href.startsWith(prefix))) link.remove();
+    else if (edition.links[link.href]) link.href = edition.links[link.href];
+  }
+  for (const block of document.querySelectorAll('.cv-project-links')) if (!block.children.length) block.remove();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    for (const [from, to] of Object.entries(edition.text)) node.data = node.data.split(from).join(to);
+  }
+  const shown = [...document.querySelectorAll('body *')].filter((element) => element.getClientRects().length);
+  const forbidden = (value) => value && value.toLowerCase().includes(edition.forbid.toLowerCase());
+  return [
+    forbidden(document.body.innerText) ? 'text' : '',
+    ...shown.filter((element) => forbidden(element.getAttribute('href'))).map((element) => element.getAttribute('href')),
+    ...shown.filter((element) => forbidden(element.getAttribute('aria-label')) || forbidden(element.getAttribute('title'))).map((element) => element.outerHTML.slice(0, 80)),
+  ].filter(Boolean);
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const editionArg = process.argv.indexOf('--edition');
+  const edition = editionArg > 0 ? JSON.parse(await readFile(process.argv[editionArg + 1], 'utf8')) : null;
   const chromium = await loadChromium();
   const fontDir = await mkdtemp(path.join(tmpdir(), 'cv-pdf-fonts-'));
   const server = await serve(fontDir);
@@ -143,7 +172,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
   const entries = [];
   try {
-    for (const doc of documents) {
+    for (const doc of edition ? documents.filter((d) => edition.files[d.page]) : documents) {
       // Pass 1: which font files and weights does the print layout use?
       const probe = await openPage(browser, origin, doc.route);
       const weights = await probe.page.evaluate(() => {
@@ -173,6 +202,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       await page.evaluate((site) => {
         for (const link of document.querySelectorAll('a[href^="/"]')) link.href = site + link.getAttribute('href');
       }, publicSite);
+      if (edition) {
+        const left = await page.evaluate(applyEdition, { links: {}, text: {}, dropLinks: [], ...edition });
+        if (left.length) throw new Error(`${doc.page}: "${edition.forbid}" still rendered: ${left.join(' | ')}`);
+      }
       const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
       await page.close();
 
@@ -181,12 +214,19 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       const type3 = (raw.match(/\/Subtype\s*\/Type3/g) || []).length;
       if (type3) throw new Error(`${doc.pdf}: ${type3} Type 3 fonts left; a variable font was not replaced`);
       if (raw.includes('127.0.0.1')) throw new Error(`${doc.pdf}: a link still points at the local build server`);
+      if (edition) {
+        await writeFile(path.join(edition.outDir, edition.files[doc.page]), pdf);
+        console.log(`${edition.files[doc.page]}: ${pages} pages, ${Math.round(pdf.length / 1024)} KB (edition)`);
+        continue;
+      }
       await writeFile(path.join(publicRoot, doc.pdf), pdf);
       entries.push({ page: doc.page, pdf: doc.pdf, sourceSha256: await sourceHash(doc.page), pdfSha256: sha256(pdf), bytes: pdf.length, pages });
       console.log(`${doc.pdf}: ${pages} pages, ${Math.round(pdf.length / 1024)} KB, weights ${weights.join('/')}, ${jobs.length} font files`);
     }
-    const manifest = { renderer: `Chromium ${browser.version()}`, sources: ['<page>', ...sharedSources], documents: entries };
-    await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+    if (!edition) {
+      const manifest = { renderer: `Chromium ${browser.version()}`, sources: ['<page>', ...sharedSources], documents: entries };
+      await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+    }
   } finally {
     await browser.close();
     server.close();

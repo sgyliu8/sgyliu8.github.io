@@ -8,6 +8,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const SIZE = 768
 const ROUNDS = 6
 const BEST_KEY = 'second-light-best'
+const embed = document.documentElement.dataset.embed // set by embed.js
 
 const TEXT = {
   en: {
@@ -172,6 +173,13 @@ function applyLanguage() {
   menu.querySelector('.sr-only').textContent = '打开导航'
 }
 applyLanguage()
+
+// Inside another site's frame, links open in a new tab and the page's own profile links are left out.
+if (embed) {
+  document.querySelectorAll('a[href*="huggingface.co/sgyliu8"]').forEach(a => a.closest('p').remove())
+  document.querySelector('a[href="LICENSE-M2AD.txt"]').href = 'https://www.apache.org/licenses/LICENSE-2.0'
+  document.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer' })
+}
 
 // ---------- data ----------
 const img = src => new Promise((resolve, reject) => {
@@ -533,7 +541,7 @@ function startGame() {
   $('scoreNum').textContent = '0'
   hideCard()
   // Bring the photo, the rail and the buttons into view together, just under the header.
-  const top = document.querySelector('.app').getBoundingClientRect().top - 64
+  const top = document.querySelector('.app').getBoundingClientRect().top - (embed ? 16 : 64)
   if (Math.abs(top) > 8) scrollTo({ top: top + scrollY, behavior: reduce.matches ? 'auto' : 'smooth' })
   nextRound()
 }

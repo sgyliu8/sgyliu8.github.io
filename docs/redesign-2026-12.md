@@ -732,3 +732,19 @@ heuristic, not an inspection metric). During play the profile stays hidden.
 | Hero, play, hit, miss and ZH menu captures | PASS | Screenshot review |
 | `npm run test:browser` (analytics pages in Chromium) | NOT_RUN locally | Runs in CI on push |
 | Touch drag, long-press loupe and the new feedback on a real phone | NOT_RUN | Needs a device |
+
+## Second Light embed mode and CV editions (7 December 2026)
+
+- **Embed mode.** `?embed=game` shows only the game; `?embed=model` shows only the model comparison. This is for framing one part of Second Light inside another page.
+  - A small `embed.js` in the head sets the mode before first paint, so the header never flashes.
+  - In embed mode, links open in a new tab and the model-card link is left out.
+  - The dataset credit stays, with its licence linked to the Apache 2.0 text.
+  - The normal page is unchanged.
+- **CV editions.** `node scripts/build-cv-pdf.mjs --edition <file.json>` renders a copy of the CV PDFs with links rewritten or removed, into a folder named in the file. `public/` and the manifest are untouched. The build fails if a string the edition forbids is still rendered in text, links or labels.
+
+| Check | Status | Evidence class |
+| --- | --- | --- |
+| `npm run check` | PASS | Static validator |
+| Embed mode inside a cross-origin frame (45: game/model only, no header or hero, no outbound profile links, every link in a new tab, credit kept, game starts with the bench at the top, no overflow, no errors; normal page unchanged) | PASS | Browser automation, EN/ZH, 1440 and 390 |
+| Lab, round-2 and motion checks after the change | PASS | Browser automation |
+| Edition PDFs: 4 pages each, no Type 3 fonts, forbidden string absent from text, links and metadata | PASS | PyMuPDF inspection |
