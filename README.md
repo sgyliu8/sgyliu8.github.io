@@ -80,12 +80,10 @@ The validator byte-compares every file under `public/` with its root counterpart
 
 The portfolio includes only public, independently developed or deliberately high-level professional information. It excludes private contact details, compensation, non-public internal organisation details, unpublished employer intellectual property, internal test evidence and private repositories.
 
-Organisation names and the September 2026 role transition are included at the owner’s explicit request. The Siemens Energy start month is June 2024, consistent with the supplied CV and LinkedIn profile.
-
 ## Visitor count
 
 The four main pages (home and CV, English and Chinese) send one page view per load to the owner's counter through `assets/js/analytics.js`. There are no cookies, no stored identifiers and no visible counter; Do Not Track and Global Privacy Control are respected. The counter keeps the time, the page, the IP address and the approximate place for 30 days, and after that only totals. `tests/browser.mjs` checks what the pages send.
 
-## What is not here
+## Rule for changes
 
-This repository is public and holds only what the website needs. The owner keeps the editorial notes, the design records and the code of the counter in a private repository. Notes, plans and account details belong there, not here.
+This repository is public. Add only what a visitor of the website needs: no notes, plans or account details.
