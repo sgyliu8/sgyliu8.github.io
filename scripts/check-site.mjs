@@ -3,6 +3,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { createHash } from 'node:crypto';
 import { sourceHash as cvPdfSourceHash } from './build-cv-pdf.mjs';
+import { privateDetails } from './private-details.mjs';
 
 const root = path.resolve('public');
 const errors = [];
@@ -31,11 +32,7 @@ try {
 }
 
 const prohibited = [
-  ['private street address', /Crown Mill|LN5\s*7QD/i],
-  ['private UK phone number', /0770\s*653\s*6289|0745\s*327\s*1319/i],
-  ['private Chinese contact number', /00393427676402/i],
-  ['private email address', /arthurliuyang@126\.com/i],
-  ['compensation detail', /65000\s*(?:元|RMB|CNY)|15\s*薪/i],
+  ...privateDetails,
   ['incorrect ASME paper number', /GT2024-123937/i],
   ['incorrect UAV patent number', /CN2058762433?U/i],
   ['incorrect CEng capitalisation', /CENG/],

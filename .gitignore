@@ -7,3 +7,7 @@ node_modules/
 **/.wrangler/
 **/.dev.vars*
 **/.env*
+
+# kept in the owner's private repository
+/analytics/
+/docs/

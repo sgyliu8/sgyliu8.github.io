@@ -10,7 +10,7 @@
 //     "text": { "old": "new" }, "dropLinks": ["https://..."], "forbid": "..." }
 //
 // Needs Playwright with a Chromium-based browser, and uv (for fontTools):
-//   - Playwright: cd analytics && npm ci && npx playwright install chromium; or set PLAYWRIGHT_MODULE to a
+//   - Playwright: npm ci && npx playwright install chromium; or set PLAYWRIGHT_MODULE to a
 //     playwright / playwright-core entry file and CHROME_PATH to a Chrome executable.
 //   - Chrome writes variable web fonts into PDFs as Type 3 glyph outlines (large files that some CV parsers
 //     read badly), so the build first renders static instances of the weights the print layout uses and
@@ -72,7 +72,6 @@ export async function sourceHash(page) {
 async function loadChromium() {
   const candidates = [
     process.env.PLAYWRIGHT_MODULE,
-    path.resolve('analytics/node_modules/playwright/index.mjs'),
     path.resolve('node_modules/playwright-core/index.mjs'),
     path.resolve('node_modules/playwright/index.mjs'),
   ].filter(Boolean);
@@ -84,7 +83,7 @@ async function loadChromium() {
       // try the next location
     }
   }
-  throw new Error('Playwright not found: run `cd analytics && npm ci && npx playwright install chromium`, or set PLAYWRIGHT_MODULE.');
+  throw new Error('Playwright not found: run `npm ci && npx playwright install chromium`, or set PLAYWRIGHT_MODULE.');
 }
 
 function serve(fontDir) {
