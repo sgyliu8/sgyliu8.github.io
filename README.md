@@ -4,8 +4,6 @@ Source for [sgyliu8.github.io](https://sgyliu8.github.io/), a lightweight static
 
 The site presents a public-facing record grounded in gas-turbine performance and thermodynamics, connecting measurement, industrial AI, computer vision and scientific software with engineering delivery. Since September 2026, the current role is AI Consultant for Engineering in Siemens Energy’s AI & Enterprise organisation, with primary responsibility for AI4Engineering; the preceding Senior Engineer role in Core Engineering & Development is retained. Both roles share one company group and logo in the homepage timeline, with separate dates and responsibilities; the public CV retains individual role entries. Public development examples show HyperLab and the SO101 learning lab with their current validation boundaries. The site replaces the former Academic Pages demo content and is intentionally dependency-free at runtime.
 
-[Public profile context](docs/profile-context.md) maintains the career facts, capability map, editorial positioning, bilingual policy and evidence boundaries used in the October 2026 refresh.
-
 ## Structure
 
 `public/` is the canonical authoring tree. Root-level HTML/assets form a branch-deployment compatibility mirror because the current Pages setup can publish either route. Never edit the mirror separately: run `npm run sync:root`, then `npm run check` before committing.
@@ -36,15 +34,12 @@ public/
 scripts/
   check-site.mjs          HTML, link and privacy guardrails
   sync-root.mjs           Refresh the branch-deployment mirror from public/
-docs/
-  profile-context.md      Public career, capability and project-status baseline
-  ui-audit-2026-07.md     UX, visual and accessibility decision record
-  ui-audit-2026-07-round-2.md
-                           Data-to-decision redesign and release QA record
-  ui-audit-2026-07-round-3.md
-                           Professional positioning, evidence imagery and bilingual QA
-  ui-audit-2026-07-round-4.md
-                           Engine-performance and industrial AI/ML positioning upgrade
+  private-details.mjs     What private contact and pay details look like (rules, no real values)
+  build-cv-pdf.mjs        Downloadable CV PDFs
+  set-emc-session.mjs     Session digest of the invitation page
+tests/
+  browser.mjs             The public pages in Chromium: page view, privacy signals, mobile menu
+  private-details.test.mjs
 .github/workflows/
   quality.yml             Pull-request validation
   static.yml              GitHub Pages deployment
@@ -63,16 +58,19 @@ Then open `http://localhost:8000`.
 ## Validation
 
 ```bash
-npm run check
+npm run check          # site rules; needs only Node
+npm test               # the rules for private details
+npm ci && npx playwright install chromium
+npm run test:browser   # the public pages in a real browser
 ```
 
-The check verifies required metadata, unique HTML IDs, local links and fragments, the P20 mesh header/geometry/resource budget, its static fallback, and a small denylist of sensitive or known-incorrect CV strings.
+The check verifies required metadata, unique HTML IDs, local links and fragments, the P20 mesh header/geometry/resource budget, its static fallback, known-incorrect CV strings, and anything that looks like a phone number, a postcode, a private e-mail address or a sum of pay. The rules describe the shape of private details; never write a real one into this repository.
 
 The interactive P20 propeller is derived from the supplied STL scan. It loads a 690 KiB local quantised mesh only when the viewer approaches the viewport, uses no third-party runtime, and retains a lightweight WebP fallback for browsers without WebGL or JavaScript.
 
 ## Deployment
 
-Pushes to `master` validate the site, upload only `public/`, and deploy through GitHub Pages. The workflow uses current Node 24-compatible official Pages actions.
+Pushes to `master` validate the site, run the browser test, upload only `public/`, and deploy through GitHub Pages. The workflow uses current Node 24-compatible official Pages actions.
 
 A merge is not treated as a release until the public URL passes the browser acceptance checks for the English homepage, Chinese switch, CV route and keyboard navigation.
 
@@ -82,8 +80,10 @@ The validator byte-compares every file under `public/` with its root counterpart
 
 The portfolio includes only public, independently developed or deliberately high-level professional information. It excludes private contact details, compensation, non-public internal organisation details, unpublished employer intellectual property, internal test evidence and private repositories.
 
-Organisation names and the September 2026 role transition are included at the owner’s explicit request. The Siemens Energy start month is June 2024, consistent with the supplied CV and LinkedIn profile.
+## Visitor count
 
-## Private visitor analytics
+The four main pages (home and CV, English and Chinese) send one page view per load to the owner's counter through `assets/js/analytics.js`. There are no cookies, no stored identifiers and no visible counter; Do Not Track and Global Privacy Control are respected. The counter keeps the time, the page, the IP address and the approximate place for 30 days, and after that only totals. `tests/browser.mjs` checks what the pages send.
 
-The optional visitor analytics implementation and deployment plan are in [analytics/README.md](analytics/README.md), with the current [verification record](analytics/VERIFICATION.md). The dedicated Cloudflare backend is deployed with owner-only Access; collection is configured for the four primary public pages. The public website adds no visible analytics UI.
+## Rule for changes
+
+This repository is public. Add only what a visitor of the website needs: no notes, plans or account details.

@@ -34,16 +34,14 @@ jobs:
       - name: Validate public site
         run: |
           node scripts/check-site.mjs
-          node --test analytics/test/*.test.mjs
+          node --test tests/*.test.mjs
 
       - name: Install browser test dependencies
-        working-directory: analytics
         run: |
           npm ci
           npx playwright install --with-deps chromium
 
-      - name: Verify analytics and public pages in Chromium
-        working-directory: analytics
+      - name: Verify the public pages in Chromium
         run: npm run test:browser
 
       - name: Setup Pages

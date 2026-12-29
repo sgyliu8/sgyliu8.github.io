@@ -3,6 +3,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { createHash } from 'node:crypto';
 import { sourceHash as cvPdfSourceHash } from './build-cv-pdf.mjs';
+import { privateDetails } from './private-details.mjs';
 
 const root = path.resolve('public');
 const errors = [];
@@ -31,38 +32,35 @@ try {
 }
 
 const prohibited = [
-  ['private street address', /Crown Mill|LN5\s*7QD/i],
-  ['private UK phone number', /0770\s*653\s*6289|0745\s*327\s*1319/i],
-  ['private Chinese contact number', /00393427676402/i],
-  ['private email address', /arthurliuyang@126\.com/i],
-  ['compensation detail', /65000\s*(?:元|RMB|CNY)|15\s*薪/i],
-  ['incorrect ASME paper number', /GT2024-123937/i],
-  ['incorrect UAV patent number', /CN2058762433?U/i],
-  ['incorrect CEng capitalisation', /CENG/],
-  ['superseded English hero wording', /Turning\s+complex\s+measurements/i],
-  ['superseded Chinese hero wording', /将复杂测量/],
-  ['retired portrait-in-process component', /\bvisual-profile\b/i],
-  ['unapproved AVIC SVG asset', /avic\.svg/i],
-  ['unapproved Siemens Energy SVG asset', /siemens-energy\.svg/i],
-  ['outdated present-tense date label', /2024\s*[—–-]\s*Now/i],
-  ['incorrect power-distribution wording', /workload\s+distribution/i],
-  ['misleading CEng and IMechE credential grouping', /PhD\s*·\s*CEng\s*·\s*IMechE/i],
-  ['retired CEng-through-IMechE label', /CEng\s+through\s+IMechE/i],
-  ['retired IMechE review wording', /IMechE\s+(?:reviewed|professional review)|Professionally reviewed by the Institution of Mechanical Engineers|经\s*(?:英国机械工程师学会（IMechE）|IMechE)\s*专业评审/i],
-  ['Dr and PhD used together in a name line', /Dr\s+Yang\s+Liu\s*,?\s*PhD|Yang\s+Liu\s*,\s*PhD\s*,\s*CEng|刘杨(?:博士)?\s*[，,·]\s*PhD/i],
-  ['retired gas-turbine-only hero label', /Dr\s+Yang\s+Liu\s*·\s*Gas-turbine\s+R&D|刘杨博士\s*·\s*燃气轮机研发/i],
-  ['stale static CV download link', /href=["']\/assets\/Curriculum_Vitae(?:_ZH)?\.pdf["']/i],
-  ['inconsistent Chinese AVIC organisation name', /中国航空工业(?:集团)?（AVIC）/],
-  ['abrupt superseded Step 02/03 explanation', /Step 02 establishes whether the data are fit for purpose|02 asks whether the data are fit for purpose|第\s*02\s*步确认数据是否适用于当前任务/],
-  ['singular systems-architecture wording', /engineering software and system architecture/i],
-  ['incorrect First-Class capitalisation', /First Class Honours/],
-  ['incorrect simulation-product capitalisation', /\bXflow\b|\bXFoil\b/],
-  ['abbreviated journal title', /Proceedings of the IMechE, Part A/],
-  ['abbreviated 2020 paper title', /An Integrated PCA, Artificial Neural Network/],
-  ['outdated Cranfield–AVIC end month', /Sep(?:tember)?\s+2021|2021\s*年\s*9\s*月/],
-  ['imprecise Chinese IMechE registration wording', /经\s*IMechE\s*注册/],
-  ['incomplete systems-architecture metadata', /Engineering software architecture|工程软件架构/],
-  ['incorrect paper-aircraft win count', /Three wins at Cranfield|Three university competition wins|三次在克兰菲尔德夺冠|三次大学纸飞机比赛夺冠/],
+  ...privateDetails,
+  // wording and files that were replaced: none of them may come back
+  /GT2024-123937/i,
+  /CN2058762433?U/i,
+  /CENG/,
+  /Turning\s+complex\s+measurements/i,
+  /将复杂测量/,
+  /\bvisual-profile\b/i,
+  /avic\.svg/i,
+  /siemens-energy\.svg/i,
+  /2024\s*[—–-]\s*Now/i,
+  /workload\s+distribution/i,
+  /PhD\s*·\s*CEng\s*·\s*IMechE/i,
+  /CEng\s+through\s+IMechE/i,
+  /IMechE\s+(?:reviewed|professional review)|Professionally reviewed by the Institution of Mechanical Engineers|经\s*(?:英国机械工程师学会（IMechE）|IMechE)\s*专业评审/i,
+  /Dr\s+Yang\s+Liu\s*,?\s*PhD|Yang\s+Liu\s*,\s*PhD\s*,\s*CEng|刘杨(?:博士)?\s*[，,·]\s*PhD/i,
+  /Dr\s+Yang\s+Liu\s*·\s*Gas-turbine\s+R&D|刘杨博士\s*·\s*燃气轮机研发/i,
+  /href=["']\/assets\/Curriculum_Vitae(?:_ZH)?\.pdf["']/i,
+  /中国航空工业(?:集团)?（AVIC）/,
+  /Step 02 establishes whether the data are fit for purpose|02 asks whether the data are fit for purpose|第\s*02\s*步确认数据是否适用于当前任务/,
+  /engineering software and system architecture/i,
+  /First Class Honours/,
+  /\bXflow\b|\bXFoil\b/,
+  /Proceedings of the IMechE, Part A/,
+  /An Integrated PCA, Artificial Neural Network/,
+  /Sep(?:tember)?\s+2021|2021\s*年\s*9\s*月/,
+  /经\s*IMechE\s*注册/,
+  /Engineering software architecture|工程软件架构/,
+  /Three wins at Cranfield|Three university competition wins|三次在克兰菲尔德夺冠|三次大学纸飞机比赛夺冠/,
 ];
 
 const requiredFiles = [
@@ -373,7 +371,8 @@ for (const retiredAsset of ['assets/img/logos/avic.svg', 'assets/img/logos/sieme
 
 for (const file of textFiles) {
   const content = await readFile(file, 'utf8');
-  for (const [label, pattern] of prohibited) {
+  for (const rule of prohibited) {
+    const [label, pattern] = Array.isArray(rule) ? rule : [`something that was replaced: ${rule}`, rule];
     if (pattern.test(content)) errors.push(`${relative(file)} contains ${label}`);
   }
 }
@@ -659,7 +658,7 @@ for (const [page, expected] of Object.entries(structuredDataRequirements)) {
     errors.push(`${page} JSON-LD must retain its canonical homepage URL`);
   }
   if (/Chief Engineer|总工程师/.test(person.jobTitle || '')) {
-    errors.push(`${page} JSON-LD must not claim an unverified current Chief Engineer title`);
+    errors.push(`${page} JSON-LD jobTitle differs from the expected one`);
   }
 }
 

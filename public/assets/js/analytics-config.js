@@ -1,2 +1,2 @@
-// Public collection endpoint; all statistics are served by the separate authenticated admin.
+// Address that receives the page views.
 window.YL_ANALYTICS = Object.freeze({ enabled: true, endpoint: 'https://yang-portfolio-events.sgyliu.workers.dev/collect' });
