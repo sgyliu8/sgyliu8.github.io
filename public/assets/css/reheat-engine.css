@@ -1,15 +1,20 @@
-/* The reheat engine in the Cranfield card. The card has the colour of the stage, so the engine stands in the card itself. */
+/* The reheat engine: one dark stage in the Cranfield card, and the door to it in the Expertise card. */
 
+/* The 3D view reads these from the root: its ground, and the paper and ink of its © line. */
 :root {
-  --stage: #f5f7f9;      /* the 3D view reads this one */
+  --stage: #1d1d1f;
+  --paper: #1d1d1f;
+  --soft: #a1a1a6;
+}
+
+body {
+  --paper: #fff;
 }
 
 .engine-card {
-  --flame: #c2570c;
-  --pad: clamp(28px, 4.4vw, 56px);
-  --columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  --column-gap: clamp(28px, 5vw, 64px);
-  --chart: 128px;
+  --flame: #e0670f;
+  --pad: clamp(24px, 4.4vw, 56px);
+  --columns: minmax(0, 1.25fr) minmax(0, 1fr);
   display: block;
   padding: 0;
   overflow: hidden;
@@ -17,12 +22,11 @@
 }
 
 .engine-head,
-.engine-intro,
 .engine-tell,
 .engine-foot {
   display: grid;
   grid-template-columns: var(--columns);
-  gap: 20px var(--column-gap);
+  gap: 20px clamp(28px, 5vw, 64px);
   padding: var(--pad) var(--pad) 0;
 }
 
@@ -30,50 +34,14 @@
   margin-top: 0;
 }
 
-.engine-intro {
-  align-items: end;
-  padding-top: clamp(28px, 4vw, 48px);
+.engine-card .work-body > p:not(.work-kicker),
+.engine-card .more-body p,
+.engine-tell p {
+  color: #d2d2d7;
 }
 
-.engine-intro h4 {
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.engine-intro p {
-  max-width: 56ch;
-  margin-top: 6px;
-  color: #424245;
-  font-size: 15px;
-}
-
-.engine-poses {
-  display: inline-flex;
-  justify-self: end;
-  gap: 2px;
-  padding: 3px;
-  background: #e6e9ed;
-  border-radius: 999px;
-}
-
-.engine-poses button,
-.engine-tools button {
-  min-height: 40px;
-  padding: 0 16px;
-  color: var(--ink);
-  background: transparent;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  font: inherit;
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-.engine-poses button[aria-pressed="true"] {
-  background: var(--paper);
-  font-weight: 600;
+.engine-card :is(.work-meta time, .work-kicker) {
+  color: var(--on-dark-muted);
 }
 
 /* ---- the stage ---- */
@@ -83,8 +51,8 @@
   aspect-ratio: 2.05;
   margin: 12px calc(var(--pad) - 20px) 0;      /* so that the © line in the picture stands under the text */
   overflow: hidden;
-  background: var(--stage);
   border-radius: var(--radius-l);
+  scroll-margin-top: calc(var(--nav-h) + 8px);
 }
 
 .engine-poster img,
@@ -109,6 +77,10 @@
   transition: opacity 400ms ease;
 }
 
+.engine-canvas canvas:focus-visible {
+  outline-color: var(--link-dark);
+}
+
 .engine-card[data-state="live"] .engine-canvas canvas {
   opacity: 1;
 }
@@ -121,8 +93,8 @@
   position: absolute;
   z-index: 2;
   padding: 5px 11px;
-  color: #fff;
-  background: rgba(29, 29, 31, 0.88);
+  color: var(--ink);
+  background: rgba(245, 245, 247, 0.94);
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
@@ -136,12 +108,12 @@
   position: absolute;
   bottom: 16px;
   left: 20px;
-  color: var(--graphite);
+  color: var(--on-dark-muted);
   font-size: 13px;
 }
 
 .engine-ask {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 18px;
   color: #fff;
   background: var(--button);
@@ -154,24 +126,28 @@
 
 .engine-tools {
   position: absolute;
-  right: 20px;
+  right: 12px;
   bottom: 12px;
   display: flex;
-  padding: 3px;
-  background: rgba(230, 233, 237, 0.86);
+  background: rgba(29, 29, 31, 0.78);
   border-radius: 999px;
 }
 
 .engine-tools button {
   display: grid;
   place-items: center;
-  width: 40px;
+  width: 44px;
+  min-height: 44px;
   padding: 0;
+  color: var(--on-dark);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
 }
 
-.engine-poses button:hover,
 .engine-tools button:hover {
-  background: rgba(255, 255, 255, 0.7);
+  background: #424245;
 }
 
 .engine-tools svg {
@@ -189,157 +165,158 @@
   display: none;
 }
 
-/* What does nothing yet is not offered. */
-.engine-card:not([data-state="live"]) :is(.engine-tools, .engine-poses),
-.engine-card:not([data-numbers]) .engine-switch {
-  visibility: hidden;
+/* ---- topics ---- */
+
+.engine-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-:root:not(.js) :is(.engine-tools, .engine-poses, .engine-switch),
-.engine-card[data-state="none"] :is(.engine-tools, .engine-poses),
-.engine-card[data-state="none"]:not([data-numbers]) .engine-switch {
-  display: none;
+.engine-card > .engine-pills {
+  padding: 20px var(--pad) 0;
 }
 
-.engine-card:not([data-numbers]) .engine-path button {
-  pointer-events: none;
-}
-
-/* ---- the gas path: one column for each part, the gas temperature drawn across them ---- */
-
-.engine-path {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  margin: 12px calc(var(--pad) - 12px) 0;
-}
-
-.engine-path svg {
-  position: absolute;
-  inset: 10px 0 auto;
-  z-index: 1;
-  width: 100%;
-  height: var(--chart);
-  overflow: visible;
-  pointer-events: none;
-}
-
-.engine-path path {
-  vector-effect: non-scaling-stroke;
-}
-
-.engine-path button {
-  position: relative;
-  padding: calc(var(--chart) + 20px) 12px 14px;
-  color: var(--ink);
-  background: transparent;
+.engine-pills > *,
+.engine-choice button,
+.engine-next {
+  min-height: 44px;
+  padding: 10px 20px;
+  color: var(--on-dark);
+  background: #323236;
   border: 0;
-  border-radius: var(--radius-m);
+  border-radius: 999px;
   cursor: pointer;
   font: inherit;
-  line-height: 1.3;
-  text-align: left;
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
   transition: background-color 160ms ease;
 }
 
-.engine-path button:hover {
-  background: rgba(255, 255, 255, 0.6);
+.engine-pills > :hover,
+.engine-next:hover {
+  background: #48484a;
 }
 
-.engine-path button[aria-pressed="true"] {
-  background: var(--paper);
+.engine-pills > [aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--on-dark);
 }
 
-/* Where the gas leaves the part: the number below belongs to this point. */
-.engine-path i {
-  position: absolute;
-  top: calc(10px + var(--y) * var(--chart));
-  left: var(--x);
-  z-index: 2;
-  width: 9px;
-  height: 9px;
-  background: var(--stage);
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+.engine-card :is(button, input, a):focus-visible,
+.engine-door a:focus-visible {
+  outline: 3px solid var(--link-dark);
+  outline-offset: 3px;
 }
 
-.engine-path button[aria-pressed="true"] i {
-  background: var(--link);
-  border-color: var(--link);
+/* ---- what is shown, and what the visitor can change ---- */
+
+.engine-tell {
+  align-items: center;
+  min-height: 132px;
+  padding-top: 28px;
 }
 
-.engine-part-long,
-.engine-part-short {
-  display: block;
-  color: var(--graphite);
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.engine-part-short {
-  display: none;
-}
-
-.engine-path button[aria-pressed="true"] .engine-part-long,
-.engine-path button[aria-pressed="true"] .engine-part-short {
-  color: var(--link);
-}
-
-.engine-part-heat {
-  display: block;
-  white-space: nowrap;
-  margin-top: 2px;
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-}
-
-.engine-part-heat b {
-  font-size: 21px;
+.engine-tell h4 {
+  color: var(--on-dark);
+  font-size: clamp(21px, 2.2vw, 26px);
   font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.02em;
 }
 
-/* ---- words, switch, links, rights ---- */
-
-.engine-tell {
-  padding-top: 24px;
-}
-
-.engine-tell strong {
-  display: block;
-  font-size: 17px;
-  font-weight: 600;
-}
-
 .engine-tell p {
-  min-height: 4.5em;
-  margin-top: 4px;
-  color: #424245;
-  font-size: 15px;
+  max-width: 56ch;
+  min-height: 3.1em;
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.engine-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* All controls lie in the same place; that of the scene shows. */
+.engine-controls > div {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  visibility: hidden;
+}
+
+.engine-card[data-scene="look"] [data-for="look"],
+.engine-card[data-scene="cycle"] [data-for="cycle"],
+.engine-card[data-scene="load"] [data-for="load"],
+.engine-card[data-scene="cooling"] [data-for="cooling"],
+.engine-card[data-scene="worn"] [data-for="worn"] {
+  visibility: visible;
+}
+
+.engine-choice {
+  display: flex;
+  padding: 3px;
+  background: #323236;
+  border-radius: 999px;
+}
+
+.engine-choice button {
+  padding-inline: 16px;
+  background: transparent;
+}
+
+.engine-choice button:hover {
+  background: #424245;
+}
+
+.engine-choice button[aria-pressed="true"] {
+  background: #636366;
+}
+
+.engine-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.engine-next svg {
+  width: 8px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .engine-switch {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-height: 32px;
-  margin: -4px 0 0;
+  gap: 14px;
+  min-height: 44px;
   padding: 0;
-  color: var(--ink);
+  color: var(--on-dark);
   background: transparent;
   border: 0;
+  border-radius: 999px;
   cursor: pointer;
   font: inherit;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
 }
 
 .engine-switch span {
   position: relative;
-  width: 46px;
-  height: 28px;
-  background: #86868b;
+  width: 58px;
+  height: 34px;
+  background: #636366;
   border-radius: 999px;
   transition: background-color 200ms ease;
 }
@@ -348,8 +325,8 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   background: #fff;
   border-radius: 50%;
   content: "";
@@ -360,13 +337,92 @@
   background: var(--flame);
 }
 
-.engine-switch[aria-checked="true"] span::after {
-  transform: translateX(18px);
+.engine-switch[data-engine-cooling][aria-checked="true"] span {
+  background: #0a84ff;
 }
+
+.engine-switch[aria-checked="true"] span::after {
+  transform: translateX(24px);
+}
+
+.engine-load {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: min(100%, 420px);
+  color: var(--on-dark);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.engine-load output {
+  font-variant-numeric: tabular-nums;
+}
+
+.engine-load input {
+  --at: 100%;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.engine-load input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(90deg, var(--flame) var(--at), #48484a var(--at));
+  border-radius: 999px;
+}
+
+.engine-load input::-webkit-slider-thumb {
+  width: 30px;
+  height: 30px;
+  margin-top: -12px;
+  background: #fff;
+  border-radius: 50%;
+  appearance: none;
+}
+
+.engine-load input::-moz-range-track {
+  height: 6px;
+  background: #48484a;
+  border-radius: 999px;
+}
+
+.engine-load input::-moz-range-progress {
+  height: 6px;
+  background: var(--flame);
+  border-radius: 999px;
+}
+
+.engine-load input::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border: 0;
+  border-radius: 50%;
+}
+
+/* What does nothing yet is not offered. */
+.engine-card:not([data-state="live"]) :is(.engine-tools, .engine-pills, .engine-controls) {
+  visibility: hidden;
+}
+
+.engine-card:not([data-state="live"]) .engine-controls > div {
+  visibility: hidden;
+}
+
+:root:not(.js) .engine-card :is(.engine-tools, .engine-pills, .engine-controls),
+.engine-card[data-state="none"] :is(.engine-tools, .engine-pills, .engine-controls) {
+  display: none;
+}
+
+/* ---- links and rights ---- */
 
 .engine-foot {
   align-items: start;
-  padding-block: 24px clamp(28px, 4vw, 48px);
+  padding-block: 32px clamp(28px, 4vw, 48px);
 }
 
 .engine-actions {
@@ -377,18 +433,79 @@
 }
 
 .engine-rights {
-  color: var(--graphite);
+  color: var(--on-dark-muted);
   font-size: 13px;
   line-height: 1.55;
 }
 
-.engine-rights a {
+.engine-card .engine-rights a {
+  color: inherit;
+  text-decoration: underline;
   white-space: nowrap;
 }
 
 .engine-rights strong {
-  color: var(--ink);
+  color: #d2d2d7;
   font-weight: 600;
+}
+
+/* ---- the door in the Expertise card ---- */
+
+.expertise-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.expertise-card {
+  grid-column: span 2;
+}
+
+.expertise-card:nth-last-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.expertise-card.engine-door {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  grid-column: 1 / -1;
+  grid-row: auto;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  background: var(--stage);
+}
+
+.engine-door > div {
+  z-index: 1;
+  grid-area: 1 / 1;
+  padding: clamp(28px, 4.4vw, 56px);
+  padding-right: 0;
+}
+
+.engine-door > picture {
+  grid-area: 1 / 2;
+}
+
+.engine-door img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.engine-door h3 {
+  font-size: clamp(28px, 3vw, 38px);
+  text-wrap: balance;
+}
+
+.engine-door p {
+  text-wrap: pretty;
+}
+
+.engine-door .engine-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 300px;
+  margin-top: 24px;
+  text-align: center;
 }
 
 /* The second Cranfield project now has the full width to itself. */
@@ -405,10 +522,14 @@
   line-height: 1.6;
 }
 
-.expertise-featured .chevron-link {
-  color: var(--link-dark);
-  align-self: flex-start;
-  margin-top: 18px;
+@media (max-width: 1020px) {
+  .expertise-card {
+    grid-column: span 3;
+  }
+
+  .expertise-card:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 820px) {
@@ -416,12 +537,29 @@
     --columns: minmax(0, 1fr);
   }
 
-  .work-split .work-body {
+  .engine-controls > div {
+    justify-content: flex-start;
+  }
+
+  .engine-load {
+    width: 100%;
+  }
+
+  .expertise-card.engine-door {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .engine-poses {
-    justify-self: start;
+  .engine-door > picture {
+    grid-area: auto;
+  }
+
+  .engine-door > div {
+    grid-area: auto;
+    padding: 12px clamp(24px, 4.4vw, 56px) clamp(28px, 4.4vw, 56px);
+  }
+
+  .work-split .work-body {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .work-split .work-body > div + div {
@@ -429,83 +567,57 @@
   }
 }
 
-@media (max-width: 640px) {
-  .engine-card {
-    --chart: 92px;
+@media (max-width: 760px) {
+  .expertise-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .expertise-grid > .expertise-card {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
   .engine-stage {
     aspect-ratio: 1.12;
     margin-inline: 8px;
     border-radius: var(--radius-m);
   }
 
-  .engine-status,
-  .engine-ask {
-    left: 12px;
+  .engine-tell p {
+    min-height: 4.7em;
   }
 
-  .engine-tools {
-    right: 8px;
-    bottom: 8px;
+  .engine-door img {
+    aspect-ratio: 1.35;
+    object-fit: cover;
+    object-position: top;      /* keeps the © line */
   }
 
-  .engine-tools button,
-  .engine-poses button {
-    min-height: 44px;
+  .engine-tell h4 {
+    font-size: 20px;
   }
 
-  .engine-tools button {
-    width: 44px;
+  .engine-pills > *,
+  .engine-choice button {
+    padding-inline: 15px;
+    font-size: 15px;
   }
 
-  .engine-path i {
-    width: 7px;
-    height: 7px;
-  }
-
-  .engine-path {
-    margin-inline: 8px;
-  }
-
-  .engine-path button {
-    padding: calc(var(--chart) + 16px) 2px 10px;
-    text-align: center;
-  }
-
-  .engine-part-short {
-    display: block;
-    font-size: 12px;
-  }
-
-  .engine-part-long {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .engine-part-heat {
-    font-size: 10px;
-  }
-
-  .engine-part-heat b {
-    font-size: 14px;
+  [data-for="worn"] .engine-choice button {
+    padding-inline: 9px;
   }
 }
 
 @media (max-width: 374px) {
-  .engine-poses button {
-    padding: 0 12px;
+  .engine-tell p {
+    min-height: 6.2em;
   }
 
-  .engine-part-short {
-    font-size: 11px;
-  }
-
-  .engine-part-heat span {
-    display: block;
+  .engine-choice button,
+  [data-for="worn"] .engine-choice button {
+    padding-inline: 6px;
+    font-size: 13px;
   }
 }
 
@@ -516,9 +628,7 @@
 }
 
 @media print {
-  .engine-tools,
-  .engine-poses,
-  .engine-switch {
+  .engine-card :is(.engine-tools, .engine-pills, .engine-controls) {
     display: none;
   }
 }
