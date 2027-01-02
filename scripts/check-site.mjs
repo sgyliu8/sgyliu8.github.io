@@ -72,6 +72,11 @@ const requiredFiles = [
   'assets/css/site.css',
   'assets/js/site.js',
   'assets/js/propeller-viewer.js',
+  'assets/js/reheat-engine.js',
+  'assets/css/reheat-engine.css',
+  'assets/img/engineering/reheat-engine-1108.webp',
+  'assets/img/engineering/reheat-engine-1994.webp',
+  'assets/img/engineering/reheat-engine-phone-1002.webp',
   'assets/fonts/inter/index.css',
   'assets/fonts/inter/LICENSE',
   'assets/fonts/inter/files/inter-latin-wght-normal.woff2',
@@ -818,6 +823,14 @@ const homepageStructure = {
   },
 };
 
+for (const name of ['1108', '1994', 'phone-1002']) {
+  const picture = `assets/img/engineering/reheat-engine-${name}.webp`;
+  const data = await readFile(path.join(root, picture)).catch(() => Buffer.alloc(0));
+  if (!data.includes('刘杨 Yang Liu') || !data.includes('All rights reserved')) {
+    errors.push(`${picture} has lost the copyright notice in its metadata`);
+  }
+}
+
 for (const page of homePages) {
   const html = pageHtml.get(page) || '';
   const structure = homepageStructure[page];
@@ -832,6 +845,17 @@ for (const page of homePages) {
   const expertiseCards = [...expertise.matchAll(/<article\b(?=[^>]*\bclass=["'][^"']*\bexpertise-card\b[^"']*["'])[^>]*>[\s\S]*?<\/article>/gi)]
     .map((match) => match[0]);
 
+  // The engine is not open source: its copyright line, its terms and the marks in its pictures have to stay.
+  const engineCard = work.match(/<article\b[^>]*\bid=["']reheat-research["'][\s\S]*?<\/article>/i)?.[0] || '';
+  if (!/©\s*2026–2027\s/.test(engineCard) || !/刘杨/.test(engineCard) || !/Yang Liu/.test(engineCard)
+    || !/All rights reserved|保留所有权利/.test(engineCard)
+    || !engineCard.includes('https://github.com/sgyliu8/sgyliu8/blob/main/LICENSE.md')) {
+    errors.push(`${page} reheat engine must show its copyright line and link its terms of use`);
+  }
+  if (!/"copyrightNotice":\s*"© 2026–2027 刘杨 Yang Liu\. All rights reserved\."/.test(html)) {
+    errors.push(`${page} structured data must carry the copyright notice of the reheat engine`);
+  }
+
   if (sectionLabelCount !== 9) {
     errors.push(`${page} must expose exactly nine unnumbered main-section labels, including the engineering lab and framework`);
   }
@@ -844,6 +868,14 @@ for (const page of homePages) {
   if (!expertiseCards[0] || !hasClass(expertiseCards[0], 'expertise-featured')
     || !includesNormalisedPhrase(normaliseVisibleText(expertiseCards[0]), structure.expertiseTitle)) {
     errors.push(`${page} first Expertise card must be the featured engine-performance capability`);
+  }
+  // The topics of this card open their scenes in the 3D engine. The homepage shows the engine itself, no charts.
+  const topics = ['cycle', 'load', 'cooling', 'worn'];
+  if (topics.some((topic) => !expertiseCards[0]?.includes(`href="#engine-3d" data-engine-go="${topic}"`) || !engineCard.includes(`data-engine-scene="${topic}"`))) {
+    errors.push(`${page} engine-performance topics must lead to their scenes in the 3D engine`);
+  }
+  if (!/not a real one|不是真实机型/.test(engineCard) || !/no employer data|不含雇主数据/.test(engineCard)) {
+    errors.push(`${page} reheat engine must say that it is a textbook engine and holds no employer data`);
   }
   if (countClass(expertise, 'leadership-band') !== 1 || countClass(expertise, 'leadership-strip') !== 0) {
     errors.push(`${page} Expertise must use one structured leadership band and no legacy leadership strip`);
