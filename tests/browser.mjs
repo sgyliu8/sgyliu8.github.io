@@ -108,5 +108,17 @@ try{
  await e.locator('[data-engine-play]').click();assert.equal(await e.locator('[data-engine-play]').getAttribute('aria-label'),'Start the movement');
  await engine.ctx.close();
  assert.deepEqual(errors,[]);results.push('Reheat engine: picture, numbers and rights without the 3D page; parts, poses, second flame, pause and keyboard with it');
+ // The engine-performance card: one question at a time, by click or arrow key, without a script.
+ const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),q=await plain.newPage();
+ await plain.route('https://sgyliu8.github.io/**',async route=>{const url=new URL(route.request().url()),target=path.join(root,'public',url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname);
+   try{await route.fulfill({contentType:mime[path.extname(target)]||'application/octet-stream',body:await readFile(target)});}catch{await route.fulfill({status:404,body:''});}});
+ for(const url of ['/','/zh/']){
+   await q.goto('https://sgyliu8.github.io'+url);const shown=q.locator('.perf-item:visible'),link=()=>shown.locator('.chevron-link').getAttribute('href');
+   assert.equal(await shown.count(),1);assert.match(await link(),/&of=compare$/);
+   await q.locator('label[for="perf-load"]').click();assert.equal(await shown.count(),1);assert.match(await link(),/&of=loading$/);
+   await q.keyboard.press('ArrowRight');assert.match(await link(),/&of=diagnose$/);
+   await q.keyboard.press('ArrowRight');await q.keyboard.press('ArrowRight');assert.match(await link(),/&of=compare$/);
+ }
+ await plain.close();results.push('Engine performance: one question at a time by click and arrow keys, without a script, in both languages');
  console.log(JSON.stringify({passed:true,results},null,2));
 }finally{await browser.close();}

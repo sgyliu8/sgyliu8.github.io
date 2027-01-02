@@ -74,6 +74,7 @@ const requiredFiles = [
   'assets/js/propeller-viewer.js',
   'assets/js/reheat-engine.js',
   'assets/css/reheat-engine.css',
+  'assets/css/performance.css',
   'assets/img/engineering/reheat-engine-1108.webp',
   'assets/img/engineering/reheat-engine-1994.webp',
   'assets/img/engineering/reheat-engine-phone-1002.webp',
@@ -868,6 +869,17 @@ for (const page of homePages) {
   if (!expertiseCards[0] || !hasClass(expertiseCards[0], 'expertise-featured')
     || !includesNormalisedPhrase(normaliseVisibleText(expertiseCards[0]), structure.expertiseTitle)) {
     errors.push(`${page} first Expertise card must be the featured engine-performance capability`);
+  }
+  // Six questions, one shown at a time. Each leads to the matching view of the engine page, in the language of this page.
+  const performance = expertiseCards[0] || '';
+  const views = ['compare', 'grid', 'simulate', 'loading', 'diagnose', 'damage'];
+  if ((performance.match(/<input type="radio" name="perf"/g) || []).length !== views.length || countClass(performance, 'perf-item') !== views.length
+    || views.some((view) => !performance.includes(`/sgyliu8/#lang=${page.includes('zh') ? 'zh' : 'en'}&amp;of=${view}"`))) {
+    errors.push(`${page} engine-performance card must offer its six questions and link each to the engine page`);
+  }
+  if (!/©\s*2026–2027\s/.test(performance) || !/All rights reserved|保留所有权利/.test(performance) || !performance.includes('https://github.com/sgyliu8/sgyliu8/blob/main/LICENSE.md')
+    || !/not real engines or employer data|不是真实机型，也不含雇主数据/.test(performance)) {
+    errors.push(`${page} engine-performance card must say what its numbers are and show its copyright line`);
   }
   if (countClass(expertise, 'leadership-band') !== 1 || countClass(expertise, 'leadership-strip') !== 0) {
     errors.push(`${page} Expertise must use one structured leadership band and no legacy leadership strip`);
