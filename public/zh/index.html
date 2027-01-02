@@ -16,6 +16,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/fonts/inter/index.css">
   <link rel="stylesheet" href="/assets/css/home.css?v=20261206b">
+  <link rel="stylesheet" href="/assets/css/reheat-engine.css?v=20270102a">
   <link rel="stylesheet" href="/assets/fonts/noto-sans-sc/index.css">
 
   <meta property="og:type" content="profile">
@@ -78,6 +79,32 @@
       "工程软件与系统架构",
       "技术领导力与科研成果转化"
     ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "3DModel",
+    "name": "烧两次燃料的燃气轮机",
+    "url": "https://sgyliu8.github.io/sgyliu8/#lang=zh",
+    "encodingFormat": "model/gltf-binary",
+    "image": "https://sgyliu8.github.io/assets/img/engineering/reheat-engine-1994.webp",
+    "creator": {
+      "@type": "Person",
+      "name": "Yang Liu",
+      "alternateName": "刘杨",
+      "url": "https://sgyliu8.github.io/"
+    },
+    "copyrightHolder": {
+      "@type": "Person",
+      "name": "Yang Liu",
+      "alternateName": "刘杨"
+    },
+    "copyrightYear": 2026,
+    "copyrightNotice": "© 2026–2027 刘杨 Yang Liu. All rights reserved.",
+    "creditText": "刘杨 Yang Liu",
+    "license": "https://github.com/sgyliu8/sgyliu8/blob/main/LICENSE.md",
+    "acquireLicensePage": "https://sgyliu8.github.io/zh/#contact"
   }
   </script>
 </head>
@@ -195,6 +222,7 @@
             <h3>燃气轮机整机性能与热力学</h3>
             <p class="expertise-line">热力循环、部件匹配与可运行性，从部件到整机。</p>
             <details class="more"><summary><span class="more-text">详情</span><span class="sr-only">：燃气轮机整机性能与热力学</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body"><p>热力循环、部件匹配、设计点与非设计点性能、控制耦合及可运行性。将部件行为与整机层面的工程判断联系起来。</p></div></details>
+            <a class="chevron-link" href="#reheat-research">看三维再热燃气轮机 <svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg></a>
           </article>
           <article class="expertise-card">
             <h3>工业 AI 与计算机视觉</h3>
@@ -295,8 +323,8 @@
             </figure>
           </article>
 
-          <div class="work-pair">
-            <article class="work-card work-card-text" id="reheat-research">
+          <article class="work-card engine-card" id="reheat-research">
+            <div class="engine-head">
               <div class="work-body">
                 <div class="work-meta">
                   <strong class="work-org">克兰菲尔德大学</strong>
@@ -304,6 +332,8 @@
                 </div>
                 <p class="work-kicker">博士课题：燃气轮机热力学</p>
                 <h3>再热与顺序燃烧燃气轮机整机性能</h3>
+              </div>
+              <div class="work-body">
                 <p>面向采用顺序燃烧室的工业燃气轮机，建立非设计工况性能与控制方法。</p>
                 <details class="more"><summary><span class="more-text">详情</span><span class="sr-only">：再热燃气轮机研究</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body"><p>涵盖循环架构、部分负荷控制、部件相互作用及环境条件影响。</p></div></details>
                 <div class="work-links">
@@ -311,23 +341,89 @@
                   <a href="https://doi.org/10.1115/GT2024-124937" rel="noreferrer">ASME 论文，2024 <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
-            </article>
+            </div>
 
-            <article class="work-card work-card-text">
-              <div class="work-body">
+            <div class="engine-intro">
+              <div>
+                <h4>烧两次燃料的燃气轮机</h4>
+                <p>博士课题之后，我在 2026 年做了这台三维模型，用来讲清楚它怎样工作。转一转，点一个部件，或者熄掉第二把火。</p>
+              </div>
+              <div class="engine-poses" role="group" aria-label="显示方式">
+                <button type="button" data-engine-pose="closed" aria-pressed="false">闭合</button>
+                <button type="button" data-engine-pose="cut" aria-pressed="true">剖开</button>
+                <button type="button" data-engine-pose="apart" aria-pressed="false">拆开</button>
+              </div>
+            </div>
+
+            <div class="engine-stage" data-engine-stage>
+              <picture class="engine-poster">
+                <source media="(max-width: 640px)" type="image/webp" srcset="/assets/img/engineering/reheat-engine-phone-1002.webp">
+                <img src="/assets/img/engineering/reheat-engine-1108.webp" srcset="/assets/img/engineering/reheat-engine-1108.webp 1108w, /assets/img/engineering/reheat-engine-1994.webp 1994w" sizes="(max-width: 1260px) 88vw, 1108px" width="1108" height="540" alt="剖开的再热燃气轮机三维模型：压气机、主燃烧室、高压涡轮、再热燃烧室和低压涡轮在同一根轴上。模型作者：刘杨。" loading="lazy" decoding="async">
+              </picture>
+              <div class="engine-canvas" data-engine-canvas></div>
+              <div class="engine-tip" data-engine-tip aria-hidden="true" hidden></div>
+              <p class="engine-status" data-engine-status role="status"></p>
+              <button type="button" class="engine-ask" data-engine-ask hidden>加载三维模型（1 MB）</button>
+              <div class="engine-tools" role="group" aria-label="三维视图">
+                <button type="button" data-engine-play data-playing="true" aria-label="停止转动"><svg class="engine-icon-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 4v10M11.5 4v10"/></svg><svg class="engine-icon-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4l8 5-8 5z"/></svg></button>
+                <button type="button" data-engine-out aria-label="缩小"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10"/></svg></button>
+                <button type="button" data-engine-home aria-label="回到初始视角"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.2 6.5A5.6 5.6 0 1 1 3.4 9M4 3v3.7h3.7"/></svg></button>
+                <button type="button" data-engine-in aria-label="放大"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M9 4v10"/></svg></button>
+              </div>
+            </div>
+
+            <div class="engine-path" role="group" aria-label="燃气轮机的部件，以及气流离开每个部件时的温度">
+              <svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
+                <linearGradient id="engine-gas" data-engine-gas gradientUnits="userSpaceOnUse" x1="0" x2="600" y1="0" y2="0"><stop offset="0" stop-color="rgb(47,111,179)"/><stop offset="0.042" stop-color="rgb(47,111,179)"/><stop offset="0.083" stop-color="rgb(47,111,179)"/><stop offset="0.125" stop-color="rgb(47,111,179)"/><stop offset="0.167" stop-color="rgb(47,111,179)"/><stop offset="0.208" stop-color="rgb(56,111,177)"/><stop offset="0.25" stop-color="rgb(73,110,172)"/><stop offset="0.292" stop-color="rgb(101,108,165)"/><stop offset="0.333" stop-color="rgb(138,106,156)"/><stop offset="0.375" stop-color="rgb(149,103,139)"/><stop offset="0.417" stop-color="rgb(191,90,72)"/><stop offset="0.458" stop-color="rgb(225,122,13)"/><stop offset="0.5" stop-color="rgb(232,138,0)"/><stop offset="0.542" stop-color="rgb(228,129,8)"/><stop offset="0.583" stop-color="rgb(217,104,28)"/><stop offset="0.625" stop-color="rgb(209,85,43)"/><stop offset="0.667" stop-color="rgb(209,85,43)"/><stop offset="0.708" stop-color="rgb(212,93,37)"/><stop offset="0.75" stop-color="rgb(221,114,20)"/><stop offset="0.792" stop-color="rgb(230,133,4)"/><stop offset="0.833" stop-color="rgb(232,138,0)"/><stop offset="0.875" stop-color="rgb(213,95,35)"/><stop offset="0.917" stop-color="rgb(184,92,83)"/><stop offset="0.958" stop-color="rgb(152,102,133)"/><stop offset="1" stop-color="rgb(135,106,157)"/></linearGradient>
+                <path data-engine-area fill="url(#engine-gas)" fill-opacity="0.2" d="M0 100L0 95.0L10 95.0L20 95.0L30 95.0L40 95.0L50 95.0L60 95.0L70 95.0L80 95.0L90 95.0L100 95.0L110 94.1L120 92.3L130 90.1L140 87.4L150 83.8L160 79.5L170 74.8L180 68.5L190 61.4L200 55.7L210 55.7L220 53.3L230 47.9L240 40.5L250 32.1L260 23.7L270 16.3L280 10.9L290 8.5L300 8.5L310 8.5L320 9.8L330 12.7L340 15.5L350 18.4L360 21.3L370 23.9L380 23.9L390 23.9L400 23.9L410 23.7L420 22.6L430 20.7L440 18.2L450 15.6L460 13.0L470 10.8L480 9.2L490 8.5L500 8.5L510 12.5L520 18.2L530 23.8L540 29.5L550 35.2L560 40.8L570 46.5L580 52.2L590 57.1L600 57.1L600 100Z"/>
+                <path data-engine-line fill="none" stroke="url(#engine-gas)" stroke-width="3" stroke-linejoin="round" d="M0 95.0L10 95.0L20 95.0L30 95.0L40 95.0L50 95.0L60 95.0L70 95.0L80 95.0L90 95.0L100 95.0L110 94.1L120 92.3L130 90.1L140 87.4L150 83.8L160 79.5L170 74.8L180 68.5L190 61.4L200 55.7L210 55.7L220 53.3L230 47.9L240 40.5L250 32.1L260 23.7L270 16.3L280 10.9L290 8.5L300 8.5L310 8.5L320 9.8L330 12.7L340 15.5L350 18.4L360 21.3L370 23.9L380 23.9L390 23.9L400 23.9L410 23.7L420 22.6L430 20.7L440 18.2L450 15.6L460 13.0L470 10.8L480 9.2L490 8.5L500 8.5L510 12.5L520 18.2L530 23.8L540 29.5L550 35.2L560 40.8L570 46.5L580 52.2L590 57.1L600 57.1"/>
+              </svg>
+              <button type="button" data-engine-part="inlet" aria-pressed="false"><i style="--x:100%;--y:0.95" aria-hidden="true"></i><span class="engine-part-long">进气</span><span class="engine-part-short" aria-hidden="true">进气</span><span class="engine-part-heat"><b>15</b><span> °C</span></span></button>
+              <button type="button" data-engine-part="compressor" aria-pressed="false"><i style="--x:97%;--y:0.557" aria-hidden="true"></i><span class="engine-part-long">压气机</span><span class="engine-part-short" aria-hidden="true">压气机</span><span class="engine-part-heat"><b>575</b><span> °C</span></span></button>
+              <button type="button" data-engine-part="burner1" aria-pressed="false"><i style="--x:93%;--y:0.085" aria-hidden="true"></i><span class="engine-part-long">主燃烧室</span><span class="engine-part-short" aria-hidden="true">主燃烧</span><span class="engine-part-heat"><b>1250</b><span> °C</span></span></button>
+              <button type="button" data-engine-part="hp" aria-pressed="false"><i style="--x:77%;--y:0.239" aria-hidden="true"></i><span class="engine-part-long">高压涡轮</span><span class="engine-part-short" aria-hidden="true">高压涡轮</span><span class="engine-part-heat"><b>1030</b><span> °C</span></span></button>
+              <button type="button" data-engine-part="burner2" aria-pressed="false"><i style="--x:94%;--y:0.085" aria-hidden="true"></i><span class="engine-part-long">再热燃烧室</span><span class="engine-part-short" aria-hidden="true">再热燃烧</span><span class="engine-part-heat"><b>1250</b><span> °C</span></span></button>
+              <button type="button" data-engine-part="lp" aria-pressed="false"><i style="--x:99%;--y:0.572" aria-hidden="true"></i><span class="engine-part-long">低压涡轮</span><span class="engine-part-short" aria-hidden="true">低压涡轮</span><span class="engine-part-heat"><b>555</b><span> °C</span></span></button>
+            </div>
+
+            <div class="engine-tell">
+              <div aria-live="polite">
+                <strong data-engine-name data-home="从进气到排气">从进气到排气</strong>
+                <p data-engine-note>曲线是气流温度沿燃气轮机的变化，每把火对应一个高峰。圆点是气流离开部件的位置，下面是那里的温度。点一个部件，镜头就会过去。</p>
+              </div>
+              <div>
+                <button type="button" class="engine-switch" role="switch" aria-checked="true" data-engine-flame><span aria-hidden="true"></span>第二把火</button>
+                <p data-engine-result>第二把火让每公斤空气多做 31% 的功，代价是效率低 0.6 个百分点。</p>
+              </div>
+            </div>
+
+            <div class="engine-foot">
+              <div class="engine-actions">
+                <a class="button" href="https://sgyliu8.github.io/sgyliu8/#lang=zh" data-engine-full>打开完整模型</a>
+                <a class="chevron-link" href="https://sgyliu8.github.io/sgyliu8/simulator.html#lang=zh">运行 YL 模拟软件 <svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg></a>
+              </div>
+              <p class="engine-rights"><strong>© 2026–2027 刘杨 Yang Liu。保留所有权利。</strong>包括三维模型、图片和计算。<a href="https://github.com/sgyliu8/sgyliu8/blob/main/LICENSE.md#使用条款" rel="noreferrer">使用条款</a><br>教科书式的燃气轮机，不是真实机型；数值来自简单的设计点循环。</p>
+            </div>
+          </article>
+
+          <article class="work-card work-card-text work-split">
+            <div class="work-body">
+              <div>
                 <div class="work-meta">
                   <strong class="work-org">克兰菲尔德大学 · AVIC</strong>
                   <time datetime="2016">2016—2021</time>
                 </div>
                 <h3>航空发动机性能与诊断一体化平台</h3>
+              </div>
+              <div>
                 <p>把航空发动机性能、气路诊断、状态预测与热端蠕变寿命方法集成为一体化工程平台。</p>
                 <details class="more"><summary><span class="more-text">详情</span><span class="sr-only">：航空发动机平台</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body"><p>构建试验数据接口，依据试验台证据关联模型输出，并完成正式技术文档和工程培训交付。</p></div></details>
                 <div class="work-links">
                   <a href="https://doi.org/10.1115/GT2020-15740" rel="noreferrer">相关 ASME 论文 <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
-            </article>
-          </div>
+            </div>
+          </article>
 
           <div class="work-tier-heading">
             <p>早期工程工作</p>
@@ -710,6 +806,7 @@
 
   <script src="/assets/js/site.js?v=20260714c" defer></script>
   <script src="/assets/js/propeller-viewer.js?v=20260814c" defer></script>
+  <script type="module" src="/assets/js/reheat-engine.js?v=20270102a"></script>
   <script src="/assets/js/second-light-teaser.js?v=20261205b" defer></script>
   <script src="/assets/js/analytics-config.js?v=20261026a" defer></script>
   <script src="/assets/js/analytics.js?v=20261026a" defer></script>

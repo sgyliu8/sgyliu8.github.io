@@ -71,5 +71,42 @@ try{
  await retry.p.waitForTimeout(3300);assert.equal(retry.events.length,3);assert.equal(new Set(retry.events.map(e=>e.body.event_id)).size,1);await retry.ctx.close();
  const reject=await publicContext({rejected:true});await reject.p.goto('https://sgyliu8.github.io/');await reject.p.waitForTimeout(1200);assert.equal(reject.events.length,1);await reject.ctx.close();
  assert.deepEqual(errors,[]);results.push('Transient network/503 errors retry with one UUID, 403 does not retry, failures leave page usable');
+ // The reheat engine belongs to another page of this site, /sgyliu8/. Without it the picture, the printed numbers and the rights stay.
+ const engineState=p=>p.waitForFunction(()=>['live','none'].includes(document.querySelector('.engine-card').dataset.state),null,{timeout:15000});
+ const bare=await publicContext();
+ for(const url of ['/','/zh/']){
+   await bare.p.goto('https://sgyliu8.github.io'+url);await bare.p.locator('.engine-stage').scrollIntoViewIfNeeded();await engineState(bare.p);
+   assert.equal(await bare.p.locator('.engine-card').getAttribute('data-state'),'none');
+   assert.deepEqual(await bare.p.locator('[data-engine-part] b').allTextContents(),['15','575','1250','1030','1250','555']);
+   assert.equal(await bare.p.locator('.engine-poster img').evaluate(i=>i.complete&&i.naturalWidth>0&&getComputedStyle(i).opacity==='1'),true);
+   assert.match(await bare.p.locator('.engine-rights').innerText(),/^© 2026–2027 刘杨 Yang Liu/);
+   assert.equal(await bare.p.locator('[data-engine-flame]').isVisible(),false);
+ }
+ await bare.ctx.close();
+ // With a stand-in for that page: what the card asks of the 3D view, and what it says.
+ const engine=await publicContext();
+ await engine.ctx.route('https://sgyliu8.github.io/sgyliu8/engine.js',route=>route.fulfill({contentType:'text/javascript',body:`window.Engine={casing:[],hub:[],PARTS:[[0],[.05],[.425],[.54],[.605],[.715],[.885]],partAt:()=>'burner1',
+   solve:({second})=>({second,work:372+115*second,efficiency:.48-.006*second}),state:(c,x)=>({C:x<.05?15:x<.5?575:x<.58?1250:x<.65?1030:x<.8?1030+220*c.second:435+120*c.second})}`}));
+ await engine.ctx.route('https://sgyliu8.github.io/sgyliu8/view.js',route=>route.fulfill({contentType:'text/javascript',body:`window.calls=[];
+   export async function openView({host,on}){const canvas=document.createElement('canvas');host.append(canvas);window.on=on;
+     const api={canvas,playing:true,first:async()=>{},play(yes){api.playing=yes}};
+     return new Proxy(api,{get:(o,k)=>k==='then'?undefined:k in o?o[k]:(...a)=>{window.calls.push([k,...a.filter(v=>typeof v!=='function')])}})}`}));
+ const e=engine.p,lastCall=name=>e.evaluate(name=>window.calls.filter(c=>c[0]===name).at(-1),name);
+ await e.goto('https://sgyliu8.github.io/');await e.locator('.engine-stage').scrollIntoViewIfNeeded();await engineState(e);
+ assert.equal(await e.locator('.engine-card').getAttribute('data-state'),'live');
+ await e.locator('[data-engine-pose="apart"]').click();assert.deepEqual(await lastCall('pose'),['pose','apart']);
+ await e.locator('[data-engine-part="burner2"]').focus();await e.keyboard.press('Enter');
+ assert.deepEqual(await lastCall('pose'),['pose','cut']);assert.equal((await lastCall('look'))[1],.645);
+ assert.equal(await e.locator('[data-engine-name]').innerText(),'Reheat burner');
+ assert.match(await e.locator('[data-engine-full]').getAttribute('href'),/#lang=en&part=burner2$/);
+ await e.locator('[data-engine-flame]').click();
+ await e.waitForFunction(()=>document.querySelector('[data-engine-part="burner2"] b').textContent==='1030');
+ assert.equal(await e.locator('[data-engine-part="lp"] b').innerText(),'435');
+ assert.match(await e.locator('[data-engine-note]').innerText(),/^Switched off/);assert.match(await e.locator('[data-engine-result]').innerText(),/^One flame only/);
+ await e.evaluate(()=>window.on.pick({s:.5}));assert.equal(await e.locator('[data-engine-part="burner1"]').getAttribute('aria-pressed'),'true');
+ await e.locator('[data-engine-home]').click();assert.equal(await e.locator('[data-engine-part][aria-pressed="true"]').count(),0);
+ await e.locator('[data-engine-play]').click();assert.equal(await e.locator('[data-engine-play]').getAttribute('aria-label'),'Start the movement');
+ await engine.ctx.close();
+ assert.deepEqual(errors,[]);results.push('Reheat engine: picture, numbers and rights without the 3D page; parts, poses, second flame, pause and keyboard with it');
  console.log(JSON.stringify({passed:true,results},null,2));
 }finally{await browser.close();}
