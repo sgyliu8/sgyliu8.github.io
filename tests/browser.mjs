@@ -117,6 +117,11 @@ try{
  await e.evaluate(()=>window.on.pick({s:.5}));await only('look','[data-engine-next]');assert.equal(await e.locator('[data-engine-name]').innerText(),'Main burner');
  await e.locator('[data-engine-home]').click();assert.equal(await e.locator('[data-engine-name]').innerText(),'An engine that burns fuel twice');
  await e.locator('[data-engine-play]').click();assert.equal(await e.locator('[data-engine-play]').getAttribute('aria-label'),'Start the movement');
+ // A view that fails on its first picture: back to the picture of the engine, no control left over.
+ await engine.ctx.route('https://sgyliu8.github.io/sgyliu8/view.js',route=>route.fulfill({contentType:'text/javascript',body:`export async function openView({host}){const canvas=document.createElement('canvas');host.append(canvas);
+   const api={canvas,first:async()=>{throw new Error('no picture')}};return new Proxy(api,{get:(o,k)=>k==='then'?undefined:k in o?o[k]:()=>{}})}`}));
+ await e.reload();await e.locator('.engine-stage').scrollIntoViewIfNeeded();await engineState(e);assert.equal(await e.locator('.engine-card').getAttribute('data-state'),'none');
+ assert.equal(await e.locator('.engine-canvas canvas').count(),0);assert.equal(await e.locator('.engine-card button:visible').count(),0);
  await engine.ctx.close();
  assert.deepEqual(errors,[]);results.push('Reheat engine: picture, words and rights without the 3D page; parts, poses, four topics with their controls, pause and keyboard with it');
  console.log(JSON.stringify({passed:true,results},null,2));

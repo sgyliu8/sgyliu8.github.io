@@ -355,14 +355,25 @@ function start(root) {
     } catch (error) { console.warn('3D engine:', error); }
     if (!view) { set('none'); return; }
 
-    view.canvas.setAttribute('role', 'application');
-    view.canvas.setAttribute('aria-label', words.canvas);
-    view.clay(METAL);
-    view.stage(['engine']);
-    if (scene === 'worn') wear(worn); else go(scene, part);
-    view.settle();
-    view.show(true);
-    await view.first();
+    const mine = view;
+    try {
+      mine.canvas.setAttribute('role', 'application');
+      mine.canvas.setAttribute('aria-label', words.canvas);
+      mine.clay(METAL);
+      mine.stage(['engine']);
+      if (scene === 'worn') wear(worn); else go(scene, part);
+      mine.settle();
+      mine.show(true);
+      await mine.first();
+    } catch (error) {
+      console.warn('3D engine:', error);
+      if (view !== mine) return;
+      view = null;
+      mine.canvas.remove();
+      set('none');
+      return;
+    }
+    if (view !== mine) return;       // lost on the way: `back` starts again
     set('live');
     showPlay();
   }
